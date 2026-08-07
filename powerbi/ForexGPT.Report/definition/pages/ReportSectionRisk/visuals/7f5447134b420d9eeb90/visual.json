@@ -1,0 +1,61 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "7f5447134b420d9eeb90",
+  "position": {
+    "x": 24,
+    "y": 168,
+    "z": 1000,
+    "height": 260,
+    "width": 760,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactBacktest"
+                    }
+                  },
+                  "Property": "DateTime"
+                }
+              },
+              "queryRef": "FactBacktest.DateTime",
+              "nativeQueryRef": "DateTime",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactBacktest"
+                        }
+                      },
+                      "Property": "DrawdownPct"
+                    }
+                  },
+                  "Function": 4
+                }
+              },
+              "queryRef": "Max(FactBacktest.DrawdownPct)",
+              "nativeQueryRef": "DrawdownPct"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

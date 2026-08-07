@@ -1,0 +1,88 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "4119e78480979638eeee",
+  "position": {
+    "x": 24,
+    "y": 168,
+    "z": 1000,
+    "height": 260,
+    "width": 760,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "DateTime"
+                }
+              },
+              "queryRef": "FactSignals.DateTime",
+              "nativeQueryRef": "DateTime",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "Average Confidence"
+                }
+              },
+              "queryRef": "FactSignals.Average Confidence",
+              "nativeQueryRef": "Average Confidence"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "6e8852e76cadd377c795",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactSignals"
+              }
+            },
+            "Property": "DateTime"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "e852064878c125a84c4a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactSignals"
+              }
+            },
+            "Property": "Average Confidence"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

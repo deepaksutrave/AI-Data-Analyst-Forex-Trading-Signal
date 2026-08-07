@@ -1,0 +1,70 @@
+table DimDate
+	lineageTag: 5133d65c-a126-4ac9-877f-b786f3a11ca0
+
+	column Date
+		dataType: dateTime
+		lineageTag: 6adf11ff-c31b-44a9-8370-846c03d61105
+		sourceColumn: Date
+
+	column DateKey
+		dataType: dateTime
+		lineageTag: 2804f04c-0b6e-4ea4-95e7-0898db5238a7
+		sourceColumn: DateKey
+
+	column Year
+		dataType: int64
+		lineageTag: 20d937b1-2a28-46d9-9436-2fb29a9813b0
+		sourceColumn: Year
+
+	column Quarter
+		dataType: int64
+		lineageTag: 984d13f9-872a-4149-8b69-1a105c9b1529
+		sourceColumn: Quarter
+
+	column Month
+		dataType: int64
+		lineageTag: 300206bb-4a3d-4110-89ee-08b54a821581
+		sourceColumn: Month
+
+	column Day
+		dataType: int64
+		lineageTag: 8d8fa972-1194-47a1-b973-fca297a4cdb4
+		sourceColumn: Day
+
+	column DayOfWeek
+		dataType: int64
+		lineageTag: 46f8eaa6-d375-497e-99bd-1aff3e6f3f2a
+		sourceColumn: DayOfWeek
+
+	partition DimDate_Partition = m
+		mode: import
+		dataView: full
+		source =
+				let
+				    Data = #table({"Date", "DateKey", "Year", "Quarter", "Month", "Day", "DayOfWeek"}, {
+				        {#datetime(2023, 1, 1, 0, 0, 0), #datetime(2023, 1, 1, 0, 0, 0), 2023, 1, 1, 1, 1},
+				        {#datetime(2023, 1, 2, 0, 0, 0), #datetime(2023, 1, 2, 0, 0, 0), 2023, 1, 1, 2, 2},
+				        {#datetime(2023, 1, 3, 0, 0, 0), #datetime(2023, 1, 3, 0, 0, 0), 2023, 1, 1, 3, 3},
+				        {#datetime(2023, 1, 4, 0, 0, 0), #datetime(2023, 1, 4, 0, 0, 0), 2023, 1, 1, 4, 4},
+				        {#datetime(2023, 1, 5, 0, 0, 0), #datetime(2023, 1, 5, 0, 0, 0), 2023, 1, 1, 5, 5},
+				        {#datetime(2023, 1, 6, 0, 0, 0), #datetime(2023, 1, 6, 0, 0, 0), 2023, 1, 1, 6, 6},
+				        {#datetime(2023, 1, 7, 0, 0, 0), #datetime(2023, 1, 7, 0, 0, 0), 2023, 1, 1, 7, 7},
+				        {#datetime(2023, 1, 8, 0, 0, 0), #datetime(2023, 1, 8, 0, 0, 0), 2023, 1, 1, 8, 1},
+				        {#datetime(2023, 1, 9, 0, 0, 0), #datetime(2023, 1, 9, 0, 0, 0), 2023, 1, 1, 9, 2},
+				        {#datetime(2023, 1, 10, 0, 0, 0), #datetime(2023, 1, 10, 0, 0, 0), 2023, 1, 1, 10, 3},
+				        {#datetime(2023, 1, 11, 0, 0, 0), #datetime(2023, 1, 11, 0, 0, 0), 2023, 1, 1, 11, 4},
+				        {#datetime(2023, 1, 12, 0, 0, 0), #datetime(2023, 1, 12, 0, 0, 0), 2023, 1, 1, 12, 5},
+				        {#datetime(2023, 1, 13, 0, 0, 0), #datetime(2023, 1, 13, 0, 0, 0), 2023, 1, 1, 13, 6},
+				        {#datetime(2023, 1, 14, 0, 0, 0), #datetime(2023, 1, 14, 0, 0, 0), 2023, 1, 1, 14, 7},
+				        {#datetime(2023, 1, 15, 0, 0, 0), #datetime(2023, 1, 15, 0, 0, 0), 2023, 1, 1, 15, 1},
+				        {#datetime(2023, 1, 16, 0, 0, 0), #datetime(2023, 1, 16, 0, 0, 0), 2023, 1, 1, 16, 2},
+				        {#datetime(2023, 1, 17, 0, 0, 0), #datetime(2023, 1, 17, 0, 0, 0), 2023, 1, 1, 17, 3},
+				        {#datetime(2023, 1, 18, 0, 0, 0), #datetime(2023, 1, 18, 0, 0, 0), 2023, 1, 1, 18, 4},
+				        {#datetime(2023, 1, 19, 0, 0, 0), #datetime(2023, 1, 19, 0, 0, 0), 2023, 1, 1, 19, 5},
+				        {#datetime(2023, 1, 20, 0, 0, 0), #datetime(2023, 1, 20, 0, 0, 0), 2023, 1, 1, 20, 6},
+				        {#datetime(2023, 1, 21, 0, 0, 0), #datetime(2023, 1, 21, 0, 0, 0), 2023, 1, 1, 21, 7}
+				    }),
+				    Typed = Table.TransformColumnTypes(Data, {{"Date", type datetime}, {"DateKey", type datetime}, {"Year", Int64.Type}, {"Quarter", Int64.Type}, {"Month", Int64.Type}, {"Day", Int64.Type}, {"DayOfWeek", Int64.Type}})
+				in
+				    Typed
+

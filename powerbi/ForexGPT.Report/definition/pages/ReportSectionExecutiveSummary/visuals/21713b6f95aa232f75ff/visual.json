@@ -1,0 +1,154 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "21713b6f95aa232f75ff",
+  "position": {
+    "x": 24,
+    "y": 24,
+    "z": 0,
+    "height": 120,
+    "width": 1232,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "Total PnL"
+                }
+              },
+              "queryRef": "FactSignals.Total PnL",
+              "nativeQueryRef": "Total PnL"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "Sharpe Ratio"
+                }
+              },
+              "queryRef": "FactSignals.Sharpe Ratio",
+              "nativeQueryRef": "Sharpe Ratio"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "Maximum Drawdown"
+                }
+              },
+              "queryRef": "FactSignals.Maximum Drawdown",
+              "nativeQueryRef": "Maximum Drawdown"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "MC VaR 95"
+                }
+              },
+              "queryRef": "FactSignals.MC VaR 95",
+              "nativeQueryRef": "MC VaR 95"
+            }
+          ]
+        }
+      }
+    },
+    "visualContainerObjects": {
+      "title": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "8a0a7cf2077e72309b09",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactSignals"
+              }
+            },
+            "Property": "Total PnL"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "6a224cc85a430c89958a",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactSignals"
+              }
+            },
+            "Property": "Sharpe Ratio"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "52377a21743350caa4c2",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactSignals"
+              }
+            },
+            "Property": "Maximum Drawdown"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "04db40e0bec10ccb2ea1",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactSignals"
+              }
+            },
+            "Property": "MC VaR 95"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

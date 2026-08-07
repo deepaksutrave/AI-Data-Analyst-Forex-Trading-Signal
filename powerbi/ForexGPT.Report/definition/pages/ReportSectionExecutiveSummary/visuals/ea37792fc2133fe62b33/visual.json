@@ -1,0 +1,65 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "ea37792fc2133fe62b33",
+  "position": {
+    "x": 656,
+    "y": 448,
+    "z": 3000,
+    "height": 240,
+    "width": 600,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCurrencyPair"
+                    }
+                  },
+                  "Property": "PairName"
+                }
+              },
+              "queryRef": "DimCurrencyPair.PairName",
+              "nativeQueryRef": "PairName"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "PnL by Pair"
+                }
+              },
+              "queryRef": "DimCurrencyPair.PnL by Pair",
+              "nativeQueryRef": "PnL by Pair"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "Win Rate by Pair"
+                }
+              },
+              "queryRef": "DimCurrencyPair.Win Rate by Pair",
+              "nativeQueryRef": "Win Rate by Pair"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

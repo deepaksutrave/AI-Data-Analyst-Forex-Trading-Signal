@@ -1,0 +1,107 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "b007e39b480dc17a7c9a",
+  "position": {
+    "x": 24,
+    "y": 168,
+    "z": 1000,
+    "height": 260,
+    "width": 1232,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactModelResults"
+                    }
+                  },
+                  "Property": "ModelName"
+                }
+              },
+              "queryRef": "FactModelResults.ModelName",
+              "nativeQueryRef": "ModelName"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactModelResults"
+                    }
+                  },
+                  "Property": "Accuracy"
+                }
+              },
+              "queryRef": "FactModelResults.Accuracy",
+              "nativeQueryRef": "Accuracy"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactModelResults"
+                    }
+                  },
+                  "Property": "Precision"
+                }
+              },
+              "queryRef": "FactModelResults.Precision",
+              "nativeQueryRef": "Precision"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactModelResults"
+                    }
+                  },
+                  "Property": "Recall"
+                }
+              },
+              "queryRef": "FactModelResults.Recall",
+              "nativeQueryRef": "Recall"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactModelResults"
+                    }
+                  },
+                  "Property": "F1"
+                }
+              },
+              "queryRef": "FactModelResults.F1",
+              "nativeQueryRef": "F1"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactModelResults"
+                    }
+                  },
+                  "Property": "RocAuc"
+                }
+              },
+              "queryRef": "FactModelResults.RocAuc",
+              "nativeQueryRef": "RocAuc"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

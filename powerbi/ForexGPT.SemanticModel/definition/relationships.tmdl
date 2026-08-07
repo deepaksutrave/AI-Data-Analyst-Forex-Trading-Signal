@@ -1,0 +1,40 @@
+relationship DimCurrencyPair_to_FactMarketData
+	fromColumn: FactMarketData.PairID
+	toColumn: DimCurrencyPair.PairID
+
+relationship DimCurrencyPair_to_FactSignals
+	fromColumn: FactSignals.PairID
+	toColumn: DimCurrencyPair.PairID
+
+relationship DimCurrencyPair_to_FactTrades
+	fromColumn: FactTrades.PairID
+	toColumn: DimCurrencyPair.PairID
+
+relationship DimDate_to_FactMarketData
+	fromColumn: FactMarketData.DateKey
+	toColumn: DimDate.DateKey
+
+relationship DimDate_to_FactSignals
+	fromColumn: FactSignals.DateKey
+	toColumn: DimDate.DateKey
+
+relationship DimDate_to_FactBacktest
+	fromColumn: FactBacktest.DateKey
+	toColumn: DimDate.DateKey
+
+relationship DimTime_to_FactMarketData
+	fromColumn: FactMarketData.TimeKey
+	toColumn: DimTime.TimeKey
+
+relationship DimTime_to_FactSignals
+	fromColumn: FactSignals.TimeKey
+	toColumn: DimTime.TimeKey
+
+relationship DimTime_to_FactBacktest
+	fromColumn: FactBacktest.TimeKey
+	toColumn: DimTime.TimeKey
+
+relationship DimStrategy_to_FactTrades
+	fromColumn: FactTrades.StrategyName
+	toColumn: DimStrategy.StrategyName
+

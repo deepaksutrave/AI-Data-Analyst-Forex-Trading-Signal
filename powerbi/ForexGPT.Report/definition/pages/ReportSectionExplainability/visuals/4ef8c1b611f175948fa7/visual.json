@@ -1,0 +1,56 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "4ef8c1b611f175948fa7",
+  "position": {
+    "x": 24,
+    "y": 448,
+    "z": 2000,
+    "height": 240,
+    "width": 1232,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "DateTime"
+                }
+              },
+              "queryRef": "FactSignals.DateTime",
+              "nativeQueryRef": "DateTime",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "Average ML Probability"
+                }
+              },
+              "queryRef": "FactSignals.Average ML Probability",
+              "nativeQueryRef": "Average ML Probability"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

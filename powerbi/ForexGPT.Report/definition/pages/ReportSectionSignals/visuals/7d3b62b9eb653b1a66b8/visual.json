@@ -1,0 +1,111 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "7d3b62b9eb653b1a66b8",
+  "position": {
+    "x": 24,
+    "y": 448,
+    "z": 3000,
+    "height": 240,
+    "width": 1232,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimCurrencyPair"
+                    }
+                  },
+                  "Property": "PairName"
+                }
+              },
+              "queryRef": "DimCurrencyPair.PairName",
+              "nativeQueryRef": "PairName"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "Signals by Pair"
+                }
+              },
+              "queryRef": "DimCurrencyPair.Signals by Pair",
+              "nativeQueryRef": "Signals by Pair"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "Average Confidence by Pair"
+                }
+              },
+              "queryRef": "DimCurrencyPair.Average Confidence by Pair",
+              "nativeQueryRef": "Average Confidence by Pair"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "d1da30406152baaa7c38",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "DimCurrencyPair"
+              }
+            },
+            "Property": "PairName"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "9df78b57ec08609c3c52",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactSignals"
+              }
+            },
+            "Property": "Signals by Pair"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "551be73a6da0b1e08d53",
+        "field": {
+          "Measure": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactSignals"
+              }
+            },
+            "Property": "Average Confidence by Pair"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

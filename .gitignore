@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+venv/
+models/*.pkl
+models/*.joblib
+mlruns/
+data/
+*.csv
+*.xlsx
+*.pdf
+*.egg-info/
+.streamlit/secrets.toml

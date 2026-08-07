@@ -1,0 +1,65 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "54c6817ef7ee45e2b944",
+  "position": {
+    "x": 24,
+    "y": 448,
+    "z": 2000,
+    "height": 240,
+    "width": 600,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimStrategy"
+                    }
+                  },
+                  "Property": "StrategyName"
+                }
+              },
+              "queryRef": "DimStrategy.StrategyName",
+              "nativeQueryRef": "StrategyName"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "Strategy PnL"
+                }
+              },
+              "queryRef": "DimStrategy.Strategy PnL",
+              "nativeQueryRef": "Strategy PnL"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "Strategy Win Rate"
+                }
+              },
+              "queryRef": "DimStrategy.Strategy Win Rate",
+              "nativeQueryRef": "Strategy Win Rate"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

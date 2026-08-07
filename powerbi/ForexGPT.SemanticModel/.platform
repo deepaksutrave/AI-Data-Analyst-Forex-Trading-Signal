@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "ForexGPT"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "6bf0bfa0-e27c-4b8a-93e0-58e6a0924a70"
+  }
+}

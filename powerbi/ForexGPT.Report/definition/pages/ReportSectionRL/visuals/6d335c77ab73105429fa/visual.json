@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "6d335c77ab73105429fa",
+  "position": {
+    "x": 24,
+    "y": 168,
+    "z": 1000,
+    "height": 260,
+    "width": 760,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRLEpisodes"
+                    }
+                  },
+                  "Property": "EpisodeID"
+                }
+              },
+              "queryRef": "FactRLEpisodes.EpisodeID",
+              "nativeQueryRef": "EpisodeID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRLEpisodes"
+                    }
+                  },
+                  "Property": "EpisodeReward"
+                }
+              },
+              "queryRef": "FactRLEpisodes.EpisodeReward",
+              "nativeQueryRef": "EpisodeReward"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRLEpisodes"
+                    }
+                  },
+                  "Property": "EpisodePnL"
+                }
+              },
+              "queryRef": "FactRLEpisodes.EpisodePnL",
+              "nativeQueryRef": "EpisodePnL"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRLEpisodes"
+                    }
+                  },
+                  "Property": "MaxDrawdown"
+                }
+              },
+              "queryRef": "FactRLEpisodes.MaxDrawdown",
+              "nativeQueryRef": "MaxDrawdown"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

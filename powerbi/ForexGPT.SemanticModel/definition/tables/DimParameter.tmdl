@@ -1,0 +1,35 @@
+table DimParameter
+	lineageTag: 0144960b-59e9-4423-814d-cf239c5852cf
+
+	column StartingCapital
+		dataType: double
+		lineageTag: e1c55269-2432-4734-bbb0-852042fc45e6
+		sourceColumn: StartingCapital
+
+	column RiskPerTradePct
+		dataType: double
+		lineageTag: e669e8ca-0a24-4dfd-9698-6b8b1e04fc74
+		sourceColumn: RiskPerTradePct
+
+	column ConfidenceThreshold
+		dataType: double
+		lineageTag: b0289c53-88ce-420c-802f-9ae5443f4ba2
+		sourceColumn: ConfidenceThreshold
+
+	column RiskRewardTarget
+		dataType: double
+		lineageTag: dd853836-75e6-4015-b34e-afc42f1af065
+		sourceColumn: RiskRewardTarget
+
+	partition DimParameter_Partition = m
+		mode: import
+		dataView: full
+		source =
+				let
+				    Data = #table({"StartingCapital", "RiskPerTradePct", "ConfidenceThreshold", "RiskRewardTarget"}, {
+				        {100000.0, 0.01, 60.0, 2.0}
+				    }),
+				    Typed = Table.TransformColumnTypes(Data, {{"StartingCapital", type number}, {"RiskPerTradePct", type number}, {"ConfidenceThreshold", type number}, {"RiskRewardTarget", type number}})
+				in
+				    Typed
+

@@ -1,0 +1,166 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 618.52352362750412,
+            "y": 90.907416855240172
+          },
+          "nodeIndex": "DimCurrencyPair",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1198.35242298123,
+            "y": 99.484496020054621
+          },
+          "nodeIndex": "DimDate",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1722.2739464573142,
+            "y": 240.58942705428069
+          },
+          "nodeIndex": "DimParameter",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 96.56505737063992
+          },
+          "nodeIndex": "DimStrategy",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1198.36423157422,
+            "y": 402.29534570228066
+          },
+          "nodeIndex": "DimTime",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1488.2739464573142,
+            "y": 233.56305132123225
+          },
+          "nodeIndex": "FactBacktest",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 908.48212294192865,
+            "y": -50
+          },
+          "nodeIndex": "FactMarketData",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2006.2739464573142,
+            "y": 192.58942705428069
+          },
+          "nodeIndex": "FactMCScenarios",
+          "size": {
+            "height": 272,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2290.2739464573142,
+            "y": 216.58942705428069
+          },
+          "nodeIndex": "FactModelResults",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2574.2739464573142,
+            "y": 240.58942705428069
+          },
+          "nodeIndex": "FactRLEpisodes",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 908.45787139383276,
+            "y": 307.17885410856138
+          },
+          "nodeIndex": "FactSignals",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 334.24450972637419,
+            "y": 37.802837758985333
+          },
+          "nodeIndex": "FactTrades",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 100,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

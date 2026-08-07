@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "82149fc7e27a242bd3b3",
+  "position": {
+    "x": 24,
+    "y": 168,
+    "z": 1000,
+    "height": 260,
+    "width": 760,
+    "tabOrder": 1000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimStrategy"
+                    }
+                  },
+                  "Property": "StrategyName"
+                }
+              },
+              "queryRef": "DimStrategy.StrategyName",
+              "nativeQueryRef": "StrategyName"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "Strategy PnL"
+                }
+              },
+              "queryRef": "DimStrategy.Strategy PnL",
+              "nativeQueryRef": "Strategy PnL"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "Strategy Win Rate"
+                }
+              },
+              "queryRef": "DimStrategy.Strategy Win Rate",
+              "nativeQueryRef": "Strategy Win Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "Strategy Profit Factor"
+                }
+              },
+              "queryRef": "DimStrategy.Strategy Profit Factor",
+              "nativeQueryRef": "Strategy Profit Factor"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

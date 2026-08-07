@@ -1,0 +1,1455 @@
+table FactSignals
+	lineageTag: 8ed6516a-ebf1-4414-bf4e-ba3d06649e0a
+
+	measure 'Total Signals' = COUNTROWS(FactSignals)
+		formatString: #,##0.00
+		lineageTag: 66d8e6a0-03fe-4225-99f0-4fabea35672c
+
+	measure 'Buy Signals' = CALCULATE([Total Signals], FactSignals[SignalType] = "BUY")
+		formatString: #,##0.00
+		lineageTag: c865a4c6-0a91-4f01-b4ff-430d16b81776
+
+	measure 'Sell Signals' = CALCULATE([Total Signals], FactSignals[SignalType] = "SELL")
+		formatString: #,##0.00
+		lineageTag: cd3fb492-7844-45da-9cb5-73aa90c5a176
+
+	measure 'Hold Signals' = CALCULATE([Total Signals], FactSignals[SignalType] = "HOLD")
+		formatString: #,##0.00
+		lineageTag: 5011b1b0-95e5-4098-9837-e3084235b016
+
+	measure 'Strong Buy Signals' = CALCULATE([Total Signals], FactSignals[SignalType] = "STRONG_BUY")
+		formatString: #,##0.00
+		lineageTag: 51495d42-d465-4548-9005-d92af730b8d1
+
+	measure 'Strong Sell Signals' = CALCULATE([Total Signals], FactSignals[SignalType] = "STRONG_SELL")
+		formatString: #,##0.00
+		lineageTag: 9f04944f-8146-46af-a329-e24095038933
+
+	measure 'Average Confidence' = AVERAGE(FactSignals[Confidence])
+		formatString: #,##0.00
+		lineageTag: 977c9b2f-9dbd-4f0a-a160-31633d4ded84
+
+	measure 'High Confidence Signals' = CALCULATE([Total Signals], FactSignals[Confidence] >= 70)
+		formatString: #,##0.00
+		lineageTag: 2cabc649-fe7f-4974-b05e-cb6dc36df8c7
+
+	measure 'High Confidence Rate' = DIVIDE([High Confidence Signals], [Total Signals], 0)
+		formatString: #,##0.00
+		lineageTag: 989e5262-3539-4a1e-96cf-589985da24b5
+
+	measure 'Average Signal Score' = AVERAGE(FactSignals[EnsembleScore])
+		formatString: #,##0.00
+		lineageTag: 45b887c4-b008-44f7-92bc-f738088d9d6f
+
+	measure 'Signal Agreement Score' = AVERAGEX(FactSignals, ABS(FactSignals[EnsembleScore]))
+		formatString: #,##0.00
+		lineageTag: 4588dcda-2777-4f75-a895-d5032e5e8f7f
+
+	measure 'Signal Accuracy' =
+			VAR SignalRows = FILTER(FactSignals, FactSignals[Direction] <> 0)
+			RETURN DIVIDE(
+			    COUNTROWS(FILTER(SignalRows, SIGN(FactSignals[FutureReturn]) = FactSignals[Direction])),
+			    COUNTROWS(SignalRows),
+			    0
+			)
+		formatString: #,##0.00
+		lineageTag: 52e73c0c-b73e-42de-b7d7-6bdaa7e78fb4
+
+	measure 'Total Trades' = COUNTROWS(FactTrades)
+		formatString: #,##0.00
+		lineageTag: bb7cf937-b3b4-41c8-8217-0caad2b7c820
+
+	measure 'Closed Trades' = CALCULATE([Total Trades], FactTrades[IsOpen] = FALSE())
+		formatString: #,##0.00
+		lineageTag: fd580a59-7656-4868-a054-43575b21ee59
+
+	measure 'Open Trades' = CALCULATE([Total Trades], FactTrades[IsOpen] = TRUE())
+		formatString: #,##0.00
+		lineageTag: 90394900-f6c1-425c-8842-7c68c6700e08
+
+	measure 'Total PnL' = SUM(FactTrades[PnL])
+		formatString: #,##0.00
+		lineageTag: be6b8ddc-3be4-4f91-8bc4-785cd28faf45
+
+	measure 'Total Commission' = SUM(FactTrades[Commission])
+		formatString: #,##0.00
+		lineageTag: ae4ad68e-6aa8-465d-90f5-b948593bb599
+
+	measure 'Net PnL' = [Total PnL] - [Total Commission]
+		formatString: #,##0.00
+		lineageTag: a2742087-debb-4d96-bf7e-0068edfeeb0e
+
+	measure 'Gross Profit' = SUMX(FILTER(FactTrades, FactTrades[PnL] > 0), FactTrades[PnL])
+		formatString: #,##0.00
+		lineageTag: e71d9f33-841d-49e8-887d-97f8667e8b04
+
+	measure 'Gross Loss' = ABS(SUMX(FILTER(FactTrades, FactTrades[PnL] < 0), FactTrades[PnL]))
+		formatString: #,##0.00
+		lineageTag: c862de20-4427-442b-820c-8c95178e85c5
+
+	measure 'Winning Trades' = COUNTROWS(FILTER(FactTrades, FactTrades[PnL] > 0))
+		formatString: #,##0.00
+		lineageTag: 3919ca2b-2d15-430b-ab6d-7c6d6ce6e884
+
+	measure 'Losing Trades' = COUNTROWS(FILTER(FactTrades, FactTrades[PnL] < 0))
+		formatString: #,##0.00
+		lineageTag: f4e3097d-59ee-46a5-8fa7-7240511dc717
+
+	measure 'Win Rate' = DIVIDE([Winning Trades], [Total Trades], 0)
+		formatString: #,##0.00
+		lineageTag: e1a30705-467b-4fe3-a63c-d5227da193e2
+
+	measure 'Loss Rate' = DIVIDE([Losing Trades], [Total Trades], 0)
+		formatString: #,##0.00
+		lineageTag: 43d8adf8-7056-442c-b134-7a6fdd99f5cb
+
+	measure 'Average PnL' = AVERAGE(FactTrades[PnL])
+		formatString: #,##0.00
+		lineageTag: 4556f542-f3b1-4e24-a553-0a13d3e41e2e
+
+	measure 'Average Win' = AVERAGEX(FILTER(FactTrades, FactTrades[PnL] > 0), FactTrades[PnL])
+		formatString: #,##0.00
+		lineageTag: b1c9d35d-cab5-4b04-addd-61b8bd127eb2
+
+	measure 'Average Loss' = AVERAGEX(FILTER(FactTrades, FactTrades[PnL] < 0), FactTrades[PnL])
+		formatString: #,##0.00
+		lineageTag: dec5a8ef-da1b-4e13-9084-477f148301eb
+
+	measure 'Profit Factor' = DIVIDE([Gross Profit], [Gross Loss], 0)
+		formatString: #,##0.00
+		lineageTag: 07125ae7-0ed1-412b-9588-7b82247fd610
+
+	measure 'Payoff Ratio' = DIVIDE([Average Win], ABS([Average Loss]), 0)
+		formatString: #,##0.00
+		lineageTag: 53de1f1d-ab32-4312-950d-0a3f803ab3c5
+
+	measure Expectancy = ([Win Rate] * [Average Win]) - ([Loss Rate] * ABS([Average Loss]))
+		formatString: #,##0.00
+		lineageTag: 38a43a72-694a-443c-8552-b3e297180ad1
+
+	measure 'Best Trade' = MAX(FactTrades[PnL])
+		formatString: #,##0.00
+		lineageTag: b1ab6be7-0f5f-4507-8c5e-4cac42c8ca79
+
+	measure 'Worst Trade' = MIN(FactTrades[PnL])
+		formatString: #,##0.00
+		lineageTag: 9c22d41a-f885-493e-87b6-d0afe01e0f88
+
+	measure 'Average Holding Days' = AVERAGE(FactTrades[HoldingDays])
+		formatString: #,##0.00
+		lineageTag: e00c2ce3-5306-43fb-8307-abd6002ac5be
+
+	measure 'Total PnL Pips' = SUM(FactTrades[PnL_Pips])
+		formatString: #,##0.00
+		lineageTag: af50a6af-513e-484c-83ac-e73abc3dfc70
+
+	measure 'Average PnL Pips' = AVERAGE(FactTrades[PnL_Pips])
+		formatString: #,##0.00
+		lineageTag: 56fbbf89-8d68-4a63-abfc-2836edb2786b
+
+	measure 'Long Trades' = CALCULATE([Total Trades], FactTrades[Direction] = "LONG")
+		formatString: #,##0.00
+		lineageTag: d0b76bfd-e30a-4316-87a2-883e9364938e
+
+	measure 'Short Trades' = CALCULATE([Total Trades], FactTrades[Direction] = "SHORT")
+		formatString: #,##0.00
+		lineageTag: 59df7d55-b56b-4bf5-b446-4096772e27d3
+
+	measure 'Long Win Rate' = DIVIDE(CALCULATE([Winning Trades], FactTrades[Direction] = "LONG"), [Long Trades], 0)
+		formatString: #,##0.00
+		lineageTag: 105d54d6-9ae0-4fb4-8a83-3f2f6f84d027
+
+	measure 'Short Win Rate' = DIVIDE(CALCULATE([Winning Trades], FactTrades[Direction] = "SHORT"), [Short Trades], 0)
+		formatString: #,##0.00
+		lineageTag: bbe748e4-5e72-449c-9339-832c61e22853
+
+	measure 'Cumulative PnL' =
+			CALCULATE(
+			    [Total PnL],
+			    FILTER(ALL(DimDate[Date]), DimDate[Date] <= MAX(DimDate[Date]))
+			)
+		formatString: #,##0.00
+		lineageTag: c91f486b-bd31-4d68-a372-5ea06f20170c
+
+	measure 'Running Max PnL' =
+			MAXX(
+			    FILTER(ALL(DimDate[Date]), DimDate[Date] <= MAX(DimDate[Date])),
+			    [Cumulative PnL]
+			)
+		formatString: #,##0.00
+		lineageTag: 021fc59b-0fba-4155-bafe-eda898783b2f
+
+	measure 'Current Drawdown' = [Cumulative PnL] - [Running Max PnL]
+		formatString: #,##0.00
+		lineageTag: 52e05b05-90ba-456b-82c5-f703e0913549
+
+	measure 'Current Drawdown Pct' = DIVIDE([Current Drawdown], [Running Max PnL], 0)
+		formatString: #,##0.00
+		lineageTag: c0dbbd87-c775-4395-ae62-e7ad21aa576e
+
+	measure 'Maximum Drawdown' = MINX(ALL(DimDate[Date]), [Current Drawdown])
+		formatString: #,##0.00
+		lineageTag: 514c6459-c6d1-4761-b783-c99aebafc2d2
+
+	measure 'Maximum Drawdown Pct' = MINX(ALL(DimDate[Date]), [Current Drawdown Pct])
+		formatString: #,##0.00
+		lineageTag: ba415caf-b7be-496f-9123-177cc6671539
+
+	measure 'Daily Return' = DIVIDE([Total PnL], SELECTEDVALUE(DimParameter[StartingCapital], 100000), 0)
+		formatString: #,##0.00
+		lineageTag: c1ed6af4-6353-413e-96e8-e1d3140fdf4b
+
+	measure 'Annualised Return' = AVERAGEX(VALUES(DimDate[Date]), [Daily Return]) * 252
+		formatString: #,##0.00
+		lineageTag: c1dde922-cbc3-4a39-9916-54b659ebb506
+
+	measure 'Annualised Volatility' = STDEVX.P(VALUES(DimDate[Date]), [Daily Return]) * SQRT(252)
+		formatString: #,##0.00
+		lineageTag: 646e95ce-b36f-47de-8973-e9ae52397725
+
+	measure 'Sharpe Ratio' = DIVIDE([Annualised Return], [Annualised Volatility], 0)
+		formatString: #,##0.00
+		lineageTag: 5b03a12f-6a93-44da-87b2-2553fbd23802
+
+	measure 'Downside Volatility' = STDEVX.P(FILTER(VALUES(DimDate[Date]), [Daily Return] < 0), [Daily Return]) * SQRT(252)
+		formatString: #,##0.00
+		lineageTag: 9aff45b2-42ae-498d-96b9-b72a19810dce
+
+	measure 'Sortino Ratio' = DIVIDE([Annualised Return], [Downside Volatility], 0)
+		formatString: #,##0.00
+		lineageTag: dfd362f8-1cdb-4428-a4d6-da4fe3934989
+
+	measure 'Calmar Ratio' = DIVIDE([Annualised Return], ABS([Maximum Drawdown Pct]), 0)
+		formatString: #,##0.00
+		lineageTag: 2a623b1c-7432-4c09-8386-fc910d48f734
+
+	measure 'Recovery Factor' = DIVIDE([Net PnL], ABS([Maximum Drawdown]), 0)
+		formatString: #,##0.00
+		lineageTag: a6192c29-9b40-48f8-894f-adae944780ef
+
+	measure 'Kelly Criterion' = [Win Rate] - DIVIDE([Loss Rate], [Payoff Ratio], 0)
+		formatString: #,##0.00
+		lineageTag: f30999c5-d1a8-48e9-87b3-6f9eda0ef21e
+
+	measure 'Half Kelly' = [Kelly Criterion] * 0.5
+		formatString: #,##0.00
+		lineageTag: a775044f-794e-4fb6-b2b2-2c1ebbbfd597
+
+	measure 'Portfolio Exposure' = SUMX(FactTrades, FactTrades[PositionSize] * FactTrades[EntryPrice])
+		formatString: #,##0.00
+		lineageTag: 99541d6f-41b5-473c-b690-45ecc32cd7d9
+
+	measure 'Average Risk Reward' = AVERAGE(FactSignals[RiskReward])
+		formatString: #,##0.00
+		lineageTag: 023f9640-523f-4b4b-9063-bbac92fc0f6f
+
+	measure 'Risk Score' = 100 * (0.4 * ABS([Maximum Drawdown Pct]) + 0.3 * [Loss Rate] + 0.3 * DIVIDE(ABS([MC VaR 95]), SELECTEDVALUE(DimParameter[StartingCapital], 100000), 0))
+		formatString: #,##0.00
+		lineageTag: df72d28d-a434-4067-af56-ac61d0fb0321
+
+	measure 'PnL by Pair' = CALCULATE([Total PnL], ALLEXCEPT(DimCurrencyPair, DimCurrencyPair[PairName]))
+		formatString: #,##0.00
+		lineageTag: c5a87595-020b-496a-8ee5-81e73fa7ab6a
+
+	measure 'Win Rate by Pair' = CALCULATE([Win Rate], ALLEXCEPT(DimCurrencyPair, DimCurrencyPair[PairName]))
+		formatString: #,##0.00
+		lineageTag: 89aae6e1-1685-40b8-8e31-6b056efd1bba
+
+	measure 'Average Confidence by Pair' = CALCULATE([Average Confidence], ALLEXCEPT(DimCurrencyPair, DimCurrencyPair[PairName]))
+		formatString: #,##0.00
+		lineageTag: 0ba88949-2927-4acf-8858-e8824c1d5193
+
+	measure 'Signals by Pair' = CALCULATE([Total Signals], ALLEXCEPT(DimCurrencyPair, DimCurrencyPair[PairName]))
+		formatString: #,##0.00
+		lineageTag: b6f9caff-5922-46f5-afb1-2e6fddca3a4a
+
+	measure 'Pair Volatility 20D' = STDEVX.P(TOPN(20, FactMarketData, FactMarketData[DateTimeKey], DESC), FactMarketData[Return1]) * SQRT(252)
+		formatString: #,##0.00
+		lineageTag: 53433c25-c477-4d18-a6b5-dcab483a1c09
+
+	measure 'Pair Range 20D' = MAXX(TOPN(20, FactMarketData, FactMarketData[DateTimeKey], DESC), FactMarketData[High]) - MINX(TOPN(20, FactMarketData, FactMarketData[DateTimeKey], DESC), FactMarketData[Low])
+		formatString: #,##0.00
+		lineageTag: 1b93be3a-97b5-40f1-9544-bcc22977049b
+
+	measure 'Best Pair PnL' = MAXX(VALUES(DimCurrencyPair[PairName]), [PnL by Pair])
+		formatString: #,##0.00
+		lineageTag: fc69ccbc-6dcf-439c-adb3-55242c9d0895
+
+	measure 'Worst Pair PnL' = MINX(VALUES(DimCurrencyPair[PairName]), [PnL by Pair])
+		formatString: #,##0.00
+		lineageTag: debffbdb-9e83-464b-ad63-2e2071cb537a
+
+	measure 'Strategy PnL' = CALCULATE([Total PnL], ALLEXCEPT(DimStrategy, DimStrategy[StrategyName]))
+		formatString: #,##0.00
+		lineageTag: 53eb5fad-fb8c-4a4f-9136-6857c9a7a61a
+
+	measure 'Strategy Win Rate' = CALCULATE([Win Rate], ALLEXCEPT(DimStrategy, DimStrategy[StrategyName]))
+		formatString: #,##0.00
+		lineageTag: 2f40d21c-9258-4b0e-95bd-39db5f54d255
+
+	measure 'Strategy Profit Factor' = CALCULATE([Profit Factor], ALLEXCEPT(DimStrategy, DimStrategy[StrategyName]))
+		formatString: #,##0.00
+		lineageTag: 5bd34bab-37a9-4063-82cb-cb51b8547792
+
+	measure 'Strategy Rank' = RANKX(ALL(DimStrategy[StrategyName]), [Sharpe Ratio], , DESC, Dense)
+		formatString: #,##0.00
+		lineageTag: 9e290b66-b6f7-4ab8-94e9-d7ae7c56a972
+
+	measure 'Session PnL' = CALCULATE([Total PnL], ALLEXCEPT(DimTime, DimTime[Session]))
+		formatString: #,##0.00
+		lineageTag: 034ef31f-73bd-46bc-bd88-73a15c0c575b
+
+	measure 'Session Win Rate' = CALCULATE([Win Rate], ALLEXCEPT(DimTime, DimTime[Session]))
+		formatString: #,##0.00
+		lineageTag: 5b6449c4-0caf-44d3-a61c-d7fbdf000608
+
+	measure 'Session Signal Count' = CALCULATE([Total Signals], ALLEXCEPT(DimTime, DimTime[Session]))
+		formatString: #,##0.00
+		lineageTag: dcfbfe2d-8b94-44d0-8a18-238d9e31b450
+
+	measure 'Overlap Premium' = CALCULATE([Average PnL], DimTime[IsOverlap] = TRUE()) - CALCULATE([Average PnL], DimTime[IsOverlap] = FALSE())
+		formatString: #,##0.00
+		lineageTag: ee21172e-f9c7-490d-9eb5-9edf35fac58a
+
+	measure 'MC Scenario Count' = COUNTROWS(FactMCScenarios)
+		formatString: #,##0.00
+		lineageTag: f424df46-3f87-4be6-b0af-39e99a13505c
+
+	measure 'MC Mean PnL' = AVERAGE(FactMCScenarios[PortfolioPnL])
+		formatString: #,##0.00
+		lineageTag: ddf652fc-2e46-45a8-8968-ee1069ea186b
+
+	measure 'MC Median PnL' = MEDIAN(FactMCScenarios[PortfolioPnL])
+		formatString: #,##0.00
+		lineageTag: 90e2c7ff-585b-447b-bd30-1fee741851f0
+
+	measure 'MC Best Case' = MAX(FactMCScenarios[PortfolioPnL])
+		formatString: #,##0.00
+		lineageTag: e3090389-820d-42ab-9ae4-04c2ed06f3e3
+
+	measure 'MC Worst Case' = MIN(FactMCScenarios[PortfolioPnL])
+		formatString: #,##0.00
+		lineageTag: 0d11ffb6-eb80-4210-8e9c-3607f75a413f
+
+	measure 'MC VaR 95' = PERCENTILEX.INC(FactMCScenarios, FactMCScenarios[PortfolioPnL], 0.05)
+		formatString: #,##0.00
+		lineageTag: 521b74b3-727b-486e-9119-0e00737539ce
+
+	measure 'MC VaR 99' = PERCENTILEX.INC(FactMCScenarios, FactMCScenarios[PortfolioPnL], 0.01)
+		formatString: #,##0.00
+		lineageTag: 4f48625b-5c80-4861-ac6e-c1763f7e5a60
+
+	measure 'MC CVaR 95' = AVERAGEX(FILTER(FactMCScenarios, FactMCScenarios[PortfolioPnL] <= [MC VaR 95]), FactMCScenarios[PortfolioPnL])
+		formatString: #,##0.00
+		lineageTag: dd696f11-ae53-4a13-a97c-f4d67cf53050
+
+	measure 'MC CVaR 99' = AVERAGEX(FILTER(FactMCScenarios, FactMCScenarios[PortfolioPnL] <= [MC VaR 99]), FactMCScenarios[PortfolioPnL])
+		formatString: #,##0.00
+		lineageTag: 92b74461-e534-44cf-9cd4-6ae126390593
+
+	measure 'MC Loss Probability' = DIVIDE(COUNTROWS(FILTER(FactMCScenarios, FactMCScenarios[PortfolioPnL] < 0)), [MC Scenario Count], 0)
+		formatString: #,##0.00
+		lineageTag: 0705540c-6361-4472-bfcf-d712da3bcfdc
+
+	measure 'Latest Close' = MAX(FactMarketData[Close])
+		formatString: #,##0.00
+		lineageTag: 2792e498-ba5c-4fdb-a8d9-c9c0a3dec500
+
+	measure 'SMA 20' = AVERAGEX(TOPN(20, FactMarketData, FactMarketData[DateTimeKey], DESC), FactMarketData[Close])
+		formatString: #,##0.00
+		lineageTag: b99eac16-068d-4093-bc4a-3b0324097861
+
+	measure 'SMA 50' = AVERAGEX(TOPN(50, FactMarketData, FactMarketData[DateTimeKey], DESC), FactMarketData[Close])
+		formatString: #,##0.00
+		lineageTag: 2c215dfb-0377-49c1-a7c9-19f31019e720
+
+	measure 'EMA 20 Approx' = AVERAGEX(TOPN(60, FactMarketData, FactMarketData[DateTimeKey], DESC), FactMarketData[EMA_20])
+		formatString: #,##0.00
+		lineageTag: 14fc5228-e8ee-4222-95df-fa32b1a2ab68
+
+	measure 'RSI 14 Latest' = MAX(FactMarketData[RSI_14])
+		formatString: #,##0.00
+		lineageTag: 0aa11980-87d7-4152-9959-c63efd649f64
+
+	measure 'MACD Histogram Latest' = MAX(FactMarketData[MACD_Hist])
+		formatString: #,##0.00
+		lineageTag: ee447f4f-e84e-4c0f-a0e1-be95c0884384
+
+	measure 'ATR 14 Latest' = MAX(FactMarketData[ATR_14])
+		formatString: #,##0.00
+		lineageTag: 4f93ee14-d56c-4ed3-a081-8543a5e515e1
+
+	measure 'ADX 14 Latest' = MAX(FactMarketData[ADX_14])
+		formatString: #,##0.00
+		lineageTag: ffd0dff9-19be-4777-81d2-5a42332cf91c
+
+	measure 'Bollinger Percent B Latest' = MAX(FactMarketData[BB_PctB])
+		formatString: #,##0.00
+		lineageTag: 82432a7b-8a93-4169-be42-4ade92401bd9
+
+	measure 'VWAP Latest' = MAX(FactMarketData[VWAP])
+		formatString: #,##0.00
+		lineageTag: f61a87ee-8ca5-47fd-9dfb-64a9ed3c6065
+
+	measure 'Technical Trend State' = IF([Latest Close] > [SMA 50], "BULLISH", "BEARISH")
+		formatString: #,##0.00
+		lineageTag: c39925a8-6b71-4ace-a68e-f81b657828d1
+
+	measure 'ML Accuracy' = AVERAGE(FactModelResults[Accuracy])
+		formatString: #,##0.00
+		lineageTag: df0d9c32-529f-436e-b921-fd5a201b70cd
+
+	measure 'ML Precision' = AVERAGE(FactModelResults[Precision])
+		formatString: #,##0.00
+		lineageTag: 2d37ca37-59b1-4b83-a679-58d3b16d83ce
+
+	measure 'ML Recall' = AVERAGE(FactModelResults[Recall])
+		formatString: #,##0.00
+		lineageTag: d37ae6a8-8077-4d17-8caa-c7444e8bb4a4
+
+	measure 'ML F1 Score' = AVERAGE(FactModelResults[F1])
+		formatString: #,##0.00
+		lineageTag: b08de4e3-e1ba-4a47-bb4e-e3ab81f0c78d
+
+	measure 'ML ROC AUC' = AVERAGE(FactModelResults[RocAuc])
+		formatString: #,##0.00
+		lineageTag: daa8db43-0abb-4a52-854b-e36839db0506
+
+	measure 'Average ML Probability' = AVERAGE(FactSignals[ML_ProbUp])
+		formatString: #,##0.00
+		lineageTag: b37144cd-55a2-470e-8b59-46a22baa9cb3
+
+	measure 'RL Episodes' = COUNTROWS(FactRLEpisodes)
+		formatString: #,##0.00
+		lineageTag: c7863767-3014-4123-bf5f-f97d9939bf85
+
+	measure 'RL Average Reward' = AVERAGE(FactRLEpisodes[EpisodeReward])
+		formatString: #,##0.00
+		lineageTag: 6c440b19-f6a6-42cb-a9c5-fbe876c8c887
+
+	measure 'RL Win Rate' = DIVIDE(COUNTROWS(FILTER(FactRLEpisodes, FactRLEpisodes[EpisodePnL] > 0)), [RL Episodes], 0)
+		formatString: #,##0.00
+		lineageTag: 0fb4c7b0-7345-47fe-aafd-10ebfed63284
+
+	measure 'RL Average Drawdown' = AVERAGE(FactRLEpisodes[MaxDrawdown])
+		formatString: #,##0.00
+		lineageTag: 42ffe4f5-82f1-4e0d-8d77-9f77a70eae41
+
+	measure 'Rolling Return 5' =
+			VAR WindowData = TOPN(5, FactMarketData, FactMarketData[DateTimeKey], DESC)
+			VAR FirstClose = MINX(WindowData, FactMarketData[Close])
+			VAR LastClose = MAXX(WindowData, FactMarketData[Close])
+			RETURN DIVIDE(LastClose - FirstClose, FirstClose, 0)
+		formatString: #,##0.00
+		lineageTag: 26c94917-c874-488d-98ce-82902ef15f05
+
+	measure 'Rolling Volatility 5' = STDEVX.P(TOPN(5, FactMarketData, FactMarketData[DateTimeKey], DESC), FactMarketData[Return1]) * SQRT(252)
+		formatString: #,##0.00
+		lineageTag: f3cef5d2-315f-48ea-abe1-ac5f2020ac63
+
+	measure 'Rolling Sharpe 5' =
+			VAR WindowData = TOPN(5, FactMarketData, FactMarketData[DateTimeKey], DESC)
+			VAR AvgRet = AVERAGEX(WindowData, FactMarketData[Return1])
+			VAR VolRet = STDEVX.P(WindowData, FactMarketData[Return1])
+			RETURN DIVIDE(AvgRet, VolRet, 0) * SQRT(252)
+		formatString: #,##0.00
+		lineageTag: 63005af3-5e32-422a-9820-0428abfb3081
+
+	measure 'Rolling Drawdown 5' =
+			VAR WindowData = TOPN(5, FactMarketData, FactMarketData[DateTimeKey], DESC)
+			VAR PeakClose = MAXX(WindowData, FactMarketData[Close])
+			VAR LastClose = MAXX(TOPN(1, WindowData, FactMarketData[DateTimeKey], DESC), FactMarketData[Close])
+			RETURN DIVIDE(LastClose - PeakClose, PeakClose, 0)
+		formatString: #,##0.00
+		lineageTag: 542ec720-5f64-417c-82ab-a60ca1779f29
+
+	measure 'Rolling Signal Accuracy 5' =
+			VAR WindowSignals = TOPN(5, FILTER(FactSignals, FactSignals[Direction] <> 0), FactSignals[DateTimeKey], DESC)
+			RETURN DIVIDE(
+			    COUNTROWS(FILTER(WindowSignals, SIGN(FactSignals[FutureReturn]) = FactSignals[Direction])),
+			    COUNTROWS(WindowSignals),
+			    0
+			)
+		formatString: #,##0.00
+		lineageTag: 9034df85-805f-4ed2-8e83-9b72589bafc4
+
+	measure 'Rolling Return 10' =
+			VAR WindowData = TOPN(10, FactMarketData, FactMarketData[DateTimeKey], DESC)
+			VAR FirstClose = MINX(WindowData, FactMarketData[Close])
+			VAR LastClose = MAXX(WindowData, FactMarketData[Close])
+			RETURN DIVIDE(LastClose - FirstClose, FirstClose, 0)
+		formatString: #,##0.00
+		lineageTag: 1eef4836-83c0-45df-8108-273b6d58a737
+
+	measure 'Rolling Volatility 10' = STDEVX.P(TOPN(10, FactMarketData, FactMarketData[DateTimeKey], DESC), FactMarketData[Return1]) * SQRT(252)
+		formatString: #,##0.00
+		lineageTag: 01b516ae-e20a-441e-bd39-e1b5efefe26a
+
+	measure 'Rolling Sharpe 10' =
+			VAR WindowData = TOPN(10, FactMarketData, FactMarketData[DateTimeKey], DESC)
+			VAR AvgRet = AVERAGEX(WindowData, FactMarketData[Return1])
+			VAR VolRet = STDEVX.P(WindowData, FactMarketData[Return1])
+			RETURN DIVIDE(AvgRet, VolRet, 0) * SQRT(252)
+		formatString: #,##0.00
+		lineageTag: ad6fc108-57bc-4ef5-9c9c-6a2cb44d263e
+
+	measure 'Rolling Drawdown 10' =
+			VAR WindowData = TOPN(10, FactMarketData, FactMarketData[DateTimeKey], DESC)
+			VAR PeakClose = MAXX(WindowData, FactMarketData[Close])
+			VAR LastClose = MAXX(TOPN(1, WindowData, FactMarketData[DateTimeKey], DESC), FactMarketData[Close])
+			RETURN DIVIDE(LastClose - PeakClose, PeakClose, 0)
+		formatString: #,##0.00
+		lineageTag: 6a83adb0-cd90-470d-a816-7e5a32980e8c
+
+	measure 'Rolling Signal Accuracy 10' =
+			VAR WindowSignals = TOPN(10, FILTER(FactSignals, FactSignals[Direction] <> 0), FactSignals[DateTimeKey], DESC)
+			RETURN DIVIDE(
+			    COUNTROWS(FILTER(WindowSignals, SIGN(FactSignals[FutureReturn]) = FactSignals[Direction])),
+			    COUNTROWS(WindowSignals),
+			    0
+			)
+		formatString: #,##0.00
+		lineageTag: 47ec581a-f140-4860-b389-2b1b0fa7f87a
+
+	measure 'Rolling Return 20' =
+			VAR WindowData = TOPN(20, FactMarketData, FactMarketData[DateTimeKey], DESC)
+			VAR FirstClose = MINX(WindowData, FactMarketData[Close])
+			VAR LastClose = MAXX(WindowData, FactMarketData[Close])
+			RETURN DIVIDE(LastClose - FirstClose, FirstClose, 0)
+		formatString: #,##0.00
+		lineageTag: fb60d220-dbac-46c5-b114-f056d2e99b9a
+
+	measure 'Rolling Volatility 20' = STDEVX.P(TOPN(20, FactMarketData, FactMarketData[DateTimeKey], DESC), FactMarketData[Return1]) * SQRT(252)
+		formatString: #,##0.00
+		lineageTag: 28a1874c-d13e-4444-8227-69fe6de01d48
+
+	measure 'Rolling Sharpe 20' =
+			VAR WindowData = TOPN(20, FactMarketData, FactMarketData[DateTimeKey], DESC)
+			VAR AvgRet = AVERAGEX(WindowData, FactMarketData[Return1])
+			VAR VolRet = STDEVX.P(WindowData, FactMarketData[Return1])
+			RETURN DIVIDE(AvgRet, VolRet, 0) * SQRT(252)
+		formatString: #,##0.00
+		lineageTag: 106949d1-c04a-45c4-8439-ea595698ac00
+
+	measure 'Rolling Drawdown 20' =
+			VAR WindowData = TOPN(20, FactMarketData, FactMarketData[DateTimeKey], DESC)
+			VAR PeakClose = MAXX(WindowData, FactMarketData[Close])
+			VAR LastClose = MAXX(TOPN(1, WindowData, FactMarketData[DateTimeKey], DESC), FactMarketData[Close])
+			RETURN DIVIDE(LastClose - PeakClose, PeakClose, 0)
+		formatString: #,##0.00
+		lineageTag: a9329d51-180b-4edb-af96-1b9519094cb3
+
+	measure 'Rolling Signal Accuracy 20' =
+			VAR WindowSignals = TOPN(20, FILTER(FactSignals, FactSignals[Direction] <> 0), FactSignals[DateTimeKey], DESC)
+			RETURN DIVIDE(
+			    COUNTROWS(FILTER(WindowSignals, SIGN(FactSignals[FutureReturn]) = FactSignals[Direction])),
+			    COUNTROWS(WindowSignals),
+			    0
+			)
+		formatString: #,##0.00
+		lineageTag: 63aefbce-942a-4b24-a0a3-2e2c1641c51d
+
+	measure 'Rolling Return 30' =
+			VAR WindowData = TOPN(30, FactMarketData, FactMarketData[DateTimeKey], DESC)
+			VAR FirstClose = MINX(WindowData, FactMarketData[Close])
+			VAR LastClose = MAXX(WindowData, FactMarketData[Close])
+			RETURN DIVIDE(LastClose - FirstClose, FirstClose, 0)
+		formatString: #,##0.00
+		lineageTag: 82b629cd-62ab-4f79-a7de-6673345a6054
+
+	measure 'Rolling Volatility 30' = STDEVX.P(TOPN(30, FactMarketData, FactMarketData[DateTimeKey], DESC), FactMarketData[Return1]) * SQRT(252)
+		formatString: #,##0.00
+		lineageTag: 3cf7a822-02b1-48c1-b406-58a8c20397f4
+
+	measure 'Rolling Sharpe 30' =
+			VAR WindowData = TOPN(30, FactMarketData, FactMarketData[DateTimeKey], DESC)
+			VAR AvgRet = AVERAGEX(WindowData, FactMarketData[Return1])
+			VAR VolRet = STDEVX.P(WindowData, FactMarketData[Return1])
+			RETURN DIVIDE(AvgRet, VolRet, 0) * SQRT(252)
+		formatString: #,##0.00
+		lineageTag: 04ca9f8c-fc88-40b4-b5fb-a9679b3c6ffb
+
+	measure 'Rolling Drawdown 30' =
+			VAR WindowData = TOPN(30, FactMarketData, FactMarketData[DateTimeKey], DESC)
+			VAR PeakClose = MAXX(WindowData, FactMarketData[Close])
+			VAR LastClose = MAXX(TOPN(1, WindowData, FactMarketData[DateTimeKey], DESC), FactMarketData[Close])
+			RETURN DIVIDE(LastClose - PeakClose, PeakClose, 0)
+		formatString: #,##0.00
+		lineageTag: 3f5017ca-45c5-47f9-bc52-faf622115bad
+
+	measure 'Rolling Signal Accuracy 30' =
+			VAR WindowSignals = TOPN(30, FILTER(FactSignals, FactSignals[Direction] <> 0), FactSignals[DateTimeKey], DESC)
+			RETURN DIVIDE(
+			    COUNTROWS(FILTER(WindowSignals, SIGN(FactSignals[FutureReturn]) = FactSignals[Direction])),
+			    COUNTROWS(WindowSignals),
+			    0
+			)
+		formatString: #,##0.00
+		lineageTag: c603082b-0cba-4c48-a4a4-166d45ad5439
+
+	measure 'Rolling Return 60' =
+			VAR WindowData = TOPN(60, FactMarketData, FactMarketData[DateTimeKey], DESC)
+			VAR FirstClose = MINX(WindowData, FactMarketData[Close])
+			VAR LastClose = MAXX(WindowData, FactMarketData[Close])
+			RETURN DIVIDE(LastClose - FirstClose, FirstClose, 0)
+		formatString: #,##0.00
+		lineageTag: 7986403a-baa1-4d0e-b709-441262e30904
+
+	measure 'Rolling Volatility 60' = STDEVX.P(TOPN(60, FactMarketData, FactMarketData[DateTimeKey], DESC), FactMarketData[Return1]) * SQRT(252)
+		formatString: #,##0.00
+		lineageTag: ca126143-bdda-4171-be2e-b51f7f31f7d2
+
+	measure 'Rolling Sharpe 60' =
+			VAR WindowData = TOPN(60, FactMarketData, FactMarketData[DateTimeKey], DESC)
+			VAR AvgRet = AVERAGEX(WindowData, FactMarketData[Return1])
+			VAR VolRet = STDEVX.P(WindowData, FactMarketData[Return1])
+			RETURN DIVIDE(AvgRet, VolRet, 0) * SQRT(252)
+		formatString: #,##0.00
+		lineageTag: 0fda5bb1-6692-445f-b030-ec0c00a7f680
+
+	measure 'Rolling Drawdown 60' =
+			VAR WindowData = TOPN(60, FactMarketData, FactMarketData[DateTimeKey], DESC)
+			VAR PeakClose = MAXX(WindowData, FactMarketData[Close])
+			VAR LastClose = MAXX(TOPN(1, WindowData, FactMarketData[DateTimeKey], DESC), FactMarketData[Close])
+			RETURN DIVIDE(LastClose - PeakClose, PeakClose, 0)
+		formatString: #,##0.00
+		lineageTag: 3bdca077-e6a6-4f10-bb37-72202927f300
+
+	measure 'Rolling Signal Accuracy 60' =
+			VAR WindowSignals = TOPN(60, FILTER(FactSignals, FactSignals[Direction] <> 0), FactSignals[DateTimeKey], DESC)
+			RETURN DIVIDE(
+			    COUNTROWS(FILTER(WindowSignals, SIGN(FactSignals[FutureReturn]) = FactSignals[Direction])),
+			    COUNTROWS(WindowSignals),
+			    0
+			)
+		formatString: #,##0.00
+		lineageTag: da2447e4-8e76-42df-aa70-3c75da615a6c
+
+	measure 'Rolling Return 90' =
+			VAR WindowData = TOPN(90, FactMarketData, FactMarketData[DateTimeKey], DESC)
+			VAR FirstClose = MINX(WindowData, FactMarketData[Close])
+			VAR LastClose = MAXX(WindowData, FactMarketData[Close])
+			RETURN DIVIDE(LastClose - FirstClose, FirstClose, 0)
+		formatString: #,##0.00
+		lineageTag: 990ab36f-cb19-4ec2-b299-a487f0210f8f
+
+	measure 'Rolling Volatility 90' = STDEVX.P(TOPN(90, FactMarketData, FactMarketData[DateTimeKey], DESC), FactMarketData[Return1]) * SQRT(252)
+		formatString: #,##0.00
+		lineageTag: 63712d80-93e9-4d20-bf4e-f27d4e62484e
+
+	measure 'Rolling Sharpe 90' =
+			VAR WindowData = TOPN(90, FactMarketData, FactMarketData[DateTimeKey], DESC)
+			VAR AvgRet = AVERAGEX(WindowData, FactMarketData[Return1])
+			VAR VolRet = STDEVX.P(WindowData, FactMarketData[Return1])
+			RETURN DIVIDE(AvgRet, VolRet, 0) * SQRT(252)
+		formatString: #,##0.00
+		lineageTag: 73c5c0f4-644b-4e81-80c7-019d8c7b577c
+
+	measure 'Rolling Drawdown 90' =
+			VAR WindowData = TOPN(90, FactMarketData, FactMarketData[DateTimeKey], DESC)
+			VAR PeakClose = MAXX(WindowData, FactMarketData[Close])
+			VAR LastClose = MAXX(TOPN(1, WindowData, FactMarketData[DateTimeKey], DESC), FactMarketData[Close])
+			RETURN DIVIDE(LastClose - PeakClose, PeakClose, 0)
+		formatString: #,##0.00
+		lineageTag: 125b7031-a07b-4d14-8ed5-072c7027edac
+
+	measure 'Rolling Signal Accuracy 90' =
+			VAR WindowSignals = TOPN(90, FILTER(FactSignals, FactSignals[Direction] <> 0), FactSignals[DateTimeKey], DESC)
+			RETURN DIVIDE(
+			    COUNTROWS(FILTER(WindowSignals, SIGN(FactSignals[FutureReturn]) = FactSignals[Direction])),
+			    COUNTROWS(WindowSignals),
+			    0
+			)
+		formatString: #,##0.00
+		lineageTag: 2e89a2b6-9db0-4f4b-9103-647a3bee8d49
+
+	measure 'Rolling Return 120' =
+			VAR WindowData = TOPN(120, FactMarketData, FactMarketData[DateTimeKey], DESC)
+			VAR FirstClose = MINX(WindowData, FactMarketData[Close])
+			VAR LastClose = MAXX(WindowData, FactMarketData[Close])
+			RETURN DIVIDE(LastClose - FirstClose, FirstClose, 0)
+		formatString: #,##0.00
+		lineageTag: 6c54246d-b633-4bc4-ae64-5cfe4017f4cf
+
+	measure 'Rolling Volatility 120' = STDEVX.P(TOPN(120, FactMarketData, FactMarketData[DateTimeKey], DESC), FactMarketData[Return1]) * SQRT(252)
+		formatString: #,##0.00
+		lineageTag: b65a0e80-11ad-4eeb-a646-cd2291b65485
+
+	measure 'Rolling Sharpe 120' =
+			VAR WindowData = TOPN(120, FactMarketData, FactMarketData[DateTimeKey], DESC)
+			VAR AvgRet = AVERAGEX(WindowData, FactMarketData[Return1])
+			VAR VolRet = STDEVX.P(WindowData, FactMarketData[Return1])
+			RETURN DIVIDE(AvgRet, VolRet, 0) * SQRT(252)
+		formatString: #,##0.00
+		lineageTag: d5c748c9-2f70-4c06-8380-dca14efe87bf
+
+	measure 'Rolling Drawdown 120' =
+			VAR WindowData = TOPN(120, FactMarketData, FactMarketData[DateTimeKey], DESC)
+			VAR PeakClose = MAXX(WindowData, FactMarketData[Close])
+			VAR LastClose = MAXX(TOPN(1, WindowData, FactMarketData[DateTimeKey], DESC), FactMarketData[Close])
+			RETURN DIVIDE(LastClose - PeakClose, PeakClose, 0)
+		formatString: #,##0.00
+		lineageTag: 8eda98dc-7ec6-43c4-a3b3-ba6ea1ea999e
+
+	measure 'Rolling Signal Accuracy 120' =
+			VAR WindowSignals = TOPN(120, FILTER(FactSignals, FactSignals[Direction] <> 0), FactSignals[DateTimeKey], DESC)
+			RETURN DIVIDE(
+			    COUNTROWS(FILTER(WindowSignals, SIGN(FactSignals[FutureReturn]) = FactSignals[Direction])),
+			    COUNTROWS(WindowSignals),
+			    0
+			)
+		formatString: #,##0.00
+		lineageTag: aac69a4d-8f78-4ed6-984c-74130688e1b6
+
+	measure 'Rolling Return 180' =
+			VAR WindowData = TOPN(180, FactMarketData, FactMarketData[DateTimeKey], DESC)
+			VAR FirstClose = MINX(WindowData, FactMarketData[Close])
+			VAR LastClose = MAXX(WindowData, FactMarketData[Close])
+			RETURN DIVIDE(LastClose - FirstClose, FirstClose, 0)
+		formatString: #,##0.00
+		lineageTag: 2c6dacd1-da4e-48b4-aa19-2c1c6a4107ad
+
+	measure 'Rolling Volatility 180' = STDEVX.P(TOPN(180, FactMarketData, FactMarketData[DateTimeKey], DESC), FactMarketData[Return1]) * SQRT(252)
+		formatString: #,##0.00
+		lineageTag: ba00dd86-4cfc-4b85-a73e-e14a89c80f07
+
+	measure 'Rolling Sharpe 180' =
+			VAR WindowData = TOPN(180, FactMarketData, FactMarketData[DateTimeKey], DESC)
+			VAR AvgRet = AVERAGEX(WindowData, FactMarketData[Return1])
+			VAR VolRet = STDEVX.P(WindowData, FactMarketData[Return1])
+			RETURN DIVIDE(AvgRet, VolRet, 0) * SQRT(252)
+		formatString: #,##0.00
+		lineageTag: 434f18e5-5144-47cd-855c-0419c962443f
+
+	measure 'Rolling Drawdown 180' =
+			VAR WindowData = TOPN(180, FactMarketData, FactMarketData[DateTimeKey], DESC)
+			VAR PeakClose = MAXX(WindowData, FactMarketData[Close])
+			VAR LastClose = MAXX(TOPN(1, WindowData, FactMarketData[DateTimeKey], DESC), FactMarketData[Close])
+			RETURN DIVIDE(LastClose - PeakClose, PeakClose, 0)
+		formatString: #,##0.00
+		lineageTag: 963df9ca-cff9-430d-b740-726423280524
+
+	measure 'Rolling Signal Accuracy 180' =
+			VAR WindowSignals = TOPN(180, FILTER(FactSignals, FactSignals[Direction] <> 0), FactSignals[DateTimeKey], DESC)
+			RETURN DIVIDE(
+			    COUNTROWS(FILTER(WindowSignals, SIGN(FactSignals[FutureReturn]) = FactSignals[Direction])),
+			    COUNTROWS(WindowSignals),
+			    0
+			)
+		formatString: #,##0.00
+		lineageTag: e41ff192-a070-4091-bda5-e271d8467065
+
+	measure 'Rolling Return 252' =
+			VAR WindowData = TOPN(252, FactMarketData, FactMarketData[DateTimeKey], DESC)
+			VAR FirstClose = MINX(WindowData, FactMarketData[Close])
+			VAR LastClose = MAXX(WindowData, FactMarketData[Close])
+			RETURN DIVIDE(LastClose - FirstClose, FirstClose, 0)
+		formatString: #,##0.00
+		lineageTag: 05572a75-2edb-4e83-9676-f072cdf02552
+
+	measure 'Rolling Volatility 252' = STDEVX.P(TOPN(252, FactMarketData, FactMarketData[DateTimeKey], DESC), FactMarketData[Return1]) * SQRT(252)
+		formatString: #,##0.00
+		lineageTag: 6975cd3d-7dbc-4ff9-a881-1c31c2cac706
+
+	measure 'Rolling Sharpe 252' =
+			VAR WindowData = TOPN(252, FactMarketData, FactMarketData[DateTimeKey], DESC)
+			VAR AvgRet = AVERAGEX(WindowData, FactMarketData[Return1])
+			VAR VolRet = STDEVX.P(WindowData, FactMarketData[Return1])
+			RETURN DIVIDE(AvgRet, VolRet, 0) * SQRT(252)
+		formatString: #,##0.00
+		lineageTag: e54dc842-a06f-4df6-a2a8-b3b3b5165b40
+
+	measure 'Rolling Drawdown 252' =
+			VAR WindowData = TOPN(252, FactMarketData, FactMarketData[DateTimeKey], DESC)
+			VAR PeakClose = MAXX(WindowData, FactMarketData[Close])
+			VAR LastClose = MAXX(TOPN(1, WindowData, FactMarketData[DateTimeKey], DESC), FactMarketData[Close])
+			RETURN DIVIDE(LastClose - PeakClose, PeakClose, 0)
+		formatString: #,##0.00
+		lineageTag: 668d0244-4c11-447f-9c8e-b9f26793982f
+
+	measure 'Rolling Signal Accuracy 252' =
+			VAR WindowSignals = TOPN(252, FILTER(FactSignals, FactSignals[Direction] <> 0), FactSignals[DateTimeKey], DESC)
+			RETURN DIVIDE(
+			    COUNTROWS(FILTER(WindowSignals, SIGN(FactSignals[FutureReturn]) = FactSignals[Direction])),
+			    COUNTROWS(WindowSignals),
+			    0
+			)
+		formatString: #,##0.00
+		lineageTag: 03ccdb58-c034-47fb-99e4-8f9ac80f388e
+
+	measure 'Confidence 50+ Signals' = CALCULATE([Total Signals], FactSignals[Confidence] >= 50)
+		formatString: #,##0.00
+		lineageTag: 8839034d-dd0c-43c1-b80d-3d1a5eb26164
+
+	measure 'Confidence 50+ Hit Rate' =
+			VAR RowsToScore = FILTER(FactSignals, FactSignals[Confidence] >= 50 && FactSignals[Direction] <> 0)
+			RETURN DIVIDE(
+			    COUNTROWS(FILTER(RowsToScore, SIGN(FactSignals[FutureReturn]) = FactSignals[Direction])),
+			    COUNTROWS(RowsToScore),
+			    0
+			)
+		formatString: #,##0.00
+		lineageTag: 5e5bee1b-1f8d-4f18-85f5-dc7ba4d6ede5
+
+	measure 'Confidence 60+ Signals' = CALCULATE([Total Signals], FactSignals[Confidence] >= 60)
+		formatString: #,##0.00
+		lineageTag: 1a2e7d7c-751a-43d2-9cbf-6a1082b3f7ef
+
+	measure 'Confidence 60+ Hit Rate' =
+			VAR RowsToScore = FILTER(FactSignals, FactSignals[Confidence] >= 60 && FactSignals[Direction] <> 0)
+			RETURN DIVIDE(
+			    COUNTROWS(FILTER(RowsToScore, SIGN(FactSignals[FutureReturn]) = FactSignals[Direction])),
+			    COUNTROWS(RowsToScore),
+			    0
+			)
+		formatString: #,##0.00
+		lineageTag: 5e830ebd-5bdf-42ac-93bc-1c46199c1f40
+
+	measure 'Confidence 70+ Signals' = CALCULATE([Total Signals], FactSignals[Confidence] >= 70)
+		formatString: #,##0.00
+		lineageTag: bc40796a-f718-4213-a362-d757ee669ab8
+
+	measure 'Confidence 70+ Hit Rate' =
+			VAR RowsToScore = FILTER(FactSignals, FactSignals[Confidence] >= 70 && FactSignals[Direction] <> 0)
+			RETURN DIVIDE(
+			    COUNTROWS(FILTER(RowsToScore, SIGN(FactSignals[FutureReturn]) = FactSignals[Direction])),
+			    COUNTROWS(RowsToScore),
+			    0
+			)
+		formatString: #,##0.00
+		lineageTag: a396cb57-0d68-4878-9339-7729b9198c34
+
+	measure 'Confidence 80+ Signals' = CALCULATE([Total Signals], FactSignals[Confidence] >= 80)
+		formatString: #,##0.00
+		lineageTag: 983614f0-8b58-4f0f-89bb-cf2b7bffb626
+
+	measure 'Confidence 80+ Hit Rate' =
+			VAR RowsToScore = FILTER(FactSignals, FactSignals[Confidence] >= 80 && FactSignals[Direction] <> 0)
+			RETURN DIVIDE(
+			    COUNTROWS(FILTER(RowsToScore, SIGN(FactSignals[FutureReturn]) = FactSignals[Direction])),
+			    COUNTROWS(RowsToScore),
+			    0
+			)
+		formatString: #,##0.00
+		lineageTag: 10e7a01e-5f75-451c-87f4-ff8adaa413fd
+
+	measure 'Confidence 90+ Signals' = CALCULATE([Total Signals], FactSignals[Confidence] >= 90)
+		formatString: #,##0.00
+		lineageTag: b2992c88-d4fb-4930-99ec-fcca64b51a3b
+
+	measure 'Confidence 90+ Hit Rate' =
+			VAR RowsToScore = FILTER(FactSignals, FactSignals[Confidence] >= 90 && FactSignals[Direction] <> 0)
+			RETURN DIVIDE(
+			    COUNTROWS(FILTER(RowsToScore, SIGN(FactSignals[FutureReturn]) = FactSignals[Direction])),
+			    COUNTROWS(RowsToScore),
+			    0
+			)
+		formatString: #,##0.00
+		lineageTag: 78678e4e-0671-48d6-89ef-0951a10c6ad7
+
+	column DateTime
+		dataType: dateTime
+		lineageTag: 7bc329ea-c141-4416-9bc4-ea02027efb6e
+		sourceColumn: DateTime
+
+	column PairID
+		dataType: int64
+		lineageTag: 604f8b96-6c24-4d96-88b3-71c5f719b036
+		sourceColumn: PairID
+
+	column PairName
+		dataType: string
+		lineageTag: 4aae2bc0-a75e-401c-94bd-dcefe9e6ee3b
+		sourceColumn: PairName
+
+	column Close
+		dataType: double
+		lineageTag: b848679d-1823-402a-9ca9-a59a0d426461
+		sourceColumn: Close
+
+	column TechnicalScore
+		dataType: double
+		lineageTag: 15d35c0f-bb5b-48ff-a102-440a72ed543a
+		sourceColumn: TechnicalScore
+
+	column ML_ProbUp
+		dataType: double
+		lineageTag: 1537fb97-bebd-42bb-bf32-17ce8bad2577
+		sourceColumn: ML_ProbUp
+
+	column ML_Score
+		dataType: double
+		lineageTag: 8c7e7601-ffc4-4920-95a0-ad40b56b24a1
+		sourceColumn: ML_Score
+
+	column EnsembleScore
+		dataType: double
+		lineageTag: df1c236e-1dae-4bf1-950f-b3cf3036d8a0
+		sourceColumn: EnsembleScore
+
+	column Confidence
+		dataType: double
+		lineageTag: e48b5742-5fe8-4208-8c87-c48ff7a3404d
+		sourceColumn: Confidence
+
+	column SignalType
+		dataType: string
+		lineageTag: 9945f79f-5c84-4ad8-9354-699ec341764a
+		sourceColumn: SignalType
+
+	column Direction
+		dataType: int64
+		lineageTag: 6dc5a86c-6f8e-4e7e-8e51-6c48c3c28cdf
+		sourceColumn: Direction
+
+	column StopLoss
+		dataType: double
+		lineageTag: 0a8d08cf-f86c-4c4c-b0fb-95a5df92b023
+		sourceColumn: StopLoss
+
+	column TakeProfit
+		dataType: double
+		lineageTag: f312b966-8d1c-4c51-82b0-7f98fd48150d
+		sourceColumn: TakeProfit
+
+	column RiskReward
+		dataType: int64
+		lineageTag: 6deab209-f4e0-40a7-a9b4-bc90891c29aa
+		sourceColumn: RiskReward
+
+	column SuggestedUnits
+		dataType: double
+		lineageTag: e817536b-0929-46ac-a533-98dcbe11e985
+		sourceColumn: SuggestedUnits
+
+	column DateKey
+		dataType: dateTime
+		lineageTag: e6b13d07-5899-4cd8-a64c-31476f2f80a5
+		sourceColumn: DateKey
+
+	column TimeKey
+		dataType: int64
+		lineageTag: 96f17078-e045-4b42-81d0-60fbe702c53b
+		sourceColumn: TimeKey
+
+	column DateTimeKey
+		dataType: dateTime
+		lineageTag: 80330f14-535f-4cf9-8d52-ae7fc66018ef
+		sourceColumn: DateTimeKey
+
+	column FutureReturn
+		dataType: double
+		lineageTag: 07134cad-6ec8-41ba-b463-79093de29569
+		sourceColumn: FutureReturn
+
+	partition FactSignals_Partition = m
+		mode: import
+		dataView: full
+		source =
+				let
+				    Data = #table({"DateTime", "PairID", "PairName", "Close", "TechnicalScore", "ML_ProbUp", "ML_Score", "EnsembleScore", "Confidence", "SignalType", "Direction", "StopLoss", "TakeProfit", "RiskReward", "SuggestedUnits", "DateKey", "TimeKey", "DateTimeKey", "FutureReturn"}, {
+				        {#datetime(2023, 1, 1, 0, 0, 0), 1, "EUR/USD", 1.08054, -0.46499999999999997, 0.26472229565800337, -0.47055540868399326, -0.4669443930393976, 66.5522860565482, "SELL", -1, 1.0837816200000001, 1.0740567600000002, 2, 308487.73144291516, #datetime(2023, 1, 1, 0, 0, 0), 0, #datetime(2023, 1, 1, 0, 0, 0), null},
+				        {#datetime(2023, 1, 1, 1, 0, 0), 1, "EUR/USD", 1.08028, -0.46499999999999997, 0.21473274072932205, -0.570534518541356, -0.5019370814894746, 67.87924634808495, "SELL", -1, 1.0835208399999998, 1.0737983199999999, 2, 308561.9777588611, #datetime(2023, 1, 1, 0, 0, 0), 100, #datetime(2023, 1, 1, 1, 0, 0), null},
+				        {#datetime(2023, 1, 1, 2, 0, 0), 1, "EUR/USD", 1.08054, -0.345, 0.10316546412564503, -0.7936690717487099, -0.5020341751120484, 67.04179729504018, "SELL", -1, 1.0837816200000001, 1.0740567600000002, 2, 308487.73144291516, #datetime(2023, 1, 1, 0, 0, 0), 200, #datetime(2023, 1, 1, 2, 0, 0), null},
+				        {#datetime(2023, 1, 1, 3, 0, 0), 1, "EUR/USD", 1.08088, -0.345, 0.07673028557542186, -0.8465394288491563, -0.5205388000972047, 67.12556687876986, "SELL", -1, 1.0841226400000001, 1.0743947200000001, 2, 308390.6940024107, #datetime(2023, 1, 1, 0, 0, 0), 300, #datetime(2023, 1, 1, 3, 0, 0), null},
+				        {#datetime(2023, 1, 1, 4, 0, 0), 1, "EUR/USD", 1.0803, -0.46499999999999997, 0.29309693402744474, -0.4138061319451105, -0.4470821461807886, 62.60605987826907, "SELL", -1, 1.0835409, 1.0738182, 2, 308556.2652349665, #datetime(2023, 1, 1, 0, 0, 0), 400, #datetime(2023, 1, 1, 4, 0, 0), null},
+				        {#datetime(2023, 1, 1, 5, 0, 0), 1, "EUR/USD", 1.07998, -0.46499999999999997, 0.3617839773053039, -0.27643204538939214, -0.39900121588628723, 58.95006079431437, "SELL", -1, 1.08321994, 1.0735001199999998, 2, 308647.6910066186, #datetime(2023, 1, 1, 0, 0, 0), 500, #datetime(2023, 1, 1, 5, 0, 0), null},
+				        {#datetime(2023, 1, 1, 6, 0, 0), 1, "EUR/USD", 1.08087, -0.345, 0.2395639476509532, -0.5208721046980935, -0.4065552366443327, 59.32776183221664, "SELL", -1, 1.08411261, 1.07438478, 2, 308393.54717341566, #datetime(2023, 1, 1, 0, 0, 0), 600, #datetime(2023, 1, 1, 6, 0, 0), null},
+				        {#datetime(2023, 1, 1, 7, 0, 0), 1, "EUR/USD", 1.08108, -0.345, 0.27433645916424065, -0.4513270816715187, -0.38221447858503155, 61.47478856634634, "SELL", -1, 1.08432324, 1.07459352, 2, 308333.64166697685, #datetime(2023, 1, 1, 0, 0, 0), 700, #datetime(2023, 1, 1, 7, 0, 0), null},
+				        {#datetime(2023, 1, 1, 8, 0, 0), 1, "EUR/USD", 1.08058, -0.345, 0.20246852754001463, -0.5950629449199707, -0.4325220307219897, 64.83130841833223, "SELL", -1, 1.08382174, 1.07409652, 2, 308476.3121039942, #datetime(2023, 1, 1, 0, 0, 0), 800, #datetime(2023, 1, 1, 8, 0, 0), null},
+				        {#datetime(2023, 1, 1, 9, 0, 0), 1, "EUR/USD", 1.08017, -0.28500000000000003, 0.4532935537938284, -0.09341289241234318, -0.21794451234432013, 54.100992110270866, "SELL", -1, 1.08341051, 1.07368898, 2, 308593.4004215463, #datetime(2023, 1, 1, 0, 0, 0), 900, #datetime(2023, 1, 1, 9, 0, 0), null},
+				        {#datetime(2023, 1, 1, 10, 0, 0), 1, "EUR/USD", 1.07926, -0.28500000000000003, 0.5818305137647598, 0.1636610275295196, -0.12796864036466815, 36.33251951374337, "HOLD", 0, 1.07602222, 1.08573556, 2, 0.0, #datetime(2023, 1, 1, 0, 0, 0), 1000, #datetime(2023, 1, 1, 10, 0, 0), null},
+				        {#datetime(2023, 1, 1, 11, 0, 0), 1, "EUR/USD", 1.07906, -0.28500000000000003, 0.49794668086709837, -0.004106638265803264, -0.18668732339303118, 50.42303947370456, "HOLD", 0, 1.07582282, 1.0855343599999998, 2, 0.0, #datetime(2023, 1, 1, 0, 0, 0), 1100, #datetime(2023, 1, 1, 11, 0, 0), null},
+				        {#datetime(2023, 1, 1, 12, 0, 0), 1, "EUR/USD", 1.07945, -0.28500000000000003, 0.7013961307534152, 0.40279226150683045, -0.04427270847260939, 31.30444446107679, "HOLD", 0, 1.07621165, 1.0859267, 2, 0.0, #datetime(2023, 1, 1, 0, 0, 0), 1200, #datetime(2023, 1, 1, 12, 0, 0), null},
+				        {#datetime(2023, 1, 1, 13, 0, 0), 1, "EUR/USD", 1.08114, -0.0975, 0.257339167737405, -0.48532166452519, -0.2332375825838165, 52.761925205990714, "SELL", -1, 1.0827222493468558, 1.0779755013062884, 2, 632011.6370957396, #datetime(2023, 1, 1, 0, 0, 0), 1300, #datetime(2023, 1, 1, 13, 0, 0), null},
+				        {#datetime(2023, 1, 1, 14, 0, 0), 1, "EUR/USD", 1.0809, -0.014999999999999993, 0.3628362403339559, -0.2743275193320882, -0.10576463176623087, 44.28823158831155, "HOLD", 0, 1.0793193398922054, 1.0840613202155893, 2, 0.0, #datetime(2023, 1, 1, 0, 0, 0), 1400, #datetime(2023, 1, 1, 14, 0, 0), null},
+				        {#datetime(2023, 1, 1, 15, 0, 0), 1, "EUR/USD", 1.08036, -0.16499999999999998, 0.25393848095927885, -0.4921230380814423, -0.27949306332850476, 56.757357751319844, "SELL", -1, 1.0819531129572377, 1.0771737740855243, 2, 627701.8810605088, #datetime(2023, 1, 1, 0, 0, 0), 1500, #datetime(2023, 1, 1, 15, 0, 0), null},
+				        {#datetime(2023, 1, 1, 16, 0, 0), 1, "EUR/USD", 1.08047, -0.014999999999999993, 0.46420487787352827, -0.07159024425294347, -0.0348065854885302, 41.14997036173678, "HOLD", 0, 1.0788942522539935, 1.0836214954920131, 2, 0.0, #datetime(2023, 1, 1, 0, 0, 0), 1600, #datetime(2023, 1, 1, 16, 0, 0), null},
+				        {#datetime(2023, 1, 1, 17, 0, 0), 1, "EUR/USD", 1.07888, -0.2025, 0.2936184826759392, -0.4127630346481216, -0.27609206212684256, 55.73690630076976, "SELL", -1, 1.0805328371927205, 1.0755743256145593, 2, 605020.2672134098, #datetime(2023, 1, 1, 0, 0, 0), 1700, #datetime(2023, 1, 1, 17, 0, 0), null},
+				        {#datetime(2023, 1, 1, 18, 0, 0), 1, "EUR/USD", 1.07871, -0.28500000000000003, 0.08818434094551057, -0.8236313181089788, -0.4735209613381426, 62.67604806690713, "SELL", -1, 1.0803776345360976, 1.075374730927805, 2, 599651.7692300399, #datetime(2023, 1, 1, 0, 0, 0), 1800, #datetime(2023, 1, 1, 18, 0, 0), null},
+				        {#datetime(2023, 1, 1, 19, 0, 0), 1, "EUR/USD", 1.07863, -0.22499999999999998, 0.28838565353560974, -0.4232286929287805, -0.29438004252507316, 58.3397545439218, "SELL", -1, 1.080283517783519, 1.0753229644329618, 2, 604771.2398180345, #datetime(2023, 1, 1, 0, 0, 0), 1900, #datetime(2023, 1, 1, 19, 0, 0), null},
+				        {#datetime(2023, 1, 1, 20, 0, 0), 1, "EUR/USD", 1.07869, -0.22499999999999998, 0.6911663466044033, 0.3823326932088067, -0.012433557376917648, 27.62167786884588, "HOLD", 0, 1.077001376343875, 1.0820672473122497, 2, 0.0, #datetime(2023, 1, 1, 0, 0, 0), 2000, #datetime(2023, 1, 1, 20, 0, 0), null},
+				        {#datetime(2023, 1, 1, 21, 0, 0), 1, "EUR/USD", 1.07743, -0.21749999999999997, 0.46499748503896093, -0.07000502992207813, -0.1658767604727273, 48.104939100339685, "HOLD", 0, 1.0756605637478842, 1.080968872504232, 2, 0.0, #datetime(2023, 1, 1, 0, 0, 0), 2100, #datetime(2023, 1, 1, 21, 0, 0), null},
+				        {#datetime(2023, 1, 1, 22, 0, 0), 1, "EUR/USD", 1.07895, -0.46499999999999997, 0.8280076680891895, 0.6560153361783789, -0.07264463233756735, 35.25398626748255, "HOLD", 0, 1.0770637377658925, 1.0827225244682155, 2, 0.0, #datetime(2023, 1, 1, 0, 0, 0), 2200, #datetime(2023, 1, 1, 22, 0, 0), null},
+				        {#datetime(2023, 1, 1, 23, 0, 0), 1, "EUR/USD", 1.07833, -0.46499999999999997, 0.9572520178568703, 0.9145040357137406, 0.017826412499809208, 31.243562515571647, "HOLD", 0, 1.0764295422111858, 1.0821309155776286, 2, 0.0, #datetime(2023, 1, 1, 0, 0, 0), 2300, #datetime(2023, 1, 1, 23, 0, 0), null},
+				        {#datetime(2023, 1, 2, 0, 0, 0), 1, "EUR/USD", 1.07719, -0.20249999999999996, 0.9297855113812507, 0.8595710227625013, 0.16922485796687545, 35.46124289834377, "HOLD", 0, 1.0752495749103868, 1.0810708501792266, 2, 0.0, #datetime(2023, 1, 2, 0, 0, 0), 0, #datetime(2023, 1, 2, 0, 0, 0), null},
+				        {#datetime(2023, 1, 2, 1, 0, 0), 1, "EUR/USD", 1.07684, -0.3225, 0.853512576700909, 0.7070251534018179, 0.03783380369063624, 30.54506866973398, "HOLD", 0, 1.0749685338453592, 1.0805829323092817, 2, 0.0, #datetime(2023, 1, 2, 0, 0, 0), 100, #datetime(2023, 1, 2, 1, 0, 0), null},
+				        {#datetime(2023, 1, 2, 2, 0, 0), 1, "EUR/USD", 1.07511, -0.24526923765803055, 0.6297752648572005, 0.25955052971440096, -0.06858231907767955, 35.05494364796122, "HOLD", 0, 1.073171852856405, 1.0789862942871902, 2, 0.0, #datetime(2023, 1, 2, 0, 0, 0), 200, #datetime(2023, 1, 2, 2, 0, 0), null},
+				        {#datetime(2023, 1, 2, 3, 0, 0), 1, "EUR/USD", 1.07369, -0.24783846036487203, 0.21153553306825126, -0.5769289338634975, -0.36302012608939094, 65.94082617684812, "SELL", -1, 1.0757114937761956, 1.0696470124476092, 2, 494683.6897425455, #datetime(2023, 1, 2, 0, 0, 0), 300, #datetime(2023, 1, 2, 3, 0, 0), null},
+				        {#datetime(2023, 1, 2, 4, 0, 0), 1, "EUR/USD", 1.07401, -0.24972933609096779, 0.1702817092486757, -0.6594365815026486, -0.393126871985056, 63.88997853231682, "SELL", -1, 1.0760360299350384, 1.0699579401299226, 2, 493576.1227935568, #datetime(2023, 1, 2, 0, 0, 0), 400, #datetime(2023, 1, 2, 4, 0, 0), null},
+				        {#datetime(2023, 1, 2, 5, 0, 0), 1, "EUR/USD", 1.07471, -0.3455831373144089, 0.1653854909241598, -0.6692290181516805, -0.4588591956074539, 66.87023342249287, "SELL", -1, 1.0767091706539644, 1.070711658692071, 2, 500207.4225214286, #datetime(2023, 1, 2, 0, 0, 0), 500, #datetime(2023, 1, 2, 5, 0, 0), null},
+				        {#datetime(2023, 1, 2, 6, 0, 0), 1, "EUR/USD", 1.07559, -0.39590420148898264, 0.4294533398835477, -0.14109332023290455, -0.30672039304935533, 58.76247195585756, "SELL", -1, 1.0776499441786813, 1.0714701116426375, 2, 485450.0477970119, #datetime(2023, 1, 2, 0, 0, 0), 600, #datetime(2023, 1, 2, 6, 0, 0), null},
+				        {#datetime(2023, 1, 2, 7, 0, 0), 1, "EUR/USD", 1.07472, -0.5329554474852646, 0.5754002506636829, 0.1508005013273659, -0.2936408654008439, 48.131067511685366, "SELL", -1, 1.0767399481659183, 1.0706801036681632, 2, 495062.20846281736, #datetime(2023, 1, 2, 0, 0, 0), 700, #datetime(2023, 1, 2, 7, 0, 0), null},
+				        {#datetime(2023, 1, 2, 8, 0, 0), 1, "EUR/USD", 1.07443, -0.5307502599515415, 0.7583174765968811, 0.5166349531937622, -0.16416543535068523, 39.450224022472426, "HOLD", 0, 1.0723625481316472, 1.0785649037367055, 2, 0.0, #datetime(2023, 1, 2, 0, 0, 0), 800, #datetime(2023, 1, 2, 8, 0, 0), null},
+				        {#datetime(2023, 1, 2, 9, 0, 0), 1, "EUR/USD", 1.07495, -0.5287025858130844, 0.5139934416041824, 0.027986883208364732, -0.3338612716555772, 50.292831586110466, "SELL", -1, 1.0769329910206134, 1.0709840179587735, 2, 504288.718206465, #datetime(2023, 1, 2, 0, 0, 0), 900, #datetime(2023, 1, 2, 9, 0, 0), null},
+				        {#datetime(2023, 1, 2, 10, 0, 0), 1, "EUR/USD", 1.07447, -0.5276965004251986, 0.3115228034428792, -0.3769543931142416, -0.47493676286636366, 68.4311531514943, "SELL", -1, 1.0764056345191408, 1.0705987309617182, 2, 516626.45510366425, #datetime(2023, 1, 2, 0, 0, 0), 1000, #datetime(2023, 1, 2, 10, 0, 0), null},
+				        {#datetime(2023, 1, 2, 11, 0, 0), 1, "EUR/USD", 1.07489, -0.5259920245957674, 0.4592261491317212, -0.08154770173655757, -0.370436511595044, 62.250908383445996, "SELL", -1, 1.0767709463392021, 1.0711281073215955, 2, 531647.2773083678, #datetime(2023, 1, 2, 0, 0, 0), 1100, #datetime(2023, 1, 2, 11, 0, 0), null},
+				        {#datetime(2023, 1, 2, 12, 0, 0), 1, "EUR/USD", 1.07605, 0.016842081025161024, 0.42783787178850297, -0.14432425642299407, -0.03956613708169326, 33.040931713389654, "HOLD", 0, 1.0741180498278835, 1.0799139003442326, 2, 0.0, #datetime(2023, 1, 2, 0, 0, 0), 1200, #datetime(2023, 1, 2, 12, 0, 0), null},
+				        {#datetime(2023, 1, 2, 13, 0, 0), 1, "EUR/USD", 1.0766, 0.016755982571340023, 0.4466491048656497, -0.10670179026870064, -0.026454237922674206, 33.06343828768868, "HOLD", 0, 1.0746967605544633, 1.0804064788910732, 2, 0.0, #datetime(2023, 1, 2, 0, 0, 0), 1300, #datetime(2023, 1, 2, 13, 0, 0), null},
+				        {#datetime(2023, 1, 2, 14, 0, 0), 1, "EUR/USD", 1.07763, -0.07530208102657503, 0.20688490503616933, -0.5862301899276614, -0.25412691914195523, 56.831968655748014, "SELL", -1, 1.0795451509137126, 1.0737996981725748, 2, 522152.0627121215, #datetime(2023, 1, 2, 0, 0, 0), 1400, #datetime(2023, 1, 2, 14, 0, 0), null},
+				        {#datetime(2023, 1, 2, 15, 0, 0), 1, "EUR/USD", 1.07737, -0.07497688915112682, 0.1710340869247069, -0.6579318261505862, -0.27901111710093757, 57.93011833394808, "SELL", -1, 1.0792372829913046, 1.0736354340173908, 2, 535537.4652137208, #datetime(2023, 1, 2, 0, 0, 0), 1500, #datetime(2023, 1, 2, 15, 0, 0), null},
+				        {#datetime(2023, 1, 2, 16, 0, 0), 1, "EUR/USD", 1.07687, 0.01657293640298563, 0.3825728061942989, -0.2348543876114022, -0.0714266270020501, 35.37075944873219, "HOLD", 0, 1.0750364515080744, 1.0805370969838513, 2, 0.0, #datetime(2023, 1, 2, 0, 0, 0), 1600, #datetime(2023, 1, 2, 16, 0, 0), null},
+				        {#datetime(2023, 1, 2, 17, 0, 0), 1, "EUR/USD", 1.0776, 0.016582150025215115, 0.09298195650973048, -0.814036086980539, -0.2741342329267988, 43.87101169677014, "SELL", -1, 1.079546866456788, 1.0737062670864237, 2, 513645.9136749317, #datetime(2023, 1, 2, 0, 0, 0), 1700, #datetime(2023, 1, 2, 17, 0, 0), null},
+				        {#datetime(2023, 1, 2, 18, 0, 0), 1, "EUR/USD", 1.07542, -0.11534946123168086, 0.3912302768128002, -0.2175394463743996, -0.15111595603163241, 54.12345249296256, "HOLD", 0, 1.0733400525758396, 1.0795798948483208, 2, 0.0, #datetime(2023, 1, 2, 0, 0, 0), 1800, #datetime(2023, 1, 2, 18, 0, 0), null},
+				        {#datetime(2023, 1, 2, 19, 0, 0), 1, "EUR/USD", 1.07529, -0.27889781136757785, 0.38845795430146435, -0.2230840913970713, -0.2593630093779006, 58.11875969632001, "SELL", -1, 1.0773617368938633, 1.0711465262122737, 2, 482686.7750254166, #datetime(2023, 1, 2, 0, 0, 0), 1900, #datetime(2023, 1, 2, 19, 0, 0), null},
+				        {#datetime(2023, 1, 2, 20, 0, 0), 1, "EUR/USD", 1.07719, 0.016380742249534935, 0.20455871600875492, -0.5908825679824902, -0.19616141633167383, 42.07093719158792, "HOLD", 0, 1.075030530027127, 1.081508939945746, 2, 0.0, #datetime(2023, 1, 2, 0, 0, 0), 2000, #datetime(2023, 1, 2, 20, 0, 0), null},
+				        {#datetime(2023, 1, 2, 21, 0, 0), 1, "EUR/USD", 1.0783, 0.05746576614948192, 0.11530331187423748, -0.769393376251525, -0.23193493369087048, 45.6315103635577, "SELL", -1, 1.0804670078319536, 1.0739659843360931, 2, 461465.798717718, #datetime(2023, 1, 2, 0, 0, 0), 2100, #datetime(2023, 1, 2, 21, 0, 0), null},
+				        {#datetime(2023, 1, 2, 22, 0, 0), 1, "EUR/USD", 1.07481, 0.008181895700109139, 0.45221005349312876, -0.09557989301374248, -0.02813473034973893, 32.35180367379924, "HOLD", 0, 1.0723799212989005, 1.0796701574021994, 2, 0.0, #datetime(2023, 1, 2, 0, 0, 0), 2200, #datetime(2023, 1, 2, 22, 0, 0), null},
+				        {#datetime(2023, 1, 2, 23, 0, 0), 1, "EUR/USD", 1.07327, -0.3520239478508947, 0.6531503109110964, 0.30630062182219286, -0.12161034846531407, 36.18565256624176, "HOLD", 0, 1.070821712634693, 1.0781665747306135, 2, 0.0, #datetime(2023, 1, 2, 0, 0, 0), 2300, #datetime(2023, 1, 2, 23, 0, 0), null},
+				        {#datetime(2023, 1, 3, 0, 0, 0), 1, "EUR/USD", 1.07222, -0.3530739459067723, 0.3492278279470176, -0.30154434410596476, -0.33503858527648966, 58.596017255152134, "SELL", -1, 1.074627338267785, 1.06740532346443, 2, 415396.54538044106, #datetime(2023, 1, 3, 0, 0, 0), 0, #datetime(2023, 1, 3, 0, 0, 0), null},
+				        {#datetime(2023, 1, 3, 1, 0, 0), 1, "EUR/USD", 1.0718, -0.3547823794920571, 0.02266967343427874, -0.9546606531314425, -0.564739775265842, 71.86353513263742, "SELL", -1, 1.0742175283915147, 1.066964943216971, 2, 413645.60743523226, #datetime(2023, 1, 3, 0, 0, 0), 100, #datetime(2023, 1, 3, 1, 0, 0), null},
+				        {#datetime(2023, 1, 3, 2, 0, 0), 1, "EUR/USD", 1.07164, -0.3563687821069643, 0.3141057452482507, -0.3717885095034986, -0.3617656866957514, 60.585967467909605, "SELL", -1, 1.0739405620778348, 1.06703887584433, 2, 434676.3817567196, #datetime(2023, 1, 3, 0, 0, 0), 200, #datetime(2023, 1, 3, 2, 0, 0), null},
+				        {#datetime(2023, 1, 3, 3, 0, 0), 1, "EUR/USD", 1.07111, -0.35828589522910886, 0.9746658488256453, 0.9493316976512907, 0.09938026227903096, 35.297933600380276, "HOLD", 0, 1.0688966209277246, 1.0755367581445505, 2, 0.0, #datetime(2023, 1, 3, 0, 0, 0), 300, #datetime(2023, 1, 3, 3, 0, 0), null},
+				        {#datetime(2023, 1, 3, 4, 0, 0), 1, "EUR/USD", 1.07198, -0.2920314344059274, 0.8273972858534593, 0.6547945717069186, 0.03935766773356869, 32.34290446164157, "HOLD", 0, 1.0697950765757442, 1.076349846848511, 2, 0.0, #datetime(2023, 1, 3, 0, 0, 0), 400, #datetime(2023, 1, 3, 4, 0, 0), null},
+				        {#datetime(2023, 1, 3, 5, 0, 0), 1, "EUR/USD", 1.07264, -0.382460347306527, 0.13533058922989408, -0.7293388215402119, -0.5038678132883168, 67.45081216933123, "SELL", -1, 1.0748424288939518, 1.0682351422120966, 2, 454044.1703912368, #datetime(2023, 1, 3, 0, 0, 0), 500, #datetime(2023, 1, 3, 5, 0, 0), null},
+				        {#datetime(2023, 1, 3, 6, 0, 0), 1, "EUR/USD", 1.0724, -0.2900649128793645, 0.09115208242358167, -0.8176958351528367, -0.47473573567507976, 68.78874406918759, "SELL", -1, 1.0745554696872408, 1.0680890606255182, 2, 463936.00704266876, #datetime(2023, 1, 3, 0, 0, 0), 600, #datetime(2023, 1, 3, 6, 0, 0), null},
+				        {#datetime(2023, 1, 3, 7, 0, 0), 1, "EUR/USD", 1.07243, -0.2891943536827654, 0.13519116416060198, -0.7296176716787961, -0.44334251498137617, 64.21790902709915, "SELL", -1, 1.0744936504238665, 1.068302699152267, 2, 484578.1962074725, #datetime(2023, 1, 3, 0, 0, 0), 700, #datetime(2023, 1, 3, 7, 0, 0), null},
+				        {#datetime(2023, 1, 3, 8, 0, 0), 1, "EUR/USD", 1.07253, -0.378020811089722, 0.34779184302151145, -0.3044163139569771, -0.3522592370932613, 60.68740271670083, "SELL", -1, 1.0745651753935903, 1.0684596492128193, 2, 491358.14198100317, #datetime(2023, 1, 3, 0, 0, 0), 800, #datetime(2023, 1, 3, 8, 0, 0), null},
+				        {#datetime(2023, 1, 3, 9, 0, 0), 1, "EUR/USD", 1.07123, -0.41878799737993616, 0.6258455816564547, 0.2516911633129093, -0.18412029113744027, 40.67227341344931, "HOLD", 0, 1.0691623371345231, 1.0753653257309532, 2, 0.0, #datetime(2023, 1, 3, 0, 0, 0), 900, #datetime(2023, 1, 3, 9, 0, 0), null},
+				        {#datetime(2023, 1, 3, 10, 0, 0), 1, "EUR/USD", 1.07227, -0.28635521463812136, 0.2520295982015475, -0.49594080359690496, -0.3597101707736956, 61.338148054591684, "SELL", -1, 1.0743099726607999, 1.0681900546784004, 2, 490202.64791584684, #datetime(2023, 1, 3, 0, 0, 0), 1000, #datetime(2023, 1, 3, 10, 0, 0), null},
+				        {#datetime(2023, 1, 3, 11, 0, 0), 1, "EUR/USD", 1.07167, -0.4162526962825214, 0.6232713922994247, 0.24654278459884948, -0.1842742779740416, 43.03464068739041, "HOLD", 0, 1.069699668243543, 1.075610663512914, 2, 0.0, #datetime(2023, 1, 3, 0, 0, 0), 1100, #datetime(2023, 1, 3, 11, 0, 0), null},
+				        {#datetime(2023, 1, 3, 12, 0, 0), 1, "EUR/USD", 1.07012, -0.35226898039843385, 0.5893824724918119, 0.17876494498362372, -0.16640710651471372, 40.55461676397064, "HOLD", 0, 1.06808254908329, 1.07419490183342, 2, 0.0, #datetime(2023, 1, 3, 0, 0, 0), 1200, #datetime(2023, 1, 3, 12, 0, 0), null},
+				        {#datetime(2023, 1, 3, 13, 0, 0), 1, "EUR/USD", 1.0717, -0.5075269558212571, 0.3468201718595768, -0.3063596562808464, -0.43711840098211335, 67.77335822072257, "SELL", -1, 1.0737783472798024, 1.0675433054403958, 2, 481151.5427273236, #datetime(2023, 1, 3, 0, 0, 0), 1300, #datetime(2023, 1, 3, 13, 0, 0), null},
+				        {#datetime(2023, 1, 3, 14, 0, 0), 1, "EUR/USD", 1.07204, -0.1468440595679006, 0.6058576890009991, 0.21171537800199824, -0.021348256418436004, 34.024398072216115, "HOLD", 0, 1.070021177525898, 1.0760776449482041, 2, 0.0, #datetime(2023, 1, 3, 0, 0, 0), 1400, #datetime(2023, 1, 3, 14, 0, 0), null},
+				        {#datetime(2023, 1, 3, 15, 0, 0), 1, "EUR/USD", 1.07247, -0.14630020419973436, 0.4836117771062523, -0.03277644578749539, -0.10656688875545073, 46.8395009266024, "HOLD", 0, 1.0705289505597624, 1.0763520988804751, 2, 0.0, #datetime(2023, 1, 3, 0, 0, 0), 1500, #datetime(2023, 1, 3, 15, 0, 0), null},
+				        {#datetime(2023, 1, 3, 16, 0, 0), 1, "EUR/USD", 1.07258, -0.14559264141047562, 0.6034982872726463, 0.20699657454529263, -0.022186415825956735, 32.94098965770053, "HOLD", 0, 1.0707218826626366, 1.076296234674727, 2, 0.0, #datetime(2023, 1, 3, 0, 0, 0), 1600, #datetime(2023, 1, 3, 16, 0, 0), null},
+				        {#datetime(2023, 1, 3, 17, 0, 0), 1, "EUR/USD", 1.07361, -0.13737444149903316, 0.5565634868233801, 0.11312697364676016, -0.0496989461980055, 33.442629722080554, "HOLD", 0, 1.0717056767581625, 1.0774186464836748, 2, 0.0, #datetime(2023, 1, 3, 0, 0, 0), 1700, #datetime(2023, 1, 3, 17, 0, 0), null},
+				        {#datetime(2023, 1, 3, 18, 0, 0), 1, "EUR/USD", 1.0727, -0.14473403520986478, 0.3786350911972587, -0.24272981760548262, -0.17903255904833104, 50.114746887942054, "HOLD", 0, 1.0707120569897224, 1.0766758860205552, 2, 0.0, #datetime(2023, 1, 3, 0, 0, 0), 1800, #datetime(2023, 1, 3, 18, 0, 0), null},
+				        {#datetime(2023, 1, 3, 19, 0, 0), 1, "EUR/USD", 1.07287, 0.016054089336823466, 0.15531233523671265, -0.6893753295265748, -0.2308462072653659, 44.4037515247625, "SELL", -1, 1.0748466613666863, 1.0689166772666272, 2, 505903.54870769853, #datetime(2023, 1, 3, 0, 0, 0), 1900, #datetime(2023, 1, 3, 19, 0, 0), null},
+				        {#datetime(2023, 1, 3, 20, 0, 0), 1, "EUR/USD", 1.07145, -0.27268050625328105, 0.38657700843849435, -0.2268459831230113, -0.25663842315768665, 53.91198071709387, "SELL", -1, 1.0735051141262089, 1.0673397717475825, 2, 486590.98161363014, #datetime(2023, 1, 3, 0, 0, 0), 2000, #datetime(2023, 1, 3, 20, 0, 0), null},
+				        {#datetime(2023, 1, 3, 21, 0, 0), 1, "EUR/USD", 1.0729, -0.14389499632505098, 0.08325646236219156, -0.8334870752756169, -0.38525222395774905, 63.56799640466121, "SELL", -1, 1.0749797488314796, 1.0687405023370409, 2, 480827.2926344386, #datetime(2023, 1, 3, 0, 0, 0), 2100, #datetime(2023, 1, 3, 21, 0, 0), null},
+				        {#datetime(2023, 1, 3, 22, 0, 0), 1, "EUR/USD", 1.07291, -0.14342869774564812, 0.39534698103408566, -0.20930603793182867, -0.16648576681081131, 49.197332284017925, "HOLD", 0, 1.070930590370769, 1.0768688192584621, 2, 0.0, #datetime(2023, 1, 3, 0, 0, 0), 2200, #datetime(2023, 1, 3, 22, 0, 0), null},
+				        {#datetime(2023, 1, 3, 23, 0, 0), 1, "EUR/USD", 1.07275, 0.015875793883405053, 0.5829496858953552, 0.16589937179071046, 0.06838404615096194, 47.0741350013254, "HOLD", 0, 1.0708026910585713, 1.0766446178828577, 2, 0.0, #datetime(2023, 1, 3, 0, 0, 0), 2300, #datetime(2023, 1, 3, 23, 0, 0), null},
+				        {#datetime(2023, 1, 4, 0, 0, 0), 1, "EUR/USD", 1.07311, -0.1423803320837261, 0.33866023561259667, -0.32267952877480666, -0.20548505092560432, 52.545644742459814, "SELL", -1, 1.0750500011598982, 1.0692299976802035, 2, 515463.60933745967, #datetime(2023, 1, 4, 0, 0, 0), 0, #datetime(2023, 1, 4, 0, 0, 0), null},
+				        {#datetime(2023, 1, 4, 1, 0, 0), 1, "EUR/USD", 1.07318, 0.01577049033995641, 0.7420634497006949, 0.48412689940138987, 0.1796952335114581, 54.12933371972039, "HOLD", 0, 1.0712842846372375, 1.0769714307255251, 2, 0.0, #datetime(2023, 1, 4, 0, 0, 0), 100, #datetime(2023, 1, 4, 1, 0, 0), null},
+				        {#datetime(2023, 1, 4, 2, 0, 0), 1, "EUR/USD", 1.07387, -0.13417594224515636, 0.3684739678467666, -0.26305206430646677, -0.179282584966615, 52.01932141613977, "HOLD", 0, 1.0719564785917206, 1.0776970428165593, 2, 0.0, #datetime(2023, 1, 4, 0, 0, 0), 200, #datetime(2023, 1, 4, 2, 0, 0), null},
+				        {#datetime(2023, 1, 4, 3, 0, 0), 1, "EUR/USD", 1.07199, -0.267981003334285, 0.684807913184343, 0.36961582636868595, -0.04482211293824517, 31.542902266551057, "HOLD", 0, 1.0700031586923118, 1.0759636826153764, 2, 0.0, #datetime(2023, 1, 4, 0, 0, 0), 300, #datetime(2023, 1, 4, 3, 0, 0), null},
+				        {#datetime(2023, 1, 4, 4, 0, 0), 1, "EUR/USD", 1.07373, -0.047396096703570964, 0.11940006305148658, -0.7611998738970268, -0.2972274187212805, 57.51809819321583, "SELL", -1, 1.075840638357139, 1.0695087232857219, 2, 473790.3092766314, #datetime(2023, 1, 4, 0, 0, 0), 400, #datetime(2023, 1, 4, 4, 0, 0), null},
+				        {#datetime(2023, 1, 4, 5, 0, 0), 1, "EUR/USD", 1.0737, 0.015831301480254863, 0.313469441840162, -0.373061116319676, -0.12028104474972093, 38.433200532201525, "HOLD", 0, 1.0715922643826568, 1.0779154712346868, 2, 0.0, #datetime(2023, 1, 4, 0, 0, 0), 500, #datetime(2023, 1, 4, 5, 0, 0), null},
+				        {#datetime(2023, 1, 4, 6, 0, 0), 1, "EUR/USD", 1.07409, -0.13496651453000172, 0.11150425950559427, -0.7769914809888114, -0.3596752527905851, 59.95352738677508, "SELL", -1, 1.0761425402161044, 1.0699849195677908, 2, 487201.1725538377, #datetime(2023, 1, 4, 0, 0, 0), 600, #datetime(2023, 1, 4, 6, 0, 0), null},
+				        {#datetime(2023, 1, 4, 7, 0, 0), 1, "EUR/USD", 1.07512, 0.055879799493365793, 0.1568471166957739, -0.6863057666084522, -0.2038851486422705, 43.31150644283541, "SELL", -1, 1.07716200162924, 1.0710359967415202, 2, 489715.5740136244, #datetime(2023, 1, 4, 0, 0, 0), 700, #datetime(2023, 1, 4, 7, 0, 0), null},
+				        {#datetime(2023, 1, 4, 8, 0, 0), 1, "EUR/USD", 1.075, 0.05609238089313272, 0.6745959862830333, 0.3491919725660666, 0.15867723797865957, 53.595992543764396, "HOLD", 0, 1.0730020699157057, 1.0789958601685885, 2, 0.0, #datetime(2023, 1, 4, 0, 0, 0), 800, #datetime(2023, 1, 4, 8, 0, 0), null},
+				        {#datetime(2023, 1, 4, 9, 0, 0), 1, "EUR/USD", 1.07504, 0.05622291913309512, 0.22210825405500648, -0.5557834918899871, -0.15797932472498366, 37.821467508079266, "HOLD", 0, 1.0730862077788696, 1.0789475844422607, 2, 0.0, #datetime(2023, 1, 4, 0, 0, 0), 900, #datetime(2023, 1, 4, 9, 0, 0), null},
+				        {#datetime(2023, 1, 4, 10, 0, 0), 1, "EUR/USD", 1.07447, 0.20854749471936393, 0.15945100417836003, -0.68109799164328, -0.10282842550756144, 36.2890720959514, "HOLD", 0, 1.0725154072232361, 1.0783791855535279, 2, 0.0, #datetime(2023, 1, 4, 0, 0, 0), 1000, #datetime(2023, 1, 4, 10, 0, 0), null},
+				        {#datetime(2023, 1, 4, 11, 0, 0), 1, "EUR/USD", 1.07594, 0.34662879447188893, 0.2512316754419727, -0.49753664911605455, 0.05117088921610874, 33.874615179748616, "HOLD", 0, 1.0739193067072905, 1.0799813865854186, 2, 0.0, #datetime(2023, 1, 4, 0, 0, 0), 1100, #datetime(2023, 1, 4, 11, 0, 0), null},
+				        {#datetime(2023, 1, 4, 12, 0, 0), 1, "EUR/USD", 1.0758, 0.34736070061693053, 0.5426629488965, 0.08532589779300004, 0.2556485196285549, 58.70691226197524, "BUY", 1, 1.0737757847996272, 1.079848430400746, 2, 494018.62006361276, #datetime(2023, 1, 4, 0, 0, 0), 1200, #datetime(2023, 1, 4, 12, 0, 0), null},
+				        {#datetime(2023, 1, 4, 13, 0, 0), 1, "EUR/USD", 1.07427, 0.370506393518062, 0.6560201371360552, 0.31204027427211045, 0.350043251781979, 58.72010985153912, "BUY", 1, 1.0721889430282252, 1.07843211394355, 2, 480525.0473979762, #datetime(2023, 1, 4, 0, 0, 0), 1300, #datetime(2023, 1, 4, 13, 0, 0), null},
+				        {#datetime(2023, 1, 4, 14, 0, 0), 1, "EUR/USD", 1.07608, 0.3475696948908119, 0.7913702846322203, 0.5827405692644405, 0.4298795009215819, 64.47493576173089, "BUY", 1, 1.0739022328119232, 1.0804355343761534, 2, 459185.90631496476, #datetime(2023, 1, 4, 0, 0, 0), 1400, #datetime(2023, 1, 4, 14, 0, 0), null},
+				        {#datetime(2023, 1, 4, 15, 0, 0), 1, "EUR/USD", 1.07515, 0.4990395978567854, 0.7276837425963517, 0.4553674851927034, 0.48375435842435677, 68.29854292700014, "BUY", 1, 1.0729370733253574, 1.0795758533492854, 2, 451890.2553160601, #datetime(2023, 1, 4, 0, 0, 0), 1500, #datetime(2023, 1, 4, 15, 0, 0), null},
+				        {#datetime(2023, 1, 4, 16, 0, 0), 1, "EUR/USD", 1.07615, 0.3467565922482294, 0.5236602073568797, 0.04732041471375936, 0.2419539301111649, 57.1203298200808, "BUY", 1, 1.0738776395164031, 1.0806947209671933, 2, 440071.02183767577, #datetime(2023, 1, 4, 0, 0, 0), 1600, #datetime(2023, 1, 4, 16, 0, 0), null},
+				        {#datetime(2023, 1, 4, 17, 0, 0), 1, "EUR/USD", 1.07563, 0.49970772470485636, 0.7553242586022366, 0.5106485172044732, 0.5035370020797223, 66.41605814946072, "BUY", 1, 1.0733774509795175, 1.0801350980409654, 2, 443941.50400588167, #datetime(2023, 1, 4, 0, 0, 0), 1700, #datetime(2023, 1, 4, 17, 0, 0), null},
+				        {#datetime(2023, 1, 4, 18, 0, 0), 1, "EUR/USD", 1.07537, 0.4994598920768528, 0.9066300728545902, 0.8132601457091804, 0.6092899808481675, 71.6877178860763, "BUY", 1, 1.0731926330524089, 1.079724733895182, 2, 459270.3132130979, #datetime(2023, 1, 4, 0, 0, 0), 1800, #datetime(2023, 1, 4, 18, 0, 0), null},
+				        {#datetime(2023, 1, 4, 19, 0, 0), 1, "EUR/USD", 1.07432, -0.01605875508306494, 0.9439483146987416, 0.8878966293974833, 0.3003256294851269, 47.89278591149419, "BUY", 1, 1.0720870878343796, 1.0787858243312405, 2, 447845.64990811655, #datetime(2023, 1, 4, 0, 0, 0), 1900, #datetime(2023, 1, 4, 19, 0, 0), null},
+				        {#datetime(2023, 1, 4, 20, 0, 0), 1, "EUR/USD", 1.0735, 0.07224483901910173, 0.8876716730943065, 0.775343346188613, 0.31832931652843066, 60.356613394486175, "BUY", 1, 1.071228367274781, 1.0780432654504375, 2, 440212.0065001629, #datetime(2023, 1, 4, 0, 0, 0), 2000, #datetime(2023, 1, 4, 20, 0, 0), null},
+				        {#datetime(2023, 1, 4, 21, 0, 0), 1, "EUR/USD", 1.07253, -0.15259980956907804, 0.9668889442021897, 0.9337778884043795, 0.22763238472163205, 44.684619551212094, "BUY", 1, 1.070300626755154, 1.0769887464896921, 2, 448556.5628419917, #datetime(2023, 1, 4, 0, 0, 0), 2100, #datetime(2023, 1, 4, 21, 0, 0), null},
+				        {#datetime(2023, 1, 4, 22, 0, 0), 1, "EUR/USD", 1.0716, -0.34694774213164054, 0.9731121288516448, 0.9462242577032896, 0.10566245781058495, 35.32932160002644, "HOLD", 0, 1.069373439129786, 1.0760531217404286, 2, 0.0, #datetime(2023, 1, 4, 0, 0, 0), 2200, #datetime(2023, 1, 4, 22, 0, 0), null},
+				        {#datetime(2023, 1, 4, 23, 0, 0), 1, "EUR/USD", 1.07039, -0.3501883818603461, 0.9166472212233743, 0.8332944424467486, 0.06403060664713697, 32.77719376122625, "HOLD", 0, 1.0680535506205153, 1.0750628987589692, 2, 0.0, #datetime(2023, 1, 4, 0, 0, 0), 2300, #datetime(2023, 1, 4, 23, 0, 0), null},
+				        {#datetime(2023, 1, 5, 0, 0, 0), 1, "EUR/USD", 1.07079, -0.4429007484850901, 0.9883139786571573, 0.9766279573143146, 0.05393429854470155, 36.24919101618675, "HOLD", 0, 1.0685432970047641, 1.0752834059904712, 2, 0.0, #datetime(2023, 1, 5, 0, 0, 0), 0, #datetime(2023, 1, 5, 0, 0, 0), null},
+				        {#datetime(2023, 1, 5, 1, 0, 0), 1, "EUR/USD", 1.07106, -0.31333172609507043, 0.9021845782582927, 0.8043691565165854, 0.07786358281900907, 34.2184206532589, "HOLD", 0, 1.0689062757901382, 1.0753674484197233, 2, 0.0, #datetime(2023, 1, 5, 0, 0, 0), 100, #datetime(2023, 1, 5, 1, 0, 0), null},
+				        {#datetime(2023, 1, 5, 2, 0, 0), 1, "EUR/USD", 1.07137, -0.3793284105272451, 0.8805083936720719, 0.7610167873441438, 0.01979240872774099, 33.44621136205344, "HOLD", 0, 1.069200827519414, 1.0757083449611717, 2, 0.0, #datetime(2023, 1, 5, 0, 0, 0), 200, #datetime(2023, 1, 5, 2, 0, 0), null},
+				        {#datetime(2023, 1, 5, 3, 0, 0), 1, "EUR/USD", 1.07094, -0.4468272930331838, 0.7958131370896099, 0.5916262741792198, -0.0833685445088426, 36.31059811925865, "HOLD", 0, 1.0687511255537416, 1.0753177488925165, 2, 0.0, #datetime(2023, 1, 5, 0, 0, 0), 300, #datetime(2023, 1, 5, 3, 0, 0), null},
+				        {#datetime(2023, 1, 5, 4, 0, 0), 1, "EUR/USD", 1.07129, -0.381671807901183, 0.7120720685151105, 0.424144137030221, -0.0996362271751916, 39.34296345971657, "HOLD", 0, 1.0691696165856173, 1.0755307668287655, 2, 0.0, #datetime(2023, 1, 5, 0, 0, 0), 400, #datetime(2023, 1, 5, 4, 0, 0), null},
+				        {#datetime(2023, 1, 5, 5, 0, 0), 1, "EUR/USD", 1.07211, -0.3812987244056786, 0.36464345347859617, -0.27071309304280766, -0.34259375342867376, 59.636552179337656, "SELL", -1, 1.0741764274562124, 1.0679771450875748, 2, 483926.98083524767, #datetime(2023, 1, 5, 0, 0, 0), 500, #datetime(2023, 1, 5, 5, 0, 0), null},
+				        {#datetime(2023, 1, 5, 6, 0, 0), 1, "EUR/USD", 1.07279, -0.21426178410051427, 0.14704113222971057, -0.7059177355405788, -0.3863413671045368, 64.60866013587476, "SELL", -1, 1.0749123969236258, 1.068545206152748, 2, 471165.40213014913, #datetime(2023, 1, 5, 0, 0, 0), 600, #datetime(2023, 1, 5, 6, 0, 0), null},
+				        {#datetime(2023, 1, 5, 7, 0, 0), 1, "EUR/USD", 1.07188, -0.3776014309130245, 0.24312168751515315, -0.5137566249696937, -0.42525574883285866, 63.44650675655028, "SELL", -1, 1.0739718685719382, 1.0676962628561233, 2, 478041.50481282506, #datetime(2023, 1, 5, 0, 0, 0), 700, #datetime(2023, 1, 5, 7, 0, 0), null},
+				        {#datetime(2023, 1, 5, 8, 0, 0), 1, "EUR/USD", 1.07159, -0.3766167666126838, 0.3142670532354416, -0.37146589352911685, -0.37481396103343534, 61.26190479279794, "SELL", -1, 1.0736138779596571, 1.067542244080686, 2, 494100.93885771424, #datetime(2023, 1, 5, 0, 0, 0), 800, #datetime(2023, 1, 5, 8, 0, 0), null},
+				        {#datetime(2023, 1, 5, 9, 0, 0), 1, "EUR/USD", 1.0706, -0.5084305949069233, 0.2127382123436644, -0.5745235753126712, -0.5315631380489351, 71.27324049130651, "SELL", -1, 1.0726432438196816, 1.066513512360637, 2, 489417.85134377354, #datetime(2023, 1, 5, 0, 0, 0), 900, #datetime(2023, 1, 5, 9, 0, 0), null},
+				        {#datetime(2023, 1, 5, 10, 0, 0), 1, "EUR/USD", 1.0687, -0.3547419819130912, 0.2712402427135613, -0.45751951457287743, -0.39071411834401637, 63.56632882891824, "SELL", -1, 1.0708383692611327, 1.0644232614777343, 2, 467646.0788022511, #datetime(2023, 1, 5, 0, 0, 0), 1000, #datetime(2023, 1, 5, 10, 0, 0), null},
+				        {#datetime(2023, 1, 5, 11, 0, 0), 1, "EUR/USD", 1.06749, -0.2410598656356701, 0.1569986639707568, -0.6860026720584864, -0.3967898478836558, 62.08912903358558, "SELL", -1, 1.0696074143139092, 1.0632551713721818, 2, 472274.12860633346, #datetime(2023, 1, 5, 0, 0, 0), 1100, #datetime(2023, 1, 5, 11, 0, 0), null},
+				        {#datetime(2023, 1, 5, 12, 0, 0), 1, "EUR/USD", 1.06665, -0.24363123983086185, 0.24064440952578536, -0.5187111809484293, -0.33990921922201045, 59.59976990328836, "SELL", -1, 1.068813313291487, 1.062323373417026, 2, 462253.8972673159, #datetime(2023, 1, 5, 0, 0, 0), 1200, #datetime(2023, 1, 5, 12, 0, 0), null},
+				        {#datetime(2023, 1, 5, 13, 0, 0), 1, "EUR/USD", 1.06611, -0.2460189444406827, 0.4427795674989043, -0.11444086500219142, -0.19996661663721074, 55.37621349764679, "HOLD", 0, 1.0639694233721906, 1.0703911532556185, 2, 0.0, #datetime(2023, 1, 5, 0, 0, 0), 1300, #datetime(2023, 1, 5, 13, 0, 0), null},
+				        {#datetime(2023, 1, 5, 14, 0, 0), 1, "EUR/USD", 1.06594, -0.24837576816484983, 0.33594195167653645, -0.3281160966469271, -0.27628488313357685, 59.94375458756544, "SELL", -1, 1.0680091068686803, 1.0618017862626399, 2, 483300.3143225015, #datetime(2023, 1, 5, 0, 0, 0), 1400, #datetime(2023, 1, 5, 14, 0, 0), null},
+				        {#datetime(2023, 1, 5, 15, 0, 0), 1, "EUR/USD", 1.06602, -0.24992845607653486, 0.5845641105155575, 0.1691282210311149, -0.10325861908885745, 39.079587552463146, "HOLD", 0, 1.063974400764797, 1.070111198470406, 2, 0.0, #datetime(2023, 1, 5, 0, 0, 0), 1500, #datetime(2023, 1, 5, 15, 0, 0), null},
+				        {#datetime(2023, 1, 5, 16, 0, 0), 1, "EUR/USD", 1.06575, -0.25200253825977276, 0.4329240502014912, -0.13415189959701757, -0.21075481472780844, 55.88404823082316, "SELL", -1, 1.0678316278612598, 1.0615867442774802, 2, 480393.2627010316, #datetime(2023, 1, 5, 0, 0, 0), 1600, #datetime(2023, 1, 5, 16, 0, 0), null},
+				        {#datetime(2023, 1, 5, 17, 0, 0), 1, "EUR/USD", 1.0665, -0.540087940988221, 0.7605931769645957, 0.5211863539291914, -0.1686419377671267, 40.276480177918984, "HOLD", 0, 1.0644288455574016, 1.0706423088851968, 2, 0.0, #datetime(2023, 1, 5, 0, 0, 0), 1700, #datetime(2023, 1, 5, 17, 0, 0), null},
+				        {#datetime(2023, 1, 5, 18, 0, 0), 1, "EUR/USD", 1.06924, -0.536797309970765, 0.6055116003900689, 0.2110232007801378, -0.27506013120794903, 49.123936165860975, "SELL", -1, 1.0714600005538415, 1.0647999988923171, 2, 450450.33807292633, #datetime(2023, 1, 5, 0, 0, 0), 1800, #datetime(2023, 1, 5, 18, 0, 0), null},
+				        {#datetime(2023, 1, 5, 19, 0, 0), 1, "EUR/USD", 1.06909, -0.2915961923621721, 0.6481168781836341, 0.2962337563672681, -0.08585571030686805, 38.05794130285984, "HOLD", 0, 1.0668174994857187, 1.0736350010285627, 2, 0.0, #datetime(2023, 1, 5, 0, 0, 0), 1900, #datetime(2023, 1, 5, 19, 0, 0), null},
+				        {#datetime(2023, 1, 5, 20, 0, 0), 1, "EUR/USD", 1.07042, 0.2216510393428738, 0.2410779415810775, -0.5178441168378449, -0.037172265320377734, 34.14844110884996, "HOLD", 0, 1.0680483923795958, 1.0751632152408082, 2, 0.0, #datetime(2023, 1, 5, 0, 0, 0), 2000, #datetime(2023, 1, 5, 20, 0, 0), null},
+				        {#datetime(2023, 1, 5, 21, 0, 0), 1, "EUR/USD", 1.06958, 0.2199305010532045, 0.6232259519070535, 0.2464519038141071, 0.2292129920195204, 55.48043071707026, "BUY", 1, 1.0672845786381961, 1.0741708427236076, 2, 435649.86221708864, #datetime(2023, 1, 5, 0, 0, 0), 2100, #datetime(2023, 1, 5, 21, 0, 0), null},
+				        {#datetime(2023, 1, 5, 22, 0, 0), 1, "EUR/USD", 1.07036, 0.12639682622868015, 0.3650910877835606, -0.26981782443287883, -0.012278301502865477, 35.48870888162372, "HOLD", 0, 1.0680806801640392, 1.0749186396719212, 2, 0.0, #datetime(2023, 1, 5, 0, 0, 0), 2200, #datetime(2023, 1, 5, 22, 0, 0), null},
+				        {#datetime(2023, 1, 5, 23, 0, 0), 1, "EUR/USD", 1.07112, 0.12615462051681253, 0.174585858995696, -0.650828282008608, -0.14578939536708463, 40.40092330334186, "HOLD", 0, 1.0688749172951795, 1.0756101654096413, 2, 0.0, #datetime(2023, 1, 5, 0, 0, 0), 2300, #datetime(2023, 1, 5, 23, 0, 0), null},
+				        {#datetime(2023, 1, 6, 0, 0, 0), 1, "EUR/USD", 1.06996, 0.08366408456027802, 0.41151035630488714, -0.17697928739022573, -0.0075610956223982825, 33.30791487811773, "HOLD", 0, 1.0677167089169524, 1.0744465821660956, 2, 0.0, #datetime(2023, 1, 6, 0, 0, 0), 0, #datetime(2023, 1, 6, 0, 0, 0), null},
+				        {#datetime(2023, 1, 6, 1, 0, 0), 1, "EUR/USD", 1.06862, -0.08321840370617895, 0.5930148979429053, 0.1860297958858106, 0.011018466151017384, 34.14829489452208, "HOLD", 0, 1.0663473011371698, 1.0731653977256599, 2, 0.0, #datetime(2023, 1, 6, 0, 0, 0), 100, #datetime(2023, 1, 6, 1, 0, 0), null},
+				        {#datetime(2023, 1, 6, 2, 0, 0), 1, "EUR/USD", 1.06726, -0.083259902178367, 0.4268949371060989, -0.14621012578780224, -0.10529248044166933, 48.31118241706317, "HOLD", 0, 1.064883922484515, 1.0720121550309702, 2, 0.0, #datetime(2023, 1, 6, 0, 0, 0), 200, #datetime(2023, 1, 6, 2, 0, 0), null},
+				        {#datetime(2023, 1, 6, 3, 0, 0), 1, "EUR/USD", 1.06715, -0.08329843647397021, 0.6546259582664791, 0.30925191653295814, 0.0540941870784547, 37.60848368138215, "HOLD", 0, 1.0648761423070496, 1.0716977153859009, 2, 0.0, #datetime(2023, 1, 6, 0, 0, 0), 300, #datetime(2023, 1, 6, 3, 0, 0), null},
+				        {#datetime(2023, 1, 6, 4, 0, 0), 1, "EUR/USD", 1.06748, -0.08311684867414372, 0.5318361815040736, 0.06367236300814727, -0.031740624585341874, 31.83377069892458, "HOLD", 0, 1.0651939178565462, 1.0720521642869079, 2, 0.0, #datetime(2023, 1, 6, 0, 0, 0), 400, #datetime(2023, 1, 6, 4, 0, 0), null},
+				        {#datetime(2023, 1, 6, 5, 0, 0), 1, "EUR/USD", 1.06728, -0.08294823143144771, 0.9160418736208555, 0.8320837472417111, 0.23731296110415784, 43.64147020578441, "BUY", 1, 1.0650275665810784, 1.0717848668378431, 2, 443964.2884000486, #datetime(2023, 1, 6, 0, 0, 0), 500, #datetime(2023, 1, 6, 5, 0, 0), null},
+				        {#datetime(2023, 1, 6, 6, 0, 0), 1, "EUR/USD", 1.06838, 0.049537915217898444, 0.9840673395774523, 0.9681346791549046, 0.37104678259585055, 64.31303098631264, "BUY", 1, 1.0661363118252873, 1.0728673763494259, 2, 445694.7321247164, #datetime(2023, 1, 6, 0, 0, 0), 600, #datetime(2023, 1, 6, 6, 0, 0), null},
+				        {#datetime(2023, 1, 6, 7, 0, 0), 1, "EUR/USD", 1.06947, 0.21346838832462395, 0.6193703095217751, 0.23874061904355015, 0.2223136690762481, 57.12275931018634, "BUY", 1, 1.0672569324091952, 1.0738961351816094, 2, 451861.48139125016, #datetime(2023, 1, 6, 0, 0, 0), 700, #datetime(2023, 1, 6, 7, 0, 0), null},
+				        {#datetime(2023, 1, 6, 8, 0, 0), 1, "EUR/USD", 1.07002, 0.21294775156823312, 0.41440076416379873, -0.17119847167240254, 0.07849657343401065, 37.002167645838824, "HOLD", 0, 1.067864294379967, 1.074331411240066, 2, 0.0, #datetime(2023, 1, 6, 0, 0, 0), 800, #datetime(2023, 1, 6, 8, 0, 0), null},
+				        {#datetime(2023, 1, 6, 9, 0, 0), 1, "EUR/USD", 1.06851, 0.04896256169427361, 0.5465985692187443, 0.09319713843748856, 0.06444466355439885, 46.89424842584143, "HOLD", 0, 1.0662961304956837, 1.0729377390086328, 2, 0.0, #datetime(2023, 1, 6, 0, 0, 0), 900, #datetime(2023, 1, 6, 9, 0, 0), null},
+				        {#datetime(2023, 1, 6, 10, 0, 0), 1, "EUR/USD", 1.06904, 0.04878892702820092, 0.24331061760945552, -0.513378764781089, -0.14796976510505055, 38.95770666518733, "HOLD", 0, 1.0669028354602776, 1.0733143290794447, 2, 0.0, #datetime(2023, 1, 6, 0, 0, 0), 1000, #datetime(2023, 1, 6, 10, 0, 0), null},
+				        {#datetime(2023, 1, 6, 11, 0, 0), 1, "EUR/USD", 1.06917, 0.21040677048805678, 0.42796389038236027, -0.14407221923527946, 0.08633912408488911, 37.85193808392474, "HOLD", 0, 1.0670312043559722, 1.0734475912880557, 2, 0.0, #datetime(2023, 1, 6, 0, 0, 0), 1100, #datetime(2023, 1, 6, 11, 0, 0), null},
+				        {#datetime(2023, 1, 6, 12, 0, 0), 1, "EUR/USD", 1.06913, 0.20946713670872966, 0.33517351243815685, -0.3296529751236863, 0.020775097567384077, 30.593600227944446, "HOLD", 0, 1.0670068326162598, 1.0733763347674803, 2, 0.0, #datetime(2023, 1, 6, 0, 0, 0), 1200, #datetime(2023, 1, 6, 12, 0, 0), null},
+				        {#datetime(2023, 1, 6, 13, 0, 0), 1, "EUR/USD", 1.06853, 0.048219427315475974, 0.5381454601088924, 0.07629092021778483, 0.05804444983128407, 48.210919704002556, "HOLD", 0, 1.0664342017150985, 1.0727215965698031, 2, 0.0, #datetime(2023, 1, 6, 0, 0, 0), 1300, #datetime(2023, 1, 6, 13, 0, 0), null},
+				        {#datetime(2023, 1, 6, 14, 0, 0), 1, "EUR/USD", 1.06845, 0.04810879481369016, 0.9267932205995916, 0.8535864411991831, 0.33002597104861264, 57.89807842177184, "BUY", 1, 1.0664224730211627, 1.0725050539576741, 2, 493211.68617617566, #datetime(2023, 1, 6, 0, 0, 0), 1400, #datetime(2023, 1, 6, 14, 0, 0), null},
+				        {#datetime(2023, 1, 6, 15, 0, 0), 1, "EUR/USD", 1.06911, 0.207885526899747, 0.7135139063994205, 0.42702781279884094, 0.28458532696442984, 57.24531283179594, "BUY", 1, 1.0670837249482226, 1.0731625501035547, 2, 493516.4153172618, #datetime(2023, 1, 6, 0, 0, 0), 1500, #datetime(2023, 1, 6, 15, 0, 0), null},
+				        {#datetime(2023, 1, 6, 16, 0, 0), 1, "EUR/USD", 1.06957, 0.20734146084204455, 0.6362908924621555, 0.27258178492431107, 0.23017557427083785, 52.40746499693336, "BUY", 1, 1.0676273874519209, 1.0734552250961578, 2, 514770.689085096, #datetime(2023, 1, 6, 0, 0, 0), 1600, #datetime(2023, 1, 6, 16, 0, 0), null},
+				        {#datetime(2023, 1, 6, 17, 0, 0), 1, "EUR/USD", 1.07069, 0.05603736767214443, 0.6658059599145156, 0.33161191982903127, 0.15248846092705481, 48.98608449975411, "HOLD", 0, 1.0687007883482122, 1.074668423303575, 2, 0.0, #datetime(2023, 1, 6, 0, 0, 0), 1700, #datetime(2023, 1, 6, 17, 0, 0), null},
+				        {#datetime(2023, 1, 6, 18, 0, 0), 1, "EUR/USD", 1.07079, 0.056236701014338836, 0.7328586347394335, 0.46571726947886694, 0.19955489997692366, 54.00701860717063, "HOLD", 0, 1.0688914463233399, 1.0745871073533197, 2, 0.0, #datetime(2023, 1, 6, 0, 0, 0), 1800, #datetime(2023, 1, 6, 18, 0, 0), null},
+				        {#datetime(2023, 1, 6, 19, 0, 0), 1, "EUR/USD", 1.07028, 0.20917920710842733, 0.678834105405397, 0.35766821081079403, 0.2611503584042557, 55.0020100730899, "BUY", 1, 1.0684549144431015, 1.073930171113797, 2, 547919.5187426808, #datetime(2023, 1, 6, 0, 0, 0), 1900, #datetime(2023, 1, 6, 19, 0, 0), null},
+				        {#datetime(2023, 1, 6, 20, 0, 0), 1, "EUR/USD", 1.07139, 0.0567382106471539, 0.373187321113367, -0.253625357773266, -0.051889038299993064, 32.01628657051617, "HOLD", 0, 1.0694917062685942, 1.0751865874628115, 2, 0.0, #datetime(2023, 1, 6, 0, 0, 0), 2000, #datetime(2023, 1, 6, 20, 0, 0), null},
+				        {#datetime(2023, 1, 6, 21, 0, 0), 1, "EUR/USD", 1.07253, 0.3519277500683374, 0.26933971330393236, -0.4613205733921353, 0.06729083685717197, 34.30507295016525, "HOLD", 0, 1.0705755129636947, 1.0764389740726106, 2, 0.0, #datetime(2023, 1, 6, 0, 0, 0), 2100, #datetime(2023, 1, 6, 21, 0, 0), null},
+				        {#datetime(2023, 1, 6, 22, 0, 0), 1, "EUR/USD", 1.07205, 0.44372061102711374, 0.280457845301845, -0.43908430939631005, 0.13473888887891547, 39.505154895854105, "HOLD", 0, 1.0700604763234307, 1.0760290473531384, 2, 0.0, #datetime(2023, 1, 6, 0, 0, 0), 2200, #datetime(2023, 1, 6, 22, 0, 0), null},
+				        {#datetime(2023, 1, 6, 23, 0, 0), 1, "EUR/USD", 1.07175, 0.4452028854758884, 0.47718117039387314, -0.04563765921225371, 0.2734086948350386, 44.846545559197054, "BUY", 1, 1.0697782994431857, 1.0756934011136285, 2, 507176.40492820117, #datetime(2023, 1, 6, 0, 0, 0), 2300, #datetime(2023, 1, 6, 23, 0, 0), null},
+				        {#datetime(2023, 1, 7, 0, 0, 0), 1, "EUR/USD", 1.0728, 0.22380894158333897, 0.5485993432109434, 0.09719868642188678, 0.17949535227683072, 51.131647848410275, "HOLD", 0, 1.0708330637686725, 1.0767338724626552, 2, 0.0, #datetime(2023, 1, 7, 0, 0, 0), 0, #datetime(2023, 1, 7, 0, 0, 0), null},
+				        {#datetime(2023, 1, 7, 1, 0, 0), 1, "EUR/USD", 1.07321, 0.3590817003178529, 0.2065343711958724, -0.5869312576082553, 0.027977165043715058, 35.55641500123812, "HOLD", 0, 1.071222844928053, 1.077184310143894, 2, 0.0, #datetime(2023, 1, 7, 0, 0, 0), 100, #datetime(2023, 1, 7, 1, 0, 0), null},
+				        {#datetime(2023, 1, 7, 2, 0, 0), 1, "EUR/USD", 1.07254, 0.3864561088373363, 0.7014211768426263, 0.40284235368525256, 0.39219129453410695, 63.417573113022144, "BUY", 1, 1.070586570290335, 1.0764468594193302, 2, 511920.13464946474, #datetime(2023, 1, 7, 0, 0, 0), 200, #datetime(2023, 1, 7, 2, 0, 0), null},
+				        {#datetime(2023, 1, 7, 3, 0, 0), 1, "EUR/USD", 1.07193, 0.38753398693629104, 0.861812635281259, 0.7236252705625179, 0.5051659362054705, 70.00625816681408, "BUY", 1, 1.070027172412454, 1.0757356551750923, 2, 525533.6881517455, #datetime(2023, 1, 7, 0, 0, 0), 300, #datetime(2023, 1, 7, 3, 0, 0), null},
+				        {#datetime(2023, 1, 7, 4, 0, 0), 1, "EUR/USD", 1.07359, 0.3656464759032285, 0.6643328764023353, 0.3286657528046706, 0.35270322281873323, 61.858563686296975, "BUY", 1, 1.0715413029544214, 1.077687394091157, 2, 488115.1179273346, #datetime(2023, 1, 7, 0, 0, 0), 400, #datetime(2023, 1, 7, 4, 0, 0), null},
+				        {#datetime(2023, 1, 7, 5, 0, 0), 1, "EUR/USD", 1.07395, 0.36879103163730287, 0.2823195618589823, -0.43536087628203535, 0.08733786386553452, 39.006322135032775, "HOLD", 0, 1.0719383527433912, 1.0779732945132172, 2, 0.0, #datetime(2023, 1, 7, 0, 0, 0), 500, #datetime(2023, 1, 7, 5, 0, 0), null},
+				        {#datetime(2023, 1, 7, 6, 0, 0), 1, "EUR/USD", 1.07391, 0.46731743027304273, 0.4808971616175323, -0.03820567676493536, 0.2903843428097504, 48.1956482679589, "BUY", 1, 1.071909184690292, 1.077911630619416, 2, 499796.25563038856, #datetime(2023, 1, 7, 0, 0, 0), 600, #datetime(2023, 1, 7, 6, 0, 0), null},
+				        {#datetime(2023, 1, 7, 7, 0, 0), 1, "EUR/USD", 1.07519, 0.3760047419162936, 0.6628105241175608, 0.3256210482351216, 0.3583704491278834, 63.539346631507804, "BUY", 1, 1.0731253143552713, 1.079319371289458, 2, 484335.2316382933, #datetime(2023, 1, 7, 0, 0, 0), 700, #datetime(2023, 1, 7, 7, 0, 0), null},
+				        {#datetime(2023, 1, 7, 8, 0, 0), 1, "EUR/USD", 1.07582, 0.2561935666849825, 0.2849380708881189, -0.4301238582237622, 0.015982467966921876, 34.36001898784594, "HOLD", 0, 1.0737967204727517, 1.0798665590544965, 2, 0.0, #datetime(2023, 1, 7, 0, 0, 0), 800, #datetime(2023, 1, 7, 8, 0, 0), null},
+				        {#datetime(2023, 1, 7, 9, 0, 0), 1, "EUR/USD", 1.07636, 0.25898588649312715, 0.07963481898603253, -0.8407303620279349, -0.12591480048924458, 39.01793126489356, "HOLD", 0, 1.074334454724698, 1.080411090550604, 2, 0.0, #datetime(2023, 1, 7, 0, 0, 0), 900, #datetime(2023, 1, 7, 9, 0, 0), null},
+				        {#datetime(2023, 1, 7, 10, 0, 0), 1, "EUR/USD", 1.07618, 0.26157875488640436, 0.07305305725459861, -0.8538938854908028, -0.12883666924561812, 39.90104519513358, "HOLD", 0, 1.0742112793872196, 1.0801174412255607, 2, 0.0, #datetime(2023, 1, 7, 0, 0, 0), 1000, #datetime(2023, 1, 7, 10, 0, 0), null},
+				        {#datetime(2023, 1, 7, 11, 0, 0), 1, "EUR/USD", 1.07576, 0.4642519771764421, 0.46898375068144554, -0.06203249863710891, 0.2800524106416993, 47.41454031062944, "BUY", 1, 1.0738869022881325, 1.079506195423735, 2, 533874.9781520948, #datetime(2023, 1, 7, 0, 0, 0), 1100, #datetime(2023, 1, 7, 11, 0, 0), null},
+				        {#datetime(2023, 1, 7, 12, 0, 0), 1, "EUR/USD", 1.0743, 0.41770753380529285, 0.3341486743959922, -0.33170265120801556, 0.15541396905063493, 41.883248735819095, "HOLD", 0, 1.0723667664104088, 1.0781664671791826, 2, 0.0, #datetime(2023, 1, 7, 0, 0, 0), 1200, #datetime(2023, 1, 7, 12, 0, 0), null},
+				        {#datetime(2023, 1, 7, 13, 0, 0), 1, "EUR/USD", 1.07453, 0.5617085825508252, 0.15100448001975464, -0.6979910399604907, 0.12081371467186469, 39.27994912396906, "HOLD", 0, 1.0726684259525223, 1.078253148094955, 2, 0.0, #datetime(2023, 1, 7, 0, 0, 0), 1300, #datetime(2023, 1, 7, 13, 0, 0), null},
+				        {#datetime(2023, 1, 7, 14, 0, 0), 1, "EUR/USD", 1.07405, 0.16186520940275298, 0.22608035095851692, -0.5478392980829662, -0.0865313682172487, 40.20612872014769, "HOLD", 0, 1.072208895527342, 1.0777322089453154, 2, 0.0, #datetime(2023, 1, 7, 0, 0, 0), 1400, #datetime(2023, 1, 7, 14, 0, 0), null},
+				        {#datetime(2023, 1, 7, 15, 0, 0), 1, "EUR/USD", 1.0733, 0.1605440160139193, 0.6468156591042898, 0.2936313182085797, 0.20712457178205043, 59.63664769092801, "BUY", 1, 1.0715025458468177, 1.0768949083063644, 2, 556342.4236604843, #datetime(2023, 1, 7, 0, 0, 0), 1500, #datetime(2023, 1, 7, 15, 0, 0), null},
+				        {#datetime(2023, 1, 7, 16, 0, 0), 1, "EUR/USD", 1.07498, 0.3030470108844084, 0.40780620137484525, -0.1843875972503095, 0.13244489803725712, 43.036432517488386, "HOLD", 0, 1.0730655782863308, 1.0788088434273384, 2, 0.0, #datetime(2023, 1, 7, 0, 0, 0), 1600, #datetime(2023, 1, 7, 16, 0, 0), null},
+				        {#datetime(2023, 1, 7, 17, 0, 0), 1, "EUR/USD", 1.07262, 0.255581299349155, 0.8633639141013765, 0.726727828202753, 0.4204825844479143, 68.60422218747202, "BUY", 1, 1.0705326798373072, 1.0767946403253856, 2, 479083.18899672193, #datetime(2023, 1, 7, 0, 0, 0), 1700, #datetime(2023, 1, 7, 17, 0, 0), null},
+				        {#datetime(2023, 1, 7, 18, 0, 0), 1, "EUR/USD", 1.07332, 0.15717517411262197, 0.35287057553706014, -0.2942588489258797, -0.0008267339508536142, 31.969153167014234, "HOLD", 0, 1.0712703455632138, 1.0774193088735724, 2, 0.0, #datetime(2023, 1, 7, 0, 0, 0), 1800, #datetime(2023, 1, 7, 18, 0, 0), null},
+				        {#datetime(2023, 1, 7, 19, 0, 0), 1, "EUR/USD", 1.07257, 0.25104022731143144, 0.7992875476114818, 0.5985750952229636, 0.3726774310804677, 66.86176953729142, "BUY", 1, 1.0705617494515556, 1.0765865010968887, 2, 497945.83687507606, #datetime(2023, 1, 7, 0, 0, 0), 1900, #datetime(2023, 1, 7, 19, 0, 0), null},
+				        {#datetime(2023, 1, 7, 20, 0, 0), 1, "EUR/USD", 1.07123, -0.06019003397712038, 0.8925837221784237, 0.7851674443568475, 0.23568508343976835, 43.94805290545367, "BUY", 1, 1.0692173387764445, 1.0752553224471109, 2, 496854.60637707287, #datetime(2023, 1, 7, 0, 0, 0), 2000, #datetime(2023, 1, 7, 20, 0, 0), null},
+				        {#datetime(2023, 1, 7, 21, 0, 0), 1, "EUR/USD", 1.07172, -0.05981314265700739, 0.9065549413614874, 0.8131098827229748, 0.2457099162259863, 48.06339892236745, "BUY", 1, 1.069771814578127, 1.0756163708437458, 2, 513298.1639081245, #datetime(2023, 1, 7, 0, 0, 0), 2100, #datetime(2023, 1, 7, 21, 0, 0), null},
+				        {#datetime(2023, 1, 7, 22, 0, 0), 1, "EUR/USD", 1.07193, -0.12718683800744168, 0.9478624096933377, 0.8957248193866754, 0.23083224208049924, 46.20764066567351, "BUY", 1, 1.0700491849654037, 1.0756916300691926, 2, 531684.3929922159, #datetime(2023, 1, 7, 0, 0, 0), 2200, #datetime(2023, 1, 7, 22, 0, 0), null},
+				        {#datetime(2023, 1, 7, 23, 0, 0), 1, "EUR/USD", 1.07386, 0.08460213074547504, 0.7308006749479354, 0.46160134989587087, 0.21655185744811356, 54.03136483014733, "BUY", 1, 1.0718638860393035, 1.0778522279213931, 2, 500973.40116345364, #datetime(2023, 1, 7, 0, 0, 0), 2300, #datetime(2023, 1, 7, 23, 0, 0), null},
+				        {#datetime(2023, 1, 8, 0, 0, 0), 1, "EUR/USD", 1.07338, -0.05049394885898112, 0.4870243765784713, -0.025951246843057385, -0.04190400315340781, 45.9662811461127, "HOLD", 0, 1.0713336084650675, 1.077472783069865, 2, 0.0, #datetime(2023, 1, 8, 0, 0, 0), 0, #datetime(2023, 1, 8, 0, 0, 0), null},
+				        {#datetime(2023, 1, 8, 1, 0, 0), 1, "EUR/USD", 1.0742, 0.08374285706878389, 0.31643929142255595, -0.3671214171548881, -0.07405963890950132, 38.3827932265383, "HOLD", 0, 1.0721904935747055, 1.078219012850589, 2, 0.0, #datetime(2023, 1, 8, 0, 0, 0), 100, #datetime(2023, 1, 8, 1, 0, 0), null},
+				        {#datetime(2023, 1, 8, 2, 0, 0), 1, "EUR/USD", 1.07419, 0.08315568843491772, 0.4907340493827364, -0.018531901234527193, 0.047565032050612, 35.55070419878059, "HOLD", 0, 1.0721708154622265, 1.078228369075547, 2, 0.0, #datetime(2023, 1, 8, 0, 0, 0), 200, #datetime(2023, 1, 8, 2, 0, 0), null},
+				        {#datetime(2023, 1, 8, 3, 0, 0), 1, "EUR/USD", 1.07422, 0.08261046041775628, 0.2647583006432606, -0.4704833987134788, -0.11097239027817599, 39.77554320625108, "HOLD", 0, 1.0722861143577818, 1.0780877712844363, 2, 0.0, #datetime(2023, 1, 8, 0, 0, 0), 300, #datetime(2023, 1, 8, 3, 0, 0), null},
+				        {#datetime(2023, 1, 8, 4, 0, 0), 1, "EUR/USD", 1.07315, -0.21496941246420956, 0.5985549111319525, 0.19710982226390494, -0.07074168030936949, 37.36367183933069, "HOLD", 0, 1.0711356776179404, 1.0771786447641196, 2, 0.0, #datetime(2023, 1, 8, 0, 0, 0), 400, #datetime(2023, 1, 8, 4, 0, 0), null},
+				        {#datetime(2023, 1, 8, 5, 0, 0), 1, "EUR/USD", 1.07376, -0.21415732928499814, 0.6261816391056475, 0.252363278211295, -0.050875116661295544, 32.85324567458493, "HOLD", 0, 1.071760986359516, 1.0777580272809681, 2, 0.0, #datetime(2023, 1, 8, 0, 0, 0), 500, #datetime(2023, 1, 8, 5, 0, 0), null},
+				        {#datetime(2023, 1, 8, 6, 0, 0), 1, "EUR/USD", 1.07472, 0.2209983773291809, 0.3714901881508187, -0.2570196236983626, 0.05369207696954069, 34.913848743691375, "HOLD", 0, 1.0727244873338362, 1.0787110253323273, 2, 0.0, #datetime(2023, 1, 8, 0, 0, 0), 600, #datetime(2023, 1, 8, 6, 0, 0), null},
+				        {#datetime(2023, 1, 8, 7, 0, 0), 1, "EUR/USD", 1.07494, 0.0570411729509782, 0.2538875567134327, -0.49222488657313457, -0.13520194788246126, 40.54034971083965, "HOLD", 0, 1.0729380953814194, 1.0789438092371613, 2, 0.0, #datetime(2023, 1, 8, 0, 0, 0), 700, #datetime(2023, 1, 8, 7, 0, 0), null},
+				        {#datetime(2023, 1, 8, 8, 0, 0), 1, "EUR/USD", 1.07424, 0.14606913431501783, 0.34137324246705286, -0.3172535150658943, -0.016093792968301393, 31.478382774922956, "HOLD", 0, 1.0722868028541752, 1.0781463942916498, 2, 0.0, #datetime(2023, 1, 8, 0, 0, 0), 800, #datetime(2023, 1, 8, 8, 0, 0), null},
+				        {#datetime(2023, 1, 8, 9, 0, 0), 1, "EUR/USD", 1.07362, -0.21084288946162902, 0.8529798509119892, 0.7059597018239785, 0.11003801748833358, 34.93926848389806, "HOLD", 0, 1.0716038169360198, 1.0776523661279604, 2, 0.0, #datetime(2023, 1, 8, 0, 0, 0), 900, #datetime(2023, 1, 8, 9, 0, 0), null},
+				        {#datetime(2023, 1, 8, 10, 0, 0), 1, "EUR/USD", 1.07366, -0.2107074479360146, 0.45824192396931096, -0.08351615206137808, -0.1661904943798918, 50.08755220476522, "HOLD", 0, 1.0717460442977327, 1.0774879114045348, 2, 0.0, #datetime(2023, 1, 8, 0, 0, 0), 1000, #datetime(2023, 1, 8, 10, 0, 0), null},
+				        {#datetime(2023, 1, 8, 11, 0, 0), 1, "EUR/USD", 1.07187, -0.05712903502647132, 0.44669583147938946, -0.10660833704122108, -0.07444679073163374, 48.2666630070617, "HOLD", 0, 1.0698366839907518, 1.0759366320184967, 2, 0.0, #datetime(2023, 1, 8, 0, 0, 0), 1100, #datetime(2023, 1, 8, 11, 0, 0), null},
+				        {#datetime(2023, 1, 8, 12, 0, 0), 1, "EUR/USD", 1.07211, -0.2132215408479616, 0.5066054791422633, 0.013210958284526564, -0.13397016615159074, 36.50182228418902, "HOLD", 0, 1.0700654922771264, 1.0761990154457466, 2, 0.0, #datetime(2023, 1, 8, 0, 0, 0), 1200, #datetime(2023, 1, 8, 12, 0, 0), null},
+				        {#datetime(2023, 1, 8, 13, 0, 0), 1, "EUR/USD", 1.07207, -0.21385427450274214, 0.8963581581487634, 0.7927163162975268, 0.13844543227735195, 40.14803206612171, "HOLD", 0, 1.0700450999716176, 1.0761198000567649, 2, 0.0, #datetime(2023, 1, 8, 0, 0, 0), 1300, #datetime(2023, 1, 8, 13, 0, 0), null},
+				        {#datetime(2023, 1, 8, 14, 0, 0), 1, "EUR/USD", 1.07365, -0.21288372409770537, 0.7575306216090275, 0.515061243218055, 0.041897014462810744, 35.60254060806796, "HOLD", 0, 1.0715211642593592, 1.0779076714812816, 2, 0.0, #datetime(2023, 1, 8, 0, 0, 0), 1400, #datetime(2023, 1, 8, 14, 0, 0), null},
+				        {#datetime(2023, 1, 8, 15, 0, 0), 1, "EUR/USD", 1.07393, -0.0815317302775384, 0.5260994838696601, 0.0521989677393202, -0.034725985971637896, 31.712408862882036, "HOLD", 0, 1.0718782239551192, 1.0780335520897617, 2, 0.0, #datetime(2023, 1, 8, 0, 0, 0), 1500, #datetime(2023, 1, 8, 15, 0, 0), null},
+				        {#datetime(2023, 1, 8, 16, 0, 0), 1, "EUR/USD", 1.07476, 0.3102607439117726, 0.6392182071690767, 0.27843641433815347, 0.2991222285610059, 56.61513710297373, "BUY", 1, 1.0726019222440393, 1.0790761555119213, 2, 463375.3335522669, #datetime(2023, 1, 8, 0, 0, 0), 1600, #datetime(2023, 1, 8, 16, 0, 0), null},
+				        {#datetime(2023, 1, 8, 17, 0, 0), 1, "EUR/USD", 1.07356, 0.17888023046212972, 0.7626261351505009, 0.5252522703010019, 0.300110444405735, 60.285192443109715, "BUY", 1, 1.0713557135123222, 1.0779685729753556, 2, 453661.53881996, #datetime(2023, 1, 8, 0, 0, 0), 1700, #datetime(2023, 1, 8, 17, 0, 0), null},
+				        {#datetime(2023, 1, 8, 18, 0, 0), 1, "EUR/USD", 1.07351, -0.04859699779325606, 0.4995234363356584, -0.0009531273286832453, -0.031921643130655576, 45.47661325883268, "HOLD", 0, 1.0713913768328707, 1.0777472463342588, 2, 0.0, #datetime(2023, 1, 8, 0, 0, 0), 1800, #datetime(2023, 1, 8, 18, 0, 0), null},
+				        {#datetime(2023, 1, 8, 19, 0, 0), 1, "EUR/USD", 1.07298, -0.2098794895737863, 0.3613166364958871, -0.27736672700822584, -0.23350002267584014, 56.71785123173204, "SELL", -1, 1.0750844357980487, 1.0687711284039025, 2, 475186.7464558715, #datetime(2023, 1, 8, 0, 0, 0), 1900, #datetime(2023, 1, 8, 19, 0, 0), null},
+				        {#datetime(2023, 1, 8, 20, 0, 0), 1, "EUR/USD", 1.07263, -0.20883637637699506, 0.7125997853538917, 0.42519957070778336, 0.013076205102677374, 33.534795828042014, "HOLD", 0, 1.070535523901812, 1.0768189521963762, 2, 0.0, #datetime(2023, 1, 8, 0, 0, 0), 2000, #datetime(2023, 1, 8, 20, 0, 0), null},
+				        {#datetime(2023, 1, 8, 21, 0, 0), 1, "EUR/USD", 1.07289, -0.20786777126568895, 0.8751987759158308, 0.7503975518316617, 0.12752509181838373, 35.355911708717485, "HOLD", 0, 1.0708947721945394, 1.0768804556109206, 2, 0.0, #datetime(2023, 1, 8, 0, 0, 0), 2100, #datetime(2023, 1, 8, 21, 0, 0), null},
+				        {#datetime(2023, 1, 8, 22, 0, 0), 1, "EUR/USD", 1.07367, 0.079830346878165, 0.8569607855782992, 0.7139215711565985, 0.30176227537561673, 58.50360731522389, "BUY", 1, 1.0717283598949296, 1.0775532802101406, 2, 515028.5047103608, #datetime(2023, 1, 8, 0, 0, 0), 2200, #datetime(2023, 1, 8, 22, 0, 0), null},
+				        {#datetime(2023, 1, 8, 23, 0, 0), 1, "EUR/USD", 1.07404, 0.3046866651105973, 0.7348642781406364, 0.46972855628127275, 0.36245132702033367, 63.801157808743945, "BUY", 1, 1.0719477627595777, 1.078224474480845, 2, 477957.2701794135, #datetime(2023, 1, 8, 0, 0, 0), 2300, #datetime(2023, 1, 8, 23, 0, 0), null},
+				        {#datetime(2023, 1, 9, 0, 0, 0), 1, "EUR/USD", 1.07524, 0.11294911796796, 0.7588855944450106, 0.5177711888900212, 0.2546368427906814, 54.37574005295427, "BUY", 1, 1.0731097082767505, 1.0795005834464988, 2, 469419.27675267484, #datetime(2023, 1, 9, 0, 0, 0), 0, #datetime(2023, 1, 9, 0, 0, 0), null},
+				        {#datetime(2023, 1, 9, 1, 0, 0), 1, "EUR/USD", 1.07729, 0.3507314439722671, 0.5718274186346123, 0.14365483726922457, 0.27825463162620223, 57.194941979014644, "BUY", 1, 1.0750600862569828, 1.0817498274860347, 2, 448447.8393531511, #datetime(2023, 1, 9, 0, 0, 0), 100, #datetime(2023, 1, 9, 1, 0, 0), null},
+				        {#datetime(2023, 1, 9, 2, 0, 0), 1, "EUR/USD", 1.07751, 0.354707425333955, 0.6469666150663518, 0.29393323013270356, 0.333436457013517, 61.170877277682365, "BUY", 1, 1.0753140086671982, 1.0819019826656036, 2, 455375.2034731996, #datetime(2023, 1, 9, 0, 0, 0), 200, #datetime(2023, 1, 9, 2, 0, 0), null},
+				        {#datetime(2023, 1, 9, 3, 0, 0), 1, "EUR/USD", 1.07628, 0.3153824877236469, 0.4460372561164071, -0.1079254877671858, 0.1672246963018555, 39.36281119038496, "HOLD", 0, 1.0740919366195412, 1.0806561267609176, 2, 0.0, #datetime(2023, 1, 9, 0, 0, 0), 300, #datetime(2023, 1, 9, 3, 0, 0), null},
+				        {#datetime(2023, 1, 9, 4, 0, 0), 1, "EUR/USD", 1.07801, 0.3603915688829986, 0.2031630250645885, -0.593673949870823, 0.026468637319161048, 32.240548992137974, "HOLD", 0, 1.0757585840038595, 1.0825128319922805, 2, 0.0, #datetime(2023, 1, 9, 0, 0, 0), 400, #datetime(2023, 1, 9, 4, 0, 0), null},
+				        {#datetime(2023, 1, 9, 5, 0, 0), 1, "EUR/USD", 1.07669, 0.38625876224751543, 0.4211095029084076, -0.1577809941831848, 0.19584484749677036, 44.57145741122116, "HOLD", 0, 1.0744215422892982, 1.0812269154214034, 2, 0.0, #datetime(2023, 1, 9, 0, 0, 0), 500, #datetime(2023, 1, 9, 5, 0, 0), null},
+				        {#datetime(2023, 1, 9, 6, 0, 0), 1, "EUR/USD", 1.07651, 0.3862213796221834, 0.1731644819317954, -0.6536710361364092, 0.02225903410667604, 34.19532805764951, "HOLD", 0, 1.07432107498292, 1.0808878500341603, 2, 0.0, #datetime(2023, 1, 9, 0, 0, 0), 600, #datetime(2023, 1, 9, 6, 0, 0), null},
+				        {#datetime(2023, 1, 9, 7, 0, 0), 1, "EUR/USD", 1.07559, 0.38499666691267925, 0.5569605827945765, 0.113921165589153, 0.2901202414494451, 61.17158475285304, "BUY", 1, 1.073414926769854, 1.0799401464602918, 2, 459754.63544870284, #datetime(2023, 1, 9, 0, 0, 0), 700, #datetime(2023, 1, 9, 7, 0, 0), null},
+				        {#datetime(2023, 1, 9, 8, 0, 0), 1, "EUR/USD", 1.07736, 0.42769382000441775, 0.3895047440021589, -0.2209905119956822, 0.20065430380438282, 42.65667416089258, "BUY", 1, 1.075072432000579, 1.0819351359988425, 2, 437145.4751303649, #datetime(2023, 1, 9, 0, 0, 0), 800, #datetime(2023, 1, 9, 8, 0, 0), null},
+				        {#datetime(2023, 1, 9, 9, 0, 0), 1, "EUR/USD", 1.07701, 0.5201291461677741, 0.6920387133989787, 0.3840774267979574, 0.47251104438833824, 68.68273422238089, "BUY", 1, 1.0748086868576803, 1.0814126262846393, 2, 454274.3059927391, #datetime(2023, 1, 9, 0, 0, 0), 900, #datetime(2023, 1, 9, 9, 0, 0), null},
+				        {#datetime(2023, 1, 9, 10, 0, 0), 1, "EUR/USD", 1.07811, 0.3628653236957748, 0.5245013301677285, 0.04900266033545697, 0.25301339151966357, 55.405583408148274, "BUY", 1, 1.0758066377964173, 1.082716724407165, 2, 434147.9592070279, #datetime(2023, 1, 9, 0, 0, 0), 1000, #datetime(2023, 1, 9, 10, 0, 0), null},
+				        {#datetime(2023, 1, 9, 11, 0, 0), 1, "EUR/USD", 1.07903, 0.3648437317499323, 0.7586666561212091, 0.5173333122424182, 0.41821508492230236, 68.04946179225634, "BUY", 1, 1.0767775922395304, 1.083534815520939, 2, 443969.345848614, #datetime(2023, 1, 9, 0, 0, 0), 1100, #datetime(2023, 1, 9, 11, 0, 0), null},
+				        {#datetime(2023, 1, 9, 12, 0, 0), 1, "EUR/USD", 1.0772, 0.38890460344169986, 0.8450013247074492, 0.6900026494148983, 0.4942889195323193, 70.45663720000074, "BUY", 1, 1.0748556213652782, 1.0818887572694433, 2, 426552.257894429, #datetime(2023, 1, 9, 0, 0, 0), 1200, #datetime(2023, 1, 9, 12, 0, 0), null},
+				        {#datetime(2023, 1, 9, 13, 0, 0), 1, "EUR/USD", 1.0787, 0.4321600900025224, 0.36788006016506747, -0.26423987966986506, 0.1884201006171868, 44.51450722096544, "HOLD", 0, 1.0762745055534728, 1.0835509888930546, 2, 0.0, #datetime(2023, 1, 9, 0, 0, 0), 1300, #datetime(2023, 1, 9, 13, 0, 0), null},
+				        {#datetime(2023, 1, 9, 14, 0, 0), 1, "EUR/USD", 1.0793, 0.36538272322958815, 0.7443765940579657, 0.4887531881159315, 0.4085623859398083, 65.08505388445984, "BUY", 1, 1.076927755156796, 1.0840444896864077, 2, 421541.64772022073, #datetime(2023, 1, 9, 0, 0, 0), 1400, #datetime(2023, 1, 9, 14, 0, 0), null},
+				        {#datetime(2023, 1, 9, 15, 0, 0), 1, "EUR/USD", 1.07964, 0.3667968533905583, 0.5640221562790095, 0.12804431255801907, 0.28323346409916955, 58.53013811706734, "BUY", 1, 1.0773193440741677, 1.0842813118516643, 2, 430912.6522672237, #datetime(2023, 1, 9, 0, 0, 0), 1500, #datetime(2023, 1, 9, 15, 0, 0), null},
+				        {#datetime(2023, 1, 9, 16, 0, 0), 1, "EUR/USD", 1.07977, 0.3681099742543163, 0.531009440045784, 0.062018880091567974, 0.2609780912973544, 57.96229316951568, "BUY", 1, 1.0775690337831556, 1.0841719324336883, 2, 454345.9106036545, #datetime(2023, 1, 9, 0, 0, 0), 1600, #datetime(2023, 1, 9, 16, 0, 0), null},
+				        {#datetime(2023, 1, 9, 17, 0, 0), 1, "EUR/USD", 1.07906, 0.5306265428719206, 0.6108900132128122, 0.22178002642562444, 0.4225302621157169, 67.71586978112191, "BUY", 1, 1.076923031370073, 1.0833339372598534, 2, 467952.58760266914, #datetime(2023, 1, 9, 0, 0, 0), 1700, #datetime(2023, 1, 9, 17, 0, 0), null},
+				        {#datetime(2023, 1, 9, 18, 0, 0), 1, "EUR/USD", 1.07828, 0.5288586509236236, 0.6880105184758886, 0.37602103695177713, 0.47536548603347734, 68.55004140998399, "BUY", 1, 1.076194957700782, 1.0824500845984353, 2, 479606.57698654314, #datetime(2023, 1, 9, 0, 0, 0), 1800, #datetime(2023, 1, 9, 18, 0, 0), null},
+				        {#datetime(2023, 1, 9, 19, 0, 0), 1, "EUR/USD", 1.07858, 0.28995107103671675, 0.16827526877603016, -0.6634494624479397, -0.04373911568291297, 33.695186965713795, "HOLD", 0, 1.076444603579298, 1.0828507928414044, 2, 0.0, #datetime(2023, 1, 9, 0, 0, 0), 1900, #datetime(2023, 1, 9, 19, 0, 0), null},
+				        {#datetime(2023, 1, 9, 20, 0, 0), 1, "EUR/USD", 1.07838, 0.2898877525428828, 0.6743181927057649, 0.34863638541152975, 0.3104497740469092, 61.979387565792315, "BUY", 1, 1.076371417609348, 1.0823971647813038, 2, 497863.57017469656, #datetime(2023, 1, 9, 0, 0, 0), 2000, #datetime(2023, 1, 9, 20, 0, 0), null},
+				        {#datetime(2023, 1, 9, 21, 0, 0), 1, "EUR/USD", 1.08077, 0.36924859443651675, 0.646238328379068, 0.29247665675813606, 0.3423784162490835, 64.25193172620831, "BUY", 1, 1.0785641734943945, 1.0851816530112108, 2, 453344.81087191805, #datetime(2023, 1, 9, 0, 0, 0), 2100, #datetime(2023, 1, 9, 21, 0, 0), null},
+				        {#datetime(2023, 1, 9, 22, 0, 0), 1, "EUR/USD", 1.0799, 0.5340273722721396, 0.7451361343765066, 0.4902722687530132, 0.5187130860404454, 72.74803213770448, "BUY", 1, 1.0776599468162236, 1.084380106367553, 2, 446417.9722349701, #datetime(2023, 1, 9, 0, 0, 0), 2200, #datetime(2023, 1, 9, 22, 0, 0), null},
+				        {#datetime(2023, 1, 9, 23, 0, 0), 1, "EUR/USD", 1.08166, 0.3725250329586334, 0.8076024375189818, 0.6152048750379635, 0.45746297768639893, 68.62952275809907, "BUY", 1, 1.079328164900779, 1.086323670198442, 2, 428846.79123926256, #datetime(2023, 1, 9, 0, 0, 0), 2300, #datetime(2023, 1, 9, 23, 0, 0), null},
+				        {#datetime(2023, 1, 10, 0, 0, 0), 1, "EUR/USD", 1.08191, 0.23538576277999765, 0.754204203077763, 0.5084084061555261, 0.3309436879614326, 63.36564505383711, "BUY", 1, 1.0796279388364376, 1.0864741223271246, 2, 438200.3497395244, #datetime(2023, 1, 10, 0, 0, 0), 0, #datetime(2023, 1, 10, 0, 0, 0), null},
+				        {#datetime(2023, 1, 10, 1, 0, 0), 1, "EUR/USD", 1.08232, 0.37630885946643905, 0.20385977793418283, -0.5922804441316343, 0.0373026032071134, 38.0819130698807, "HOLD", 0, 1.0800477289195491, 1.0868645421609016, 2, 0.0, #datetime(2023, 1, 10, 0, 0, 0), 100, #datetime(2023, 1, 10, 1, 0, 0), null},
+				        {#datetime(2023, 1, 10, 2, 0, 0), 1, "EUR/USD", 1.08292, 0.37785759164783583, 0.22117489486139005, -0.5576502102772198, 0.050429860974066376, 38.884443221741705, "HOLD", 0, 1.080741462568153, 1.0872770748636944, 2, 0.0, #datetime(2023, 1, 10, 0, 0, 0), 200, #datetime(2023, 1, 10, 2, 0, 0), null},
+				        {#datetime(2023, 1, 10, 3, 0, 0), 1, "EUR/USD", 1.08139, 0.40340690399270496, 0.5304148893701772, 0.060829778740354445, 0.2835049101543823, 58.67020536197606, "BUY", 1, 1.0791849295275706, 1.085800140944859, 2, 453500.2452317269, #datetime(2023, 1, 10, 0, 0, 0), 300, #datetime(2023, 1, 10, 3, 0, 0), null},
+				        {#datetime(2023, 1, 10, 4, 0, 0), 1, "EUR/USD", 1.08021, 0.40027504133709796, 0.6771423588793377, 0.3542847177586754, 0.3841784280846501, 67.21935380485523, "BUY", 1, 1.0779652917041724, 1.0846994165916546, 2, 445492.1834871974, #datetime(2023, 1, 10, 0, 0, 0), 400, #datetime(2023, 1, 10, 4, 0, 0), null},
+				        {#datetime(2023, 1, 10, 5, 0, 0), 1, "EUR/USD", 1.08063, 0.15573249244347462, 0.36921445410991566, -0.2615710917801687, 0.009676237965199466, 32.9234215411983, "HOLD", 0, 1.078469556582446, 1.084950886835108, 2, 0.0, #datetime(2023, 1, 10, 0, 0, 0), 500, #datetime(2023, 1, 10, 5, 0, 0), null},
+				        {#datetime(2023, 1, 10, 6, 0, 0), 1, "EUR/USD", 1.07978, -0.017158595146294343, 0.22407805473945933, -0.5518438905210814, -0.2042984485274698, 55.202771638376376, "SELL", -1, 1.0819832688877287, 1.0753734622245426, 2, 453871.06656368, #datetime(2023, 1, 10, 0, 0, 0), 600, #datetime(2023, 1, 10, 6, 0, 0), null},
+				        {#datetime(2023, 1, 10, 7, 0, 0), 1, "EUR/USD", 1.07746, -0.05981000920599229, 0.9067168691502663, 0.8134337383005326, 0.2458253024212914, 43.856849844872244, "BUY", 1, 1.0751633931756805, 1.0820532136486392, 2, 435424.98847023636, #datetime(2023, 1, 10, 0, 0, 0), 700, #datetime(2023, 1, 10, 7, 0, 0), null},
+				        {#datetime(2023, 1, 10, 8, 0, 0), 1, "EUR/USD", 1.07755, -0.05964447845929429, 0.6444390280459158, 0.2888780560918316, 0.06233840863359976, 35.01138121066372, "HOLD", 0, 1.0753585079488461, 1.0819329841023078, 2, 0.0, #datetime(2023, 1, 10, 0, 0, 0), 800, #datetime(2023, 1, 10, 8, 0, 0), null},
+				        {#datetime(2023, 1, 10, 9, 0, 0), 1, "EUR/USD", 1.07789, -0.1272206936583248, 0.8526021959663612, 0.7052043919327224, 0.1641280862985417, 40.368787573427085, "HOLD", 0, 1.075784328809643, 1.0821013423807144, 2, 0.0, #datetime(2023, 1, 10, 0, 0, 0), 900, #datetime(2023, 1, 10, 9, 0, 0), null},
+				        {#datetime(2023, 1, 10, 10, 0, 0), 1, "EUR/USD", 1.07792, -0.1267390471432392, 0.7611576491815201, 0.5223152983630401, 0.10042997378395856, 37.478315280821185, "HOLD", 0, 1.0758854481803826, 1.0819891036392346, 2, 0.0, #datetime(2023, 1, 10, 0, 0, 0), 1000, #datetime(2023, 1, 10, 10, 0, 0), null},
+				        {#datetime(2023, 1, 10, 11, 0, 0), 1, "EUR/USD", 1.07881, -0.21804099626616977, 0.692845046820943, 0.3856900936418859, -0.006735114798350289, 34.65816970481978, "HOLD", 0, 1.0767879161674982, 1.0828541676650036, 2, 0.0, #datetime(2023, 1, 10, 0, 0, 0), 1100, #datetime(2023, 1, 10, 11, 0, 0), null},
+				        {#datetime(2023, 1, 10, 12, 0, 0), 1, "EUR/USD", 1.07815, -0.12491430097083492, 0.9867322474697515, 0.973464494939503, 0.25951827759778334, 46.21526606792013, "BUY", 1, 1.0761984221555339, 1.082053155688932, 2, 512405.89907064586, #datetime(2023, 1, 10, 0, 0, 0), 1200, #datetime(2023, 1, 10, 12, 0, 0), null},
+				        {#datetime(2023, 1, 10, 13, 0, 0), 1, "EUR/USD", 1.07867, -0.049902339545977524, 0.8447307185401999, 0.6894614370803998, 0.2088749822732545, 44.06568235544207, "BUY", 1, 1.0766349634301386, 1.0827400731397225, 2, 491391.6608722768, #datetime(2023, 1, 10, 0, 0, 0), 1300, #datetime(2023, 1, 10, 13, 0, 0), null},
+				        {#datetime(2023, 1, 10, 14, 0, 0), 1, "EUR/USD", 1.08032, 0.0832533487073327, 0.23595638188830143, -0.5280872362233971, -0.13071585601842273, 36.83713228385422, "HOLD", 0, 1.0781828231851287, 1.0845943536297424, 2, 0.0, #datetime(2023, 1, 10, 0, 0, 0), 1400, #datetime(2023, 1, 10, 14, 0, 0), null},
+				        {#datetime(2023, 1, 10, 15, 0, 0), 1, "EUR/USD", 1.07996, 0.08316896633899944, 0.47555827341735396, -0.04888345316529208, 0.03695061951249741, 36.318145820424114, "HOLD", 0, 1.0779133358147626, 1.0840533283704752, 2, 0.0, #datetime(2023, 1, 10, 0, 0, 0), 1500, #datetime(2023, 1, 10, 15, 0, 0), null},
+				        {#datetime(2023, 1, 10, 16, 0, 0), 1, "EUR/USD", 1.07954, -0.0497940484209954, 0.7724445934185036, 0.5448891868370072, 0.1583450839193055, 41.048687916505195, "HOLD", 0, 1.077584883256565, 1.0834502334868696, 2, 0.0, #datetime(2023, 1, 10, 0, 0, 0), 1600, #datetime(2023, 1, 10, 16, 0, 0), null},
+				        {#datetime(2023, 1, 10, 17, 0, 0), 1, "EUR/USD", 1.08083, -0.008319970614149389, 0.1970295086342217, -0.6059409827315566, -0.21748732485524191, 53.15424869935966, "SELL", -1, 1.0828126084046181, 1.0768647831907638, 2, 504386.0389528562, #datetime(2023, 1, 10, 0, 0, 0), 1700, #datetime(2023, 1, 10, 17, 0, 0), null},
+				        {#datetime(2023, 1, 10, 18, 0, 0), 1, "EUR/USD", 1.07935, -0.049853044931959876, 0.49946310051369, -0.0010737989726200547, -0.03278030884619094, 44.69826776819677, "HOLD", 0, 1.0772829350528548, 1.0834841298942908, 2, 0.0, #datetime(2023, 1, 10, 0, 0, 0), 1800, #datetime(2023, 1, 10, 18, 0, 0), null},
+				        {#datetime(2023, 1, 10, 19, 0, 0), 1, "EUR/USD", 1.08017, 0.08316528550150747, 0.2479477060635356, -0.5041045878729288, -0.1223791701795452, 39.745231756647286, "HOLD", 0, 1.0781616539776508, 1.0841866920446985, 2, 0.0, #datetime(2023, 1, 10, 0, 0, 0), 1900, #datetime(2023, 1, 10, 19, 0, 0), null},
+				        {#datetime(2023, 1, 10, 20, 0, 0), 1, "EUR/USD", 1.07958, -0.04968822475947351, 0.5967317045145274, 0.1934634090290548, 0.03541484706651139, 36.097917344239924, "HOLD", 0, 1.0775661786935329, 1.0836076426129344, 2, 0.0, #datetime(2023, 1, 10, 0, 0, 0), 2000, #datetime(2023, 1, 10, 20, 0, 0), null},
+				        {#datetime(2023, 1, 10, 21, 0, 0), 1, "EUR/USD", 1.0802, 0.08286030041308919, 0.366795176146681, -0.266409647706638, -0.03938418142881533, 35.051825135958126, "HOLD", 0, 1.0780975230725662, 1.0844049538548677, 2, 0.0, #datetime(2023, 1, 10, 0, 0, 0), 2100, #datetime(2023, 1, 10, 21, 0, 0), null},
+				        {#datetime(2023, 1, 10, 22, 0, 0), 1, "EUR/USD", 1.08002, 0.0829035648593916, 0.48226051053169156, -0.03547897893661689, 0.04146967453078863, 32.23490967029606, "HOLD", 0, 1.0778898428530972, 1.0842803142938056, 2, 0.0, #datetime(2023, 1, 10, 0, 0, 0), 2200, #datetime(2023, 1, 10, 22, 0, 0), null},
+				        {#datetime(2023, 1, 10, 23, 0, 0), 1, "EUR/USD", 1.07979, -0.04974435434043653, 0.8450964433171776, 0.6901928866343552, 0.20923368000074055, 41.02944793664763, "BUY", 1, 1.077680211220733, 1.0840095775585339, 2, 473981.09698330145, #datetime(2023, 1, 10, 0, 0, 0), 2300, #datetime(2023, 1, 10, 23, 0, 0), null},
+				        {#datetime(2023, 1, 11, 0, 0, 0), 1, "EUR/USD", 1.08212, 0.35859526769694766, 0.6012095483287229, 0.20241909665744573, 0.30393360783312195, 61.7649870874577, "BUY", 1, 1.0798759104192521, 1.0866081791614957, 2, 445615.00956960453, #datetime(2023, 1, 11, 0, 0, 0), 0, #datetime(2023, 1, 11, 0, 0, 0), null},
+				        {#datetime(2023, 1, 11, 1, 0, 0), 1, "EUR/USD", 1.08381, 0.3621139998717986, 0.3793301216349388, -0.24133975673012242, 0.15090518506112627, 39.50408912406441, "HOLD", 0, 1.0814765596750198, 1.0884768806499603, 2, 0.0, #datetime(2023, 1, 11, 0, 0, 0), 100, #datetime(2023, 1, 11, 1, 0, 0), null},
+				        {#datetime(2023, 1, 11, 2, 0, 0), 1, "EUR/USD", 1.08341, 0.3636813119202426, 0.1030155040660813, -0.7939689918678374, -0.04149629440558536, 34.1769577191012, "HOLD", 0, 1.0811221625553755, 1.0879856748892487, 2, 0.0, #datetime(2023, 1, 11, 0, 0, 0), 200, #datetime(2023, 1, 11, 2, 0, 0), null},
+				        {#datetime(2023, 1, 11, 3, 0, 0), 1, "EUR/USD", 1.0827, 0.3223990718838976, 0.421669849996803, -0.15666030000639397, 0.15472829172229555, 39.519251756627504, "HOLD", 0, 1.0804748652299916, 1.0871502695400166, 2, 0.0, #datetime(2023, 1, 11, 0, 0, 0), 300, #datetime(2023, 1, 11, 3, 0, 0), null},
+				        {#datetime(2023, 1, 11, 4, 0, 0), 1, "EUR/USD", 1.08378, 0.36698128578319567, 0.08246302609973706, -0.8350739478005259, -0.053738045971106846, 35.51871548746449, "HOLD", 0, 1.081545589142135, 1.0882488217157298, 2, 0.0, #datetime(2023, 1, 11, 0, 0, 0), 400, #datetime(2023, 1, 11, 4, 0, 0), null},
+				        {#datetime(2023, 1, 11, 5, 0, 0), 1, "EUR/USD", 1.08351, 0.36871303497540475, 0.12423677131723483, -0.7515264573655304, -0.023370787343922533, 32.46742634165238, "HOLD", 0, 1.0813259042034111, 1.0878781915931777, 2, 0.0, #datetime(2023, 1, 11, 0, 0, 0), 500, #datetime(2023, 1, 11, 5, 0, 0), null},
+				        {#datetime(2023, 1, 11, 6, 0, 0), 1, "EUR/USD", 1.08281, 0.39604761951646855, 0.30884630931987384, -0.38230738136025233, 0.12362336920961628, 38.04613608321584, "HOLD", 0, 1.0807036967603105, 1.0870226064793793, 2, 0.0, #datetime(2023, 1, 11, 0, 0, 0), 600, #datetime(2023, 1, 11, 6, 0, 0), null},
+				        {#datetime(2023, 1, 11, 7, 0, 0), 1, "EUR/USD", 1.08336, 0.44130875504731665, 0.46358353546057574, -0.07283292907884853, 0.2613591656031588, 48.05423091423671, "BUY", 1, 1.0812959327060025, 1.0874881345879952, 2, 484480.3281889444, #datetime(2023, 1, 11, 0, 0, 0), 700, #datetime(2023, 1, 11, 7, 0, 0), null},
+				        {#datetime(2023, 1, 11, 8, 0, 0), 1, "EUR/USD", 1.08223, 0.39634386902720503, 0.408790201458498, -0.18241959708300404, 0.19377665588863185, 41.15450130144105, "HOLD", 0, 1.0800733660841453, 1.0865432678317097, 2, 0.0, #datetime(2023, 1, 11, 0, 0, 0), 800, #datetime(2023, 1, 11, 8, 0, 0), null},
+				        {#datetime(2023, 1, 11, 9, 0, 0), 1, "EUR/USD", 1.08193, 0.15447362374799015, 0.4212096549320964, -0.15758069013580722, 0.045254613888661074, 34.0100864623438, "HOLD", 0, 1.0797977685067064, 1.0861944629865876, 2, 0.0, #datetime(2023, 1, 11, 0, 0, 0), 900, #datetime(2023, 1, 11, 9, 0, 0), null},
+				        {#datetime(2023, 1, 11, 10, 0, 0), 1, "EUR/USD", 1.08175, 0.15390027227117667, 0.7975212321439814, 0.5950424642879628, 0.3083000394770518, 59.45487263161833, "BUY", 1, 1.0796993564705128, 1.085851287058974, 2, 487651.7959462693, #datetime(2023, 1, 11, 0, 0, 0), 1000, #datetime(2023, 1, 11, 10, 0, 0), null},
+				        {#datetime(2023, 1, 11, 11, 0, 0), 1, "EUR/USD", 1.08254, 0.15379489099181687, 0.8116529368607146, 0.6233058737214292, 0.31812373494718116, 59.086104060326825, "BUY", 1, 1.0804901167226193, 1.0866397665547618, 2, 487832.6541976336, #datetime(2023, 1, 11, 0, 0, 0), 1100, #datetime(2023, 1, 11, 11, 0, 0), null},
+				        {#datetime(2023, 1, 11, 12, 0, 0), 1, "EUR/USD", 1.08298, 0.2905223936970113, 0.6905475608603363, 0.3810951217206726, 0.3222228485052928, 60.13818994090018, "BUY", 1, 1.080991894099575, 1.0869562118008502, 2, 502991.31438935996, #datetime(2023, 1, 11, 0, 0, 0), 1200, #datetime(2023, 1, 11, 12, 0, 0), null},
+				        {#datetime(2023, 1, 11, 13, 0, 0), 1, "EUR/USD", 1.083, 0.2913623651155566, 0.7725183480198149, 0.5450366960396298, 0.3801483809389822, 63.974821813576796, "BUY", 1, 1.0809546159496053, 1.0870907681007893, 2, 488905.7386592228, #datetime(2023, 1, 11, 0, 0, 0), 1300, #datetime(2023, 1, 11, 13, 0, 0), null},
+				        {#datetime(2023, 1, 11, 14, 0, 0), 1, "EUR/USD", 1.08381, 0.19762569962469376, 0.6377048577214952, 0.2754097154429904, 0.2248501051610976, 59.2490954628659, "BUY", 1, 1.0818003576674906, 1.0878292846650188, 2, 497600.9829327959, #datetime(2023, 1, 11, 0, 0, 0), 1400, #datetime(2023, 1, 11, 14, 0, 0), null},
+				        {#datetime(2023, 1, 11, 15, 0, 0), 1, "EUR/USD", 1.08249, 0.1541453164193178, 0.80765467459274, 0.61530934918548, 0.31555272788747457, 62.82315405063387, "BUY", 1, 1.080428903548384, 1.0866121929032317, 2, 485178.65295241366, #datetime(2023, 1, 11, 0, 0, 0), 1500, #datetime(2023, 1, 11, 15, 0, 0), null},
+				        {#datetime(2023, 1, 11, 16, 0, 0), 1, "EUR/USD", 1.0843, 0.36895377797340656, 0.20583757336569966, -0.5883248532686007, 0.033906257038704035, 34.71363785875512, "HOLD", 0, 1.082169696152071, 1.088560607695858, 2, 0.0, #datetime(2023, 1, 11, 0, 0, 0), 1600, #datetime(2023, 1, 11, 16, 0, 0), null},
+				        {#datetime(2023, 1, 11, 17, 0, 0), 1, "EUR/USD", 1.08363, 0.2913924357592058, 0.5174073108253683, 0.034814621650736566, 0.2015902008212416, 53.37229167489917, "BUY", 1, 1.0815029321412089, 1.0878841357175826, 2, 470130.7463544082, #datetime(2023, 1, 11, 0, 0, 0), 1700, #datetime(2023, 1, 11, 17, 0, 0), null},
+				        {#datetime(2023, 1, 11, 18, 0, 0), 1, "EUR/USD", 1.08551, 0.3696268487381338, 0.3987185038784321, -0.2025629922431358, 0.16936040439468944, 41.13625353752323, "HOLD", 0, 1.0833012941311224, 1.089927411737755, 2, 0.0, #datetime(2023, 1, 11, 0, 0, 0), 1800, #datetime(2023, 1, 11, 18, 0, 0), null},
+				        {#datetime(2023, 1, 11, 19, 0, 0), 1, "EUR/USD", 1.08359, 0.5297673252105527, 0.6145122895650023, 0.2290245791300045, 0.42450736408236084, 66.51729120348543, "BUY", 1, 1.0813001302646137, 1.0881697394707726, 2, 436706.06434355665, #datetime(2023, 1, 11, 0, 0, 0), 1900, #datetime(2023, 1, 11, 19, 0, 0), null},
+				        {#datetime(2023, 1, 11, 20, 0, 0), 1, "EUR/USD", 1.08298, -0.01695265823070063, 0.5871842573796232, 0.17436851475924642, 0.05000975231578083, 34.674455724070896, "HOLD", 0, 1.0806951209599984, 1.0875497580800033, 2, 0.0, #datetime(2023, 1, 11, 0, 0, 0), 2000, #datetime(2023, 1, 11, 20, 0, 0), null},
+				        {#datetime(2023, 1, 11, 21, 0, 0), 1, "EUR/USD", 1.08429, 0.2865514985492815, 0.3274480317891413, -0.34510393642171744, 0.0654720963094319, 38.20373694431128, "HOLD", 0, 1.0819915408914271, 1.0888869182171457, 2, 0.0, #datetime(2023, 1, 11, 0, 0, 0), 2100, #datetime(2023, 1, 11, 21, 0, 0), null},
+				        {#datetime(2023, 1, 11, 22, 0, 0), 1, "EUR/USD", 1.08411, 0.2849100339073067, 0.5641271229050187, 0.1282542458100373, 0.23008050807326239, 56.55933311600415, "BUY", 1, 1.0819017879706108, 1.0885264240587782, 2, 452855.06404773495, #datetime(2023, 1, 11, 0, 0, 0), 2200, #datetime(2023, 1, 11, 22, 0, 0), null},
+				        {#datetime(2023, 1, 11, 23, 0, 0), 1, "EUR/USD", 1.08571, 0.3601135511569414, 0.49430088636251757, -0.011398227274964867, 0.2300844287057742, 45.38699096612276, "BUY", 1, 1.0834634459727102, 1.0902031080545798, 2, 445126.1745110951, #datetime(2023, 1, 11, 0, 0, 0), 2300, #datetime(2023, 1, 11, 23, 0, 0), null},
+				        {#datetime(2023, 1, 12, 0, 0, 0), 1, "EUR/USD", 1.08735, 0.22715657009957763, 0.7420313246520016, 0.4840626493040032, 0.3170736978211266, 62.735343909730204, "BUY", 1, 1.0850228426889452, 1.09200431462211, 2, 429708.81050870416, #datetime(2023, 1, 12, 0, 0, 0), 0, #datetime(2023, 1, 12, 0, 0, 0), null},
+				        {#datetime(2023, 1, 12, 1, 0, 0), 1, "EUR/USD", 1.08799, 0.3638275462392997, 0.37057657734262034, -0.2588468453147593, 0.14589150919537908, 39.85741865270617, "HOLD", 0, 1.0856940682111633, 1.0925818635776734, 2, 0.0, #datetime(2023, 1, 12, 0, 0, 0), 100, #datetime(2023, 1, 12, 1, 0, 0), null},
+				        {#datetime(2023, 1, 12, 2, 0, 0), 1, "EUR/USD", 1.08745, 0.22877576373085223, 0.25670798131049893, -0.48658403737900213, -0.021600166657596787, 35.363934814606964, "HOLD", 0, 1.0851916347675088, 1.0919667304649825, 2, 0.0, #datetime(2023, 1, 12, 0, 0, 0), 200, #datetime(2023, 1, 12, 2, 0, 0), null},
+				        {#datetime(2023, 1, 12, 3, 0, 0), 1, "EUR/USD", 1.08729, 0.22907839362379617, 0.13881480914405803, -0.722370381711884, -0.10392867774369188, 36.59122511172195, "HOLD", 0, 1.0851200894269726, 1.0916298211460551, 2, 0.0, #datetime(2023, 1, 12, 0, 0, 0), 300, #datetime(2023, 1, 12, 3, 0, 0), null},
+				        {#datetime(2023, 1, 12, 4, 0, 0), 1, "EUR/USD", 1.08602, 0.38895229325877084, 0.37677190804059196, -0.24645618391881607, 0.16655932624661546, 40.017867355487446, "HOLD", 0, 1.0838368687536173, 1.0903862624927654, 2, 0.0, #datetime(2023, 1, 12, 0, 0, 0), 400, #datetime(2023, 1, 12, 4, 0, 0), null},
+				        {#datetime(2023, 1, 12, 5, 0, 0), 1, "EUR/USD", 1.08552, 0.3862038898573645, 0.31605729275952266, -0.3678854144809547, 0.12227263333895277, 37.98098088881224, "HOLD", 0, 1.0833760209855017, 1.0898079580289965, 2, 0.0, #datetime(2023, 1, 12, 0, 0, 0), 500, #datetime(2023, 1, 12, 5, 0, 0), null},
+				        {#datetime(2023, 1, 12, 6, 0, 0), 1, "EUR/USD", 1.08542, 0.15012461777659433, 0.515935712229936, 0.0318714244598719, 0.10873600011574147, 51.18042738146507, "HOLD", 0, 1.083365948057966, 1.0895281038840683, 2, 0.0, #datetime(2023, 1, 12, 0, 0, 0), 600, #datetime(2023, 1, 12, 6, 0, 0), null},
+				        {#datetime(2023, 1, 12, 7, 0, 0), 1, "EUR/USD", 1.08581, 0.1494381192981658, 0.759975100923721, 0.519950201847442, 0.27911734819041245, 60.3878235534245, "BUY", 1, 1.0837933803395396, 1.0898432393209205, 2, 495879.32697817165, #datetime(2023, 1, 12, 0, 0, 0), 700, #datetime(2023, 1, 12, 7, 0, 0), null},
+				        {#datetime(2023, 1, 12, 8, 0, 0), 1, "EUR/USD", 1.08318, -0.1242924942342711, 0.6661760501257977, 0.33235210025159545, 0.035533113835782185, 31.92932057917674, "HOLD", 0, 1.0809827817438584, 1.0875744365122832, 2, 0.0, #datetime(2023, 1, 12, 0, 0, 0), 800, #datetime(2023, 1, 12, 8, 0, 0), null},
+				        {#datetime(2023, 1, 12, 9, 0, 0), 1, "EUR/USD", 1.08374, -0.21474867650505916, 0.6754649529451113, 0.35092990589022266, -0.016761172666710553, 30.876316557190783, "HOLD", 0, 1.0816086544764398, 1.08800269104712, 2, 0.0, #datetime(2023, 1, 12, 0, 0, 0), 900, #datetime(2023, 1, 12, 9, 0, 0), null},
+				        {#datetime(2023, 1, 12, 10, 0, 0), 1, "EUR/USD", 1.0846, -0.049280020324018355, 0.7313304228074006, 0.46266084561480114, 0.12989928275456847, 38.047097751003946, "HOLD", 0, 1.0824558934424084, 1.0888882131151831, 2, 0.0, #datetime(2023, 1, 12, 0, 0, 0), 1000, #datetime(2023, 1, 12, 10, 0, 0), null},
+				        {#datetime(2023, 1, 12, 11, 0, 0), 1, "EUR/USD", 1.08456, -0.0490224656595227, 0.7966914449074832, 0.5933828898149665, 0.17581940875654847, 41.85155405545273, "HOLD", 0, 1.0825036867679507, 1.0886726264640985, 2, 0.0, #datetime(2023, 1, 12, 0, 0, 0), 1100, #datetime(2023, 1, 12, 11, 0, 0), null},
+				        {#datetime(2023, 1, 12, 12, 0, 0), 1, "EUR/USD", 1.08478, -0.048856226218861674, 0.7023011869669047, 0.4046023739338094, 0.10985428383457319, 39.28343105407331, "HOLD", 0, 1.0827452091416687, 1.088849581716663, 2, 0.0, #datetime(2023, 1, 12, 0, 0, 0), 1200, #datetime(2023, 1, 12, 12, 0, 0), null},
+				        {#datetime(2023, 1, 12, 13, 0, 0), 1, "EUR/USD", 1.08553, -0.048764296352529206, 0.9289648306047439, 0.8579296612094878, 0.26857858879417673, 45.06236646602666, "BUY", 1, 1.083513051345835, 1.08956389730833, 2, 495798.4418368759, #datetime(2023, 1, 12, 0, 0, 0), 1300, #datetime(2023, 1, 12, 13, 0, 0), null},
+				        {#datetime(2023, 1, 12, 14, 0, 0), 1, "EUR/USD", 1.08601, 0.0813575161704475, 0.6218147190226662, 0.24362943804533232, 0.13815268882665718, 52.674821582620815, "HOLD", 0, 1.0839464048211325, 1.0901371903577348, 2, 0.0, #datetime(2023, 1, 12, 0, 0, 0), 1400, #datetime(2023, 1, 12, 14, 0, 0), null},
+				        {#datetime(2023, 1, 12, 15, 0, 0), 1, "EUR/USD", 1.08824, 0.3527445953329103, 0.2863862237260335, -0.427227552547933, 0.07975434357461517, 34.683679699875654, "HOLD", 0, 1.0860034473339089, 1.0927131053321826, 2, 0.0, #datetime(2023, 1, 12, 0, 0, 0), 1500, #datetime(2023, 1, 12, 15, 0, 0), null},
+				        {#datetime(2023, 1, 12, 16, 0, 0), 1, "EUR/USD", 1.08754, 0.5106489462506321, 0.3311291964741552, -0.33774160705168965, 0.21371225259481946, 44.441253341695905, "BUY", 1, 1.085354986810058, 1.0919100263798838, 2, 457663.14116693556, #datetime(2023, 1, 12, 0, 0, 0), 1600, #datetime(2023, 1, 12, 16, 0, 0), null},
+				        {#datetime(2023, 1, 12, 17, 0, 0), 1, "EUR/USD", 1.0893, 0.3568371127237589, 0.325433311633153, -0.34913337673369405, 0.10974744141365038, 36.57095992595287, "HOLD", 0, 1.0870610591807681, 1.0937778816384633, 2, 0.0, #datetime(2023, 1, 12, 0, 0, 0), 1700, #datetime(2023, 1, 12, 17, 0, 0), null},
+				        {#datetime(2023, 1, 12, 18, 0, 0), 1, "EUR/USD", 1.09027, 0.36066176832949387, 0.2527328940670243, -0.49453421186595137, 0.06134317526108807, 34.09495848169573, "HOLD", 0, 1.087975626382142, 1.094858747235716, 2, 0.0, #datetime(2023, 1, 12, 0, 0, 0), 1800, #datetime(2023, 1, 12, 18, 0, 0), null},
+				        {#datetime(2023, 1, 12, 19, 0, 0), 1, "EUR/USD", 1.08945, 0.4548938759501627, 0.2717141457876238, -0.45657170842475236, 0.13588092141894245, 37.962094806349626, "HOLD", 0, 1.087167367354846, 1.094015265290308, 2, 0.0, #datetime(2023, 1, 12, 0, 0, 0), 1900, #datetime(2023, 1, 12, 19, 0, 0), null},
+				        {#datetime(2023, 1, 12, 20, 0, 0), 1, "EUR/USD", 1.09149, 0.3650757144354431, 0.2089925742101856, -0.5820148515796288, 0.03359401633016795, 36.46594103360542, "HOLD", 0, 1.0890886268295001, 1.0962927463410002, 2, 0.0, #datetime(2023, 1, 12, 0, 0, 0), 2000, #datetime(2023, 1, 12, 20, 0, 0), null},
+				        {#datetime(2023, 1, 12, 21, 0, 0), 1, "EUR/USD", 1.09242, 0.2483764856702414, 0.21703081086512824, -0.5659383782697436, -0.036633716708753344, 33.16610982133657, "HOLD", 0, 1.0900326534845357, 1.0971946930309286, 2, 0.0, #datetime(2023, 1, 12, 0, 0, 0), 2100, #datetime(2023, 1, 12, 21, 0, 0), null},
+				        {#datetime(2023, 1, 12, 22, 0, 0), 1, "EUR/USD", 1.09205, 0.37047210919242973, 0.2820436745814642, -0.43591265083707165, 0.08823744318210427, 40.119458229785245, "HOLD", 0, 1.089737821092783, 1.0966743578144336, 2, 0.0, #datetime(2023, 1, 12, 0, 0, 0), 2200, #datetime(2023, 1, 12, 22, 0, 0), null},
+				        {#datetime(2023, 1, 12, 23, 0, 0), 1, "EUR/USD", 1.09089, 0.5354807242766929, 0.3121158055981994, -0.3757683888036012, 0.21654353469859, 44.94475680031776, "BUY", 1, 1.0886047624432986, 1.0954604751134027, 2, 437591.2679483029, #datetime(2023, 1, 12, 0, 0, 0), 2300, #datetime(2023, 1, 12, 23, 0, 0), null},
+				        {#datetime(2023, 1, 13, 0, 0, 0), 1, "EUR/USD", 1.08973, 0.3965398717252441, 0.17231239684936553, -0.655375206301269, 0.02836959441596451, 33.79245131052854, "HOLD", 0, 1.0874729936973488, 1.0942440126053026, 2, 0.0, #datetime(2023, 1, 13, 0, 0, 0), 0, #datetime(2023, 1, 13, 0, 0, 0), null},
+				        {#datetime(2023, 1, 13, 1, 0, 0), 1, "EUR/USD", 1.09255, 0.372294059990091, 0.07976920692320762, -0.8404615861535848, -0.052170416160195465, 36.40218838607745, "HOLD", 0, 1.0901049227189665, 1.0974401545620664, 2, 0.0, #datetime(2023, 1, 13, 0, 0, 0), 100, #datetime(2023, 1, 13, 1, 0, 0), null},
+				        {#datetime(2023, 1, 13, 2, 0, 0), 1, "EUR/USD", 1.09145, 0.44116610284517, 0.0735494286769814, -0.8529011426460372, -0.011757433076752533, 34.34491254638093, "HOLD", 0, 1.0889845710961834, 1.0963808578076333, 2, 0.0, #datetime(2023, 1, 13, 0, 0, 0), 200, #datetime(2023, 1, 13, 2, 0, 0), null},
+				        {#datetime(2023, 1, 13, 3, 0, 0), 1, "EUR/USD", 1.09079, 0.39698643312919696, 0.5549593030153818, 0.10991860603076353, 0.29651269364474525, 58.827647806946416, "BUY", 1, 1.0883721017321701, 1.0956257965356593, 2, 413582.3302845415, #datetime(2023, 1, 13, 0, 0, 0), 300, #datetime(2023, 1, 13, 3, 0, 0), null},
+				        {#datetime(2023, 1, 13, 4, 0, 0), 1, "EUR/USD", 1.09053, 0.1549900018715061, 0.5360976336011677, 0.07219526720233538, 0.12601184473729635, 51.0580692563687, "HOLD", 0, 1.0882237373227295, 1.0951425253545408, 2, 0.0, #datetime(2023, 1, 13, 0, 0, 0), 400, #datetime(2023, 1, 13, 4, 0, 0), null},
+				        {#datetime(2023, 1, 13, 5, 0, 0), 1, "EUR/USD", 1.09017, 0.15428791375419715, 0.11974590966542402, -0.7605081806691519, -0.16589071929397503, 39.58073902118701, "HOLD", 0, 1.0878677560853918, 1.0947744878292167, 2, 0.0, #datetime(2023, 1, 13, 0, 0, 0), 500, #datetime(2023, 1, 13, 5, 0, 0), null},
+				        {#datetime(2023, 1, 13, 6, 0, 0), 1, "EUR/USD", 1.08919, 0.2467632584995965, 0.7418844462448638, 0.48376889248972765, 0.32971523039614237, 63.338966990606764, "BUY", 1, 1.086878630650721, 1.0938127386985583, 2, 432643.96506421064, #datetime(2023, 1, 13, 0, 0, 0), 600, #datetime(2023, 1, 13, 6, 0, 0), null},
+				        {#datetime(2023, 1, 13, 7, 0, 0), 1, "EUR/USD", 1.08941, 0.24511806341010817, 0.9333508925754456, 0.8667017851508911, 0.46267236601938216, 67.25138828953452, "BUY", 1, 1.087209085604241, 1.0938118287915184, 2, 454356.60829284653, #datetime(2023, 1, 13, 0, 0, 0), 700, #datetime(2023, 1, 13, 7, 0, 0), null},
+				        {#datetime(2023, 1, 13, 8, 0, 0), 1, "EUR/USD", 1.08955, 0.15163880954359124, 0.9377493652860697, 0.8754987305721393, 0.40498978190358303, 63.419899308049374, "BUY", 1, 1.0873348652039379, 1.0939802695921244, 2, 451439.79579829366, #datetime(2023, 1, 13, 0, 0, 0), 800, #datetime(2023, 1, 13, 8, 0, 0), null},
+				        {#datetime(2023, 1, 13, 9, 0, 0), 1, "EUR/USD", 1.08974, 0.15117133259770107, 0.8946461014542162, 0.7892922029084324, 0.37451363720645703, 61.375421204192406, "BUY", 1, 1.0875984462607995, 1.094023107478401, 2, 466950.6917782761, #datetime(2023, 1, 13, 0, 0, 0), 900, #datetime(2023, 1, 13, 9, 0, 0), null},
+				        {#datetime(2023, 1, 13, 10, 0, 0), 1, "EUR/USD", 1.09047, 0.2858674074383056, 0.5986153364172765, 0.19723067283455298, 0.25484455032699216, 57.106393376541845, "BUY", 1, 1.0882917715278853, 1.0948264569442296, 2, 459088.66439025156, #datetime(2023, 1, 13, 0, 0, 0), 1000, #datetime(2023, 1, 13, 10, 0, 0), null},
+				        {#datetime(2023, 1, 13, 11, 0, 0), 1, "EUR/USD", 1.09034, 0.28616599605885973, 0.9316002324167155, 0.863200464833431, 0.4881280601299597, 71.31216612967307, "BUY", 1, 1.0882959307044648, 1.0944281385910704, 2, 489220.2050998215, #datetime(2023, 1, 13, 0, 0, 0), 1100, #datetime(2023, 1, 13, 11, 0, 0), null},
+				        {#datetime(2023, 1, 13, 12, 0, 0), 1, "EUR/USD", 1.09071, 0.28672018894957185, 0.5811132043582974, 0.16222640871659477, 0.24314736586802987, 55.787785142254215, "BUY", 1, 1.088759435654146, 1.0946111286917082, 2, 512672.1413346108, #datetime(2023, 1, 13, 0, 0, 0), 1200, #datetime(2023, 1, 13, 12, 0, 0), null},
+				        {#datetime(2023, 1, 13, 13, 0, 0), 1, "EUR/USD", 1.09042, 0.2869871355026043, 0.6319953047805486, 0.2639906095610971, 0.27893835142307677, 60.94956125228004, "BUY", 1, 1.0885262616788498, 1.0942074766423004, 2, 528056.0618283637, #datetime(2023, 1, 13, 0, 0, 0), 1300, #datetime(2023, 1, 13, 13, 0, 0), null},
+				        {#datetime(2023, 1, 13, 14, 0, 0), 1, "EUR/USD", 1.09082, 0.2880394009033026, 0.4217075363900558, -0.15658492721988837, 0.1324208860601858, 40.495806310627444, "HOLD", 0, 1.0889104572732176, 1.0946390854535646, 2, 0.0, #datetime(2023, 1, 13, 0, 0, 0), 1400, #datetime(2023, 1, 13, 14, 0, 0), null},
+				        {#datetime(2023, 1, 13, 15, 0, 0), 1, "EUR/USD", 1.09049, 0.28811653751924526, 0.5992434004737551, 0.19848680094751026, 0.256746129719138, 59.973062387182935, "BUY", 1, 1.0885775674679878, 1.0943148650640244, 2, 522894.2633327168, #datetime(2023, 1, 13, 0, 0, 0), 1500, #datetime(2023, 1, 13, 15, 0, 0), null},
+				        {#datetime(2023, 1, 13, 16, 0, 0), 1, "EUR/USD", 1.09153, 0.2891367818725171, 0.7625800721620372, 0.5251601443240743, 0.3717449587305621, 65.84661537232219, "BUY", 1, 1.0895430983631313, 1.0955038032737368, 2, 503296.17805139575, #datetime(2023, 1, 13, 0, 0, 0), 1600, #datetime(2023, 1, 13, 16, 0, 0), null},
+				        {#datetime(2023, 1, 13, 17, 0, 0), 1, "EUR/USD", 1.0928, 0.36741035885374757, 0.35813673066492524, -0.2837265386701495, 0.1395124447203836, 38.64861270987266, "HOLD", 0, 1.0907985913371936, 1.0968028173256128, 2, 0.0, #datetime(2023, 1, 13, 0, 0, 0), 1700, #datetime(2023, 1, 13, 17, 0, 0), null},
+				        {#datetime(2023, 1, 13, 18, 0, 0), 1, "EUR/USD", 1.093, 0.36783978616916857, 0.3717021788236085, -0.256595642352783, 0.14928738618648554, 39.595532192656265, "HOLD", 0, 1.090925120527394, 1.097149758945212, 2, 0.0, #datetime(2023, 1, 13, 0, 0, 0), 1800, #datetime(2023, 1, 13, 18, 0, 0), null},
+				        {#datetime(2023, 1, 13, 19, 0, 0), 1, "EUR/USD", 1.091, 0.2902462235065521, 0.45827632974836296, -0.08344734050327407, 0.15945347610311295, 40.43742248798608, "HOLD", 0, 1.088846183346866, 1.0953076333062681, 2, 0.0, #datetime(2023, 1, 13, 0, 0, 0), 1900, #datetime(2023, 1, 13, 19, 0, 0), null},
+				        {#datetime(2023, 1, 13, 20, 0, 0), 1, "EUR/USD", 1.09279, 0.36807743562529893, 0.286880340596302, -0.42623931880739596, 0.09006657157385572, 37.906034253396406, "HOLD", 0, 1.090554313107804, 1.097261373784392, 2, 0.0, #datetime(2023, 1, 13, 0, 0, 0), 2000, #datetime(2023, 1, 13, 20, 0, 0), null},
+				        {#datetime(2023, 1, 13, 21, 0, 0), 1, "EUR/USD", 1.09187, 0.5308318631620109, 0.5306687374994629, 0.06133747499892572, 0.3665088273049311, 63.73068431308136, "BUY", 1, 1.0896868621715323, 1.0962362756569353, 2, 458056.2834651339, #datetime(2023, 1, 13, 0, 0, 0), 2100, #datetime(2023, 1, 13, 21, 0, 0), null},
+				        {#datetime(2023, 1, 13, 22, 0, 0), 1, "EUR/USD", 1.09119, 0.2898107548787598, 0.32850563918753234, -0.3429887216249353, 0.06833093810246652, 38.33649083913559, "HOLD", 0, 1.089043872016423, 1.0954822559671544, 2, 0.0, #datetime(2023, 1, 13, 0, 0, 0), 2200, #datetime(2023, 1, 13, 22, 0, 0), null},
+				        {#datetime(2023, 1, 13, 23, 0, 0), 1, "EUR/USD", 1.09115, 0.28772619702251995, 0.6465089107107205, 0.29301782142144095, 0.2895782655621423, 60.7359028399047, "BUY", 1, 1.0890200240152499, 1.0954099519695004, 2, 469488.8614517827, #datetime(2023, 1, 13, 0, 0, 0), 2300, #datetime(2023, 1, 13, 23, 0, 0), null},
+				        {#datetime(2023, 1, 14, 0, 0, 0), 1, "EUR/USD", 1.09124, 0.15171322799051604, 0.9161594163914825, 0.8323188327829649, 0.3899251896678731, 64.36496340064828, "BUY", 1, 1.0891496651570176, 1.0954206696859645, 2, 478392.2553638601, #datetime(2023, 1, 14, 0, 0, 0), 0, #datetime(2023, 1, 14, 0, 0, 0), null},
+				        {#datetime(2023, 1, 14, 1, 0, 0), 1, "EUR/USD", 1.0927, 0.21896946980229798, 0.5037212746534099, 0.007442549306819757, 0.1449350476288806, 51.67985967741579, "HOLD", 0, 1.0905800462172308, 1.0969399075655386, 2, 0.0, #datetime(2023, 1, 14, 0, 0, 0), 100, #datetime(2023, 1, 14, 1, 0, 0), null},
+				        {#datetime(2023, 1, 14, 2, 0, 0), 1, "EUR/USD", 1.09235, 0.28526820472021996, 0.36502669668164067, -0.26994660663671866, 0.09094302074529147, 35.10811629846692, "HOLD", 0, 1.0902721857731428, 1.0965056284537142, 2, 0.0, #datetime(2023, 1, 14, 0, 0, 0), 200, #datetime(2023, 1, 14, 2, 0, 0), null},
+				        {#datetime(2023, 1, 14, 3, 0, 0), 1, "EUR/USD", 1.09229, 0.28426861005763376, 0.772533716663525, 0.54506743332705, 0.3755481982019294, 63.798171493539755, "BUY", 1, 1.0902888153607755, 1.0962923692784492, 2, 499704.0155112936, #datetime(2023, 1, 14, 0, 0, 0), 300, #datetime(2023, 1, 14, 3, 0, 0), null},
+				        {#datetime(2023, 1, 14, 4, 0, 0), 1, "EUR/USD", 1.09258, 0.28373825701916827, 0.6893647582828794, 0.3787295165657587, 0.31698519786047497, 61.64309169060394, "BUY", 1, 1.0905985428350058, 1.0965429143299885, 2, 504679.09055347595, #datetime(2023, 1, 14, 0, 0, 0), 400, #datetime(2023, 1, 14, 4, 0, 0), null},
+				        {#datetime(2023, 1, 14, 5, 0, 0), 1, "EUR/USD", 1.09274, 0.2832457863405932, 0.5428497308012243, 0.08569946160244868, 0.21410457268224264, 55.607891091980136, "BUY", 1, 1.0908550754896482, 1.0965098490207037, 2, 530525.2250199384, #datetime(2023, 1, 14, 0, 0, 0), 500, #datetime(2023, 1, 14, 5, 0, 0), null},
+				        {#datetime(2023, 1, 14, 6, 0, 0), 1, "EUR/USD", 1.09039, 0.07480532716055749, 0.487931116675495, -0.024137766649010017, 0.04017524432720886, 36.49492209245256, "HOLD", 0, 1.088353641526102, 1.094462716947796, 2, 0.0, #datetime(2023, 1, 14, 0, 0, 0), 600, #datetime(2023, 1, 14, 6, 0, 0), null},
+				        {#datetime(2023, 1, 14, 7, 0, 0), 1, "EUR/USD", 1.09047, 0.07461454549699027, 0.34823288201308333, -0.30353423597383333, -0.05773752801779798, 36.0350615510289, "HOLD", 0, 1.088526595702809, 1.0943568085943822, 2, 0.0, #datetime(2023, 1, 14, 0, 0, 0), 700, #datetime(2023, 1, 14, 7, 0, 0), null},
+				        {#datetime(2023, 1, 14, 8, 0, 0), 1, "EUR/USD", 1.09037, 0.07455412596470364, 0.6120227524481392, 0.2240455048962784, 0.1268761085907548, 49.37538808396674, "HOLD", 0, 1.0885129102954654, 1.0940841794090692, 2, 0.0, #datetime(2023, 1, 14, 0, 0, 0), 800, #datetime(2023, 1, 14, 8, 0, 0), null},
+				        {#datetime(2023, 1, 14, 9, 0, 0), 1, "EUR/USD", 1.09068, -0.016531850129772502, 0.3151945609741507, -0.36961087805169857, -0.1401095099024466, 51.220827765771794, "HOLD", 0, 1.0888923452743609, 1.0942553094512786, 2, 0.0, #datetime(2023, 1, 14, 0, 0, 0), 900, #datetime(2023, 1, 14, 9, 0, 0), null},
+				        {#datetime(2023, 1, 14, 10, 0, 0), 1, "EUR/USD", 1.09008, 0.1404639363798237, 0.5744088485548412, 0.1488176971096824, 0.14338775263527426, 50.532220430049, "HOLD", 0, 1.0883193206119064, 1.0936013587761872, 2, 0.0, #datetime(2023, 1, 14, 0, 0, 0), 1000, #datetime(2023, 1, 14, 10, 0, 0), null},
+				        {#datetime(2023, 1, 14, 11, 0, 0), 1, "EUR/USD", 1.08914, 0.14098781674238303, 0.9014745120929469, 0.8029490241858939, 0.37267423934761185, 64.20568801491477, "BUY", 1, 1.0873550834253416, 1.0927098331493166, 2, 560250.2739890689, #datetime(2023, 1, 14, 0, 0, 0), 1100, #datetime(2023, 1, 14, 11, 0, 0), null},
+				        {#datetime(2023, 1, 14, 12, 0, 0), 1, "EUR/USD", 1.09023, -0.01656667938914065, 0.6031058452282475, 0.206211690456495, 0.061405750056831826, 33.26332651202809, "HOLD", 0, 1.0884172203235316, 1.0938555593529369, 2, 0.0, #datetime(2023, 1, 14, 0, 0, 0), 1200, #datetime(2023, 1, 14, 12, 0, 0), null},
+				        {#datetime(2023, 1, 14, 13, 0, 0), 1, "EUR/USD", 1.09051, -0.01647405861037517, 0.6941286149232233, 0.3882572298464466, 0.12518189234951244, 37.94014788466761, "HOLD", 0, 1.0886563474432793, 1.0942173051134414, 2, 0.0, #datetime(2023, 1, 14, 0, 0, 0), 1300, #datetime(2023, 1, 14, 13, 0, 0), null},
+				        {#datetime(2023, 1, 14, 14, 0, 0), 1, "EUR/USD", 1.09164, 0.27887850621531596, 0.2080423938413247, -0.5839152123173506, -0.023099295271117315, 31.034137011579432, "HOLD", 0, 1.0897323226259021, 1.0954553547481956, 2, 0.0, #datetime(2023, 1, 14, 0, 0, 0), 1400, #datetime(2023, 1, 14, 14, 0, 0), null},
+				        {#datetime(2023, 1, 14, 15, 0, 0), 1, "EUR/USD", 1.0914, 0.2777823367800444, 0.7020996558946604, 0.4041993117893208, 0.3220282780332911, 59.10227188507712, "BUY", 1, 1.089547156724052, 1.0951056865518958, 2, 539711.0554255566, #datetime(2023, 1, 14, 0, 0, 0), 1500, #datetime(2023, 1, 14, 15, 0, 0), null},
+				        {#datetime(2023, 1, 14, 16, 0, 0), 1, "EUR/USD", 1.09079, -0.01630702440750912, 0.8667501721115919, 0.7335003442231838, 0.24612555461323338, 44.907962360460076, "BUY", 1, 1.0889055741009055, 1.094558851798189, 2, 530665.5997885368, #datetime(2023, 1, 14, 0, 0, 0), 1600, #datetime(2023, 1, 14, 16, 0, 0), null},
+				        {#datetime(2023, 1, 14, 17, 0, 0), 1, "EUR/USD", 1.09255, 0.5061171984635356, 0.5422358675611354, 0.0844717351222708, 0.35854128629409293, 64.24359365199113, "BUY", 1, 1.0905012473794122, 1.0966475052411755, 2, 488101.87718669156, #datetime(2023, 1, 14, 0, 0, 0), 1700, #datetime(2023, 1, 14, 17, 0, 0), null},
+				        {#datetime(2023, 1, 14, 18, 0, 0), 1, "EUR/USD", 1.09315, 0.3514028127401377, 0.2928448094455972, -0.4143103811088056, 0.08340319489300754, 37.69084098857008, "HOLD", 0, 1.0911833011380256, 1.097083397723949, 2, 0.0, #datetime(2023, 1, 14, 0, 0, 0), 1800, #datetime(2023, 1, 14, 18, 0, 0), null},
+				        {#datetime(2023, 1, 14, 19, 0, 0), 1, "EUR/USD", 1.09274, 0.41802751125731885, 0.6881184807166008, 0.3762369614332015, 0.4034008188188778, 62.03443138472525, "BUY", 1, 1.090787351056738, 1.096645297886524, 2, 512124.82584271615, #datetime(2023, 1, 14, 0, 0, 0), 1900, #datetime(2023, 1, 14, 19, 0, 0), null},
+				        {#datetime(2023, 1, 14, 20, 0, 0), 1, "EUR/USD", 1.09402, 0.35401145687430824, 0.5331874820201467, 0.0663749640402933, 0.25333868438240303, 56.76773932033624, "BUY", 1, 1.0920471831241139, 1.0979656337517723, 2, 506889.4189942643, #datetime(2023, 1, 14, 0, 0, 0), 2000, #datetime(2023, 1, 14, 20, 0, 0), null},
+				        {#datetime(2023, 1, 14, 21, 0, 0), 1, "EUR/USD", 1.09279, 0.5082145642269266, 0.5547720851155205, 0.1095441702310409, 0.3686799263283666, 60.71724671682511, "BUY", 1, 1.0907577414723915, 1.096854517055217, 2, 492063.37993660005, #datetime(2023, 1, 14, 0, 0, 0), 2100, #datetime(2023, 1, 14, 21, 0, 0), null},
+				        {#datetime(2023, 1, 14, 22, 0, 0), 1, "EUR/USD", 1.09082, 0.2127610881678246, 0.7082649723045624, 0.41652994460912485, 0.2840801879222797, 59.34194369273827, "BUY", 1, 1.0886757599386492, 1.0951084801227013, 2, 466365.691987897, #datetime(2023, 1, 14, 0, 0, 0), 2200, #datetime(2023, 1, 14, 22, 0, 0), null},
+				        {#datetime(2023, 1, 14, 23, 0, 0), 1, "EUR/USD", 1.09031, -0.016359182612223102, 0.7790373388958197, 0.5580746777916394, 0.18469266852912877, 42.77418961983506, "HOLD", 0, 1.0882353485144598, 1.0944593029710799, 2, 0.0, #datetime(2023, 1, 14, 0, 0, 0), 2300, #datetime(2023, 1, 14, 23, 0, 0), null},
+				        {#datetime(2023, 1, 15, 0, 0, 0), 1, "EUR/USD", 1.09257, 0.2773828671665337, 0.4231954198349502, -0.15360916033009964, 0.12653565754271204, 37.70481372918311, "HOLD", 0, 1.09034782362057, 1.09701435275886, 2, 0.0, #datetime(2023, 1, 15, 0, 0, 0), 0, #datetime(2023, 1, 15, 0, 0, 0), null},
+				        {#datetime(2023, 1, 15, 1, 0, 0), 1, "EUR/USD", 1.09471, 0.35179738359447943, 0.43025510771736286, -0.13948978456527428, 0.17984687473856564, 40.4746622136082, "HOLD", 0, 1.092391550504815, 1.09934689899037, 2, 0.0, #datetime(2023, 1, 15, 0, 0, 0), 100, #datetime(2023, 1, 15, 1, 0, 0), null},
+				        {#datetime(2023, 1, 15, 2, 0, 0), 1, "EUR/USD", 1.09499, 0.3529766171429541, 0.33788063958658276, -0.32423872082683447, 0.11595124885352812, 39.88774271812514, "HOLD", 0, 1.0927460826116138, 1.0994778347767722, 2, 0.0, #datetime(2023, 1, 15, 0, 0, 0), 200, #datetime(2023, 1, 15, 2, 0, 0), null},
+				        {#datetime(2023, 1, 15, 3, 0, 0), 1, "EUR/USD", 1.09456, 0.35363019220602443, 0.8745933545024801, 0.7491867090049602, 0.49207497308565196, 66.49958048740115, "BUY", 1, 1.09237886242507, 1.0989222751498597, 2, 458476.35265838186, #datetime(2023, 1, 15, 0, 0, 0), 300, #datetime(2023, 1, 15, 3, 0, 0), null},
+				        {#datetime(2023, 1, 15, 4, 0, 0), 1, "EUR/USD", 1.09579, 0.35543958993358815, 0.4562804878667948, -0.08743902426641037, 0.2004320749635887, 41.01730298004765, "BUY", 1, 1.0935878722518508, 1.1001942554962985, 2, 454106.2619280178, #datetime(2023, 1, 15, 0, 0, 0), 400, #datetime(2023, 1, 15, 4, 0, 0), null},
+				        {#datetime(2023, 1, 15, 5, 0, 0), 1, "EUR/USD", 1.09507, 0.42174434491192814, 0.15869119574305343, -0.6826176085138931, 0.035217661212890716, 32.34971030038824, "HOLD", 0, 1.092787309948147, 1.0996353801037058, 2, 0.0, #datetime(2023, 1, 15, 0, 0, 0), 500, #datetime(2023, 1, 15, 5, 0, 0), null},
+				        {#datetime(2023, 1, 15, 6, 0, 0), 1, "EUR/USD", 1.09501, 0.42190819986176015, 0.5651332635036018, 0.13026652700720365, 0.3198336143626654, 61.921647168698, "BUY", 1, 1.0928367878089937, 1.0993564243820124, 2, 460148.34820936277, #datetime(2023, 1, 15, 0, 0, 0), 600, #datetime(2023, 1, 15, 6, 0, 0), null},
+				        {#datetime(2023, 1, 15, 7, 0, 0), 1, "EUR/USD", 1.09511, 0.42271013333989493, 0.7341711610174683, 0.46834232203493653, 0.4386813993831595, 66.26311599168938, "BUY", 1, 1.0930116601083515, 1.0993066797832973, 2, 476567.21581667167, #datetime(2023, 1, 15, 0, 0, 0), 700, #datetime(2023, 1, 15, 7, 0, 0), null},
+				        {#datetime(2023, 1, 15, 8, 0, 0), 1, "EUR/USD", 1.09583, 0.3572334911452502, 0.758709774816048, 0.5174195496320959, 0.4132986116156462, 64.24353827752796, "BUY", 1, 1.0937926129577549, 1.0999047740844903, 2, 490824.7570368347, #datetime(2023, 1, 15, 0, 0, 0), 800, #datetime(2023, 1, 15, 8, 0, 0), null},
+				        {#datetime(2023, 1, 15, 9, 0, 0), 1, "EUR/USD", 1.09687, 0.35932558516030666, 0.460799828014535, -0.07840034397092999, 0.20612150996437384, 44.162512605148734, "BUY", 1, 1.0948259977464867, 1.1009580045070266, 2, 489236.25122289424, #datetime(2023, 1, 15, 0, 0, 0), 900, #datetime(2023, 1, 15, 9, 0, 0), null},
+				        {#datetime(2023, 1, 15, 10, 0, 0), 1, "EUR/USD", 1.09791, 0.3621149440207485, 0.4753066489019714, -0.04938670219605723, 0.2180893678448665, 42.53477955599982, "BUY", 1, 1.095869497907452, 1.1019910041850962, 2, 490075.4591980231, #datetime(2023, 1, 15, 0, 0, 0), 1000, #datetime(2023, 1, 15, 10, 0, 0), null},
+				        {#datetime(2023, 1, 15, 11, 0, 0), 1, "EUR/USD", 1.09839, 0.2462874673240871, 0.25085968186579705, -0.4982806362684059, -0.01431136893328544, 33.4641504147098, "HOLD", 0, 1.0963848909140623, 1.102400218171875, 2, 0.0, #datetime(2023, 1, 15, 0, 0, 0), 1100, #datetime(2023, 1, 15, 11, 0, 0), null},
+				        {#datetime(2023, 1, 15, 12, 0, 0), 1, "EUR/USD", 1.09836, 0.2482504637573292, 0.18290510965078485, -0.6341897806984302, -0.06060362180218659, 37.29380586521978, "HOLD", 0, 1.096419898705915, 1.1022402025881697, 2, 0.0, #datetime(2023, 1, 15, 0, 0, 0), 1200, #datetime(2023, 1, 15, 12, 0, 0), null},
+				        {#datetime(2023, 1, 15, 13, 0, 0), 1, "EUR/USD", 1.0982, 0.37079826154703094, 0.283969254369157, -0.432061491261686, 0.08979734806398001, 39.00418520762258, "HOLD", 0, 1.0963738345126355, 1.101852330974729, 2, 0.0, #datetime(2023, 1, 15, 0, 0, 0), 1300, #datetime(2023, 1, 15, 13, 0, 0), null},
+				        {#datetime(2023, 1, 15, 14, 0, 0), 1, "EUR/USD", 1.0982, 0.4431995694439202, 0.5658376072130338, 0.13167521442606755, 0.3341660451876718, 63.90538771373926, "BUY", 1, 1.0964174891903045, 1.1017650216193913, 2, 561006.4155351566, #datetime(2023, 1, 15, 0, 0, 0), 1400, #datetime(2023, 1, 15, 14, 0, 0), null},
+				        {#datetime(2023, 1, 15, 15, 0, 0), 1, "EUR/USD", 1.09736, 0.5400871200796253, 0.35546832572312054, -0.2890633485537589, 0.24988445605794085, 44.449824890237714, "BUY", 1, 1.0955783828195682, 1.1009232343608633, 2, 561287.8069337554, #datetime(2023, 1, 15, 0, 0, 0), 1500, #datetime(2023, 1, 15, 15, 0, 0), null},
+				        {#datetime(2023, 1, 15, 16, 0, 0), 1, "EUR/USD", 1.09707, 0.5402487864119989, 0.5099956084952872, 0.01999121699057449, 0.3581586371145004, 64.77902055328954, "BUY", 1, 1.095254926903885, 1.1007001461922301, 2, 550941.9990524768, #datetime(2023, 1, 15, 0, 0, 0), 1600, #datetime(2023, 1, 15, 16, 0, 0), null},
+				        {#datetime(2023, 1, 15, 17, 0, 0), 1, "EUR/USD", 1.09738, 0.2963477866947242, 0.33572925622704913, -0.32854148754590173, 0.07763654071050516, 38.34881999930394, "HOLD", 0, 1.0956110035536075, 1.1009179928927852, 2, 0.0, #datetime(2023, 1, 15, 0, 0, 0), 1700, #datetime(2023, 1, 15, 17, 0, 0), null},
+				        {#datetime(2023, 1, 15, 18, 0, 0), 1, "EUR/USD", 1.09935, 0.3772909060844296, 0.23212206363592142, -0.5357558727281572, 0.057724533500024267, 35.52305142359439, "HOLD", 0, 1.0974223604426354, 1.103205279114729, 2, 0.0, #datetime(2023, 1, 15, 0, 0, 0), 1800, #datetime(2023, 1, 15, 18, 0, 0), null},
+				        {#datetime(2023, 1, 15, 19, 0, 0), 1, "EUR/USD", 1.09828, 0.5428203094623261, 0.4588479074968687, -0.08230418500626258, 0.3240267363983201, 49.16957873301335, "BUY", 1, 1.096295048982447, 1.1022499020351055, 2, 503790.7692215087, #datetime(2023, 1, 15, 0, 0, 0), 1900, #datetime(2023, 1, 15, 19, 0, 0), null},
+				        {#datetime(2023, 1, 15, 20, 0, 0), 1, "EUR/USD", 1.09826, 0.29777045168764865, 0.7849519092047033, 0.5699038184094065, 0.3930171300402639, 64.6301227050866, "BUY", 1, 1.0962711169122723, 1.1022377661754552, 2, 502794.762633582, #datetime(2023, 1, 15, 0, 0, 0), 2000, #datetime(2023, 1, 15, 20, 0, 0), null},
+				        {#datetime(2023, 1, 15, 21, 0, 0), 1, "EUR/USD", 1.09842, 0.29785847850550196, 0.9244369008736042, 0.8488738017472084, 0.4907138416400992, 72.84470607845542, "BUY", 1, 1.0965185371328243, 1.1022229257343512, 2, 525910.8748651858, #datetime(2023, 1, 15, 0, 0, 0), 2100, #datetime(2023, 1, 15, 21, 0, 0), null},
+				        {#datetime(2023, 1, 15, 22, 0, 0), 1, "EUR/USD", 1.09933, 0.13182338656297926, 0.601482396852021, 0.20296479370404197, 0.15672287906235122, 52.52890759310507, "HOLD", 0, 1.0974154273376224, 1.1031591453247547, 2, 0.0, #datetime(2023, 1, 15, 0, 0, 0), 2200, #datetime(2023, 1, 15, 22, 0, 0), null},
+				        {#datetime(2023, 1, 15, 23, 0, 0), 1, "EUR/USD", 1.09843, 0.2983407034226334, 0.5273764063936845, 0.0547528127873691, 0.2130849417002909, 54.87210967870699, "BUY", 1, 1.096516111099221, 1.102257777801558, 2, 522496.36830693565, #datetime(2023, 1, 15, 0, 0, 0), 2300, #datetime(2023, 1, 15, 23, 0, 0), null},
+				        {#datetime(2023, 1, 16, 0, 0, 0), 1, "EUR/USD", 1.09886, 0.2979145144063319, 0.8231854716136613, 0.6463709432273226, 0.4198742644936786, 66.40840827925079, "BUY", 1, 1.097031388877848, 1.1025172222443038, 2, 546863.1290086358, #datetime(2023, 1, 16, 0, 0, 0), 0, #datetime(2023, 1, 16, 0, 0, 0), null},
+				        {#datetime(2023, 1, 16, 1, 0, 0), 1, "EUR/USD", 1.09871, 0.29690619286372877, 0.8523070778346735, 0.704614155669347, 0.43960397984569516, 66.86067620887333, "BUY", 1, 1.096932718243716, 1.1022645635125679, 2, 562656.9881023444, #datetime(2023, 1, 16, 0, 0, 0), 100, #datetime(2023, 1, 16, 1, 0, 0), null},
+				        {#datetime(2023, 1, 16, 2, 0, 0), 1, "EUR/USD", 1.09881, 0.29596989428845444, 0.5892644808201796, 0.17852896164035914, 0.25486556786162107, 60.831431019363144, "BUY", 1, 1.0971114526548793, 1.1022070946902416, 2, 588738.3727469215, #datetime(2023, 1, 16, 0, 0, 0), 200, #datetime(2023, 1, 16, 2, 0, 0), null},
+				        {#datetime(2023, 1, 16, 3, 0, 0), 1, "EUR/USD", 1.10013, 0.13082906562002758, 0.10767350121940487, -0.7846529975611902, -0.1895896564933986, 43.98327316376987, "HOLD", 0, 1.098387777465245, 1.10361444506951, 2, 0.0, #datetime(2023, 1, 16, 0, 0, 0), 300, #datetime(2023, 1, 16, 3, 0, 0), null},
+				        {#datetime(2023, 1, 16, 4, 0, 0), 1, "EUR/USD", 1.09952, 0.29708072787112727, 0.8248707962385554, 0.6497415924771108, 0.4205120304832215, 65.51742507994948, "BUY", 1, 1.0978004362177276, 1.102959127564545, 2, 581542.8367992688, #datetime(2023, 1, 16, 0, 0, 0), 400, #datetime(2023, 1, 16, 4, 0, 0), null},
+				        {#datetime(2023, 1, 16, 5, 0, 0), 1, "EUR/USD", 1.10112, 0.37762635876927314, 0.8498508777464543, 0.6997017554929086, 0.49035274762254555, 68.78388019461991, "BUY", 1, 1.0993282622021756, 1.104703475595649, 2, 558117.3770035943, #datetime(2023, 1, 16, 0, 0, 0), 500, #datetime(2023, 1, 16, 5, 0, 0), null},
+				        {#datetime(2023, 1, 16, 6, 0, 0), 1, "EUR/USD", 1.10186, 0.25658336819012567, 0.1527876371974352, -0.6944247256051296, -0.07626946463821366, 37.17477311089239, "HOLD", 0, 1.1000408863305917, 1.105498227338817, 2, 0.0, #datetime(2023, 1, 16, 0, 0, 0), 600, #datetime(2023, 1, 16, 6, 0, 0), null},
+				        {#datetime(2023, 1, 16, 7, 0, 0), 1, "EUR/USD", 1.10087, 0.4786749405069478, 0.29571812679572845, -0.4085637464085431, 0.16814140008652603, 44.72574883698891, "HOLD", 0, 1.0989933230212636, 1.1046233539574728, 2, 0.0, #datetime(2023, 1, 16, 0, 0, 0), 700, #datetime(2023, 1, 16, 7, 0, 0), null},
+				        {#datetime(2023, 1, 16, 8, 0, 0), 1, "EUR/USD", 1.1005, 0.5505482186071544, 0.6656627581573725, 0.33132551631474505, 0.47382027280481115, 71.65612633354212, "BUY", 1, 1.0986855856626019, 1.1041288286747961, 2, 551142.0293525613, #datetime(2023, 1, 16, 0, 0, 0), 800, #datetime(2023, 1, 16, 8, 0, 0), null},
+				        {#datetime(2023, 1, 16, 9, 0, 0), 1, "EUR/USD", 1.0994, 0.15893079493352333, 0.7795485520604052, 0.5590971041208104, 0.2989890031490738, 61.87986915228632, "BUY", 1, 1.0975309009724161, 1.1031381980551678, 2, 535017.1313783751, #datetime(2023, 1, 16, 0, 0, 0), 900, #datetime(2023, 1, 16, 9, 0, 0), null},
+				        {#datetime(2023, 1, 16, 10, 0, 0), 1, "EUR/USD", 1.10205, 0.1326224752359307, 0.7302291857735367, 0.46045837154707336, 0.24736503894483064, 58.11937701677024, "BUY", 1, 1.0999833366172436, 1.106183326765513, 2, 483871.73660872283, #datetime(2023, 1, 16, 0, 0, 0), 1000, #datetime(2023, 1, 16, 10, 0, 0), null},
+				        {#datetime(2023, 1, 16, 11, 0, 0), 1, "EUR/USD", 1.10266, 0.3813513041118314, 0.6538802973382425, 0.307760594676485, 0.35559455580946014, 62.25426770785266, "BUY", 1, 1.1006134554302975, 1.1067530891394048, 2, 488628.49839883944, #datetime(2023, 1, 16, 0, 0, 0), 1100, #datetime(2023, 1, 16, 11, 0, 0), null},
+				        {#datetime(2023, 1, 16, 12, 0, 0), 1, "EUR/USD", 1.1034, 0.38286806185480554, 0.5402579879161146, 0.08051597583222914, 0.2770448317469038, 61.512793927253234, "BUY", 1, 1.1013849943281333, 1.1074300113437332, 2, 496276.51870261703, #datetime(2023, 1, 16, 0, 0, 0), 1200, #datetime(2023, 1, 16, 12, 0, 0), null},
+				        {#datetime(2023, 1, 16, 13, 0, 0), 1, "EUR/USD", 1.10511, 0.26016180543846773, 0.3182829682580619, -0.3634340634838762, 0.04190325131564737, 37.61985097962463, "HOLD", 0, 1.1029978518761239, 1.1093342962477524, 2, 0.0, #datetime(2023, 1, 16, 0, 0, 0), 1300, #datetime(2023, 1, 16, 13, 0, 0), null},
+				        {#datetime(2023, 1, 16, 14, 0, 0), 1, "EUR/USD", 1.10334, 0.4844320010004595, 0.6791738793529208, 0.3583477587058417, 0.4403025161973433, 71.18246465083342, "BUY", 1, 1.1011301481706863, 1.107759703658627, 2, 452519.0271741353, #datetime(2023, 1, 16, 0, 0, 0), 1400, #datetime(2023, 1, 16, 14, 0, 0), null},
+				        {#datetime(2023, 1, 16, 15, 0, 0), 1, "EUR/USD", 1.10517, 0.38704874354210933, 0.429595113608383, -0.14080977278323403, 0.20229826282823915, 46.58456410135392, "BUY", 1, 1.1028897804442088, 1.1097304391115823, 2, 438554.2600317854, #datetime(2023, 1, 16, 0, 0, 0), 1500, #datetime(2023, 1, 16, 15, 0, 0), null},
+				        {#datetime(2023, 1, 16, 16, 0, 0), 1, "EUR/USD", 1.10476, 0.3866608604905066, 0.6323950640516935, 0.2647901281033871, 0.34400610415501476, 62.74528519462849, "BUY", 1, 1.1025226532696224, 1.1092346934607549, 2, 446957.9910983418, #datetime(2023, 1, 16, 0, 0, 0), 1600, #datetime(2023, 1, 16, 16, 0, 0), null},
+				        {#datetime(2023, 1, 16, 17, 0, 0), 1, "EUR/USD", 1.10503, 0.38695553896587864, 0.3531166096610495, -0.29376678067790096, 0.14870272709055576, 43.48322823041361, "HOLD", 0, 1.1027821066075065, 1.1095257867849868, 2, 0.0, #datetime(2023, 1, 16, 0, 0, 0), 1700, #datetime(2023, 1, 16, 17, 0, 0), null},
+				        {#datetime(2023, 1, 16, 18, 0, 0), 1, "EUR/USD", 1.10477, 0.45927180506778903, 0.5566401500733845, 0.11328030014676904, 0.3381747783454321, 65.80594309677943, "BUY", 1, 1.102596956135542, 1.1091160877289163, 2, 460183.991844729, #datetime(2023, 1, 16, 0, 0, 0), 1800, #datetime(2023, 1, 16, 18, 0, 0), null},
+				        {#datetime(2023, 1, 16, 19, 0, 0), 1, "EUR/USD", 1.10494, 0.4600849791955978, 0.8363614985556435, 0.6727229971112869, 0.534508285466089, 75.27468339413555, "BUY", 1, 1.1028396735544317, 1.1091406528911365, 2, 476116.4637573286, #datetime(2023, 1, 16, 0, 0, 0), 1900, #datetime(2023, 1, 16, 19, 0, 0), null},
+				        {#datetime(2023, 1, 16, 20, 0, 0), 1, "EUR/USD", 1.10717, 0.26289206711438234, 0.3008602682929644, -0.39827946341407117, 0.03148203142942363, 36.66231524143592, "HOLD", 0, 1.1049796968719723, 1.1115506062560554, 2, 0.0, #datetime(2023, 1, 16, 0, 0, 0), 2000, #datetime(2023, 1, 16, 20, 0, 0), null},
+				        {#datetime(2023, 1, 16, 21, 0, 0), 1, "EUR/USD", 1.10869, 0.2648495884341606, 0.07728362707125193, -0.8454327458574962, -0.12374922856791926, 43.197953703762884, "HOLD", 0, 1.10645900423826, 1.11315199152348, 2, 0.0, #datetime(2023, 1, 16, 0, 0, 0), 2100, #datetime(2023, 1, 16, 21, 0, 0), null},
+				        {#datetime(2023, 1, 16, 22, 0, 0), 1, "EUR/USD", 1.10822, 0.265255936164106, 0.14549285626896666, -0.7090142874620666, -0.0757386421050544, 41.67381020658922, "HOLD", 0, 1.10600264679267, 1.11265470641466, 2, 0.0, #datetime(2023, 1, 16, 0, 0, 0), 2200, #datetime(2023, 1, 16, 22, 0, 0), null},
+				        {#datetime(2023, 1, 16, 23, 0, 0), 1, "EUR/USD", 1.10671, 0.566517731305384, 0.6541469109802868, 0.30829382196057353, 0.47613936303470034, 69.5344186027608, "BUY", 1, 1.1044871005931935, 1.111155798813613, 2, 449862.9118969545, #datetime(2023, 1, 16, 0, 0, 0), 2300, #datetime(2023, 1, 16, 23, 0, 0), null},
+				        {#datetime(2023, 1, 17, 0, 0, 0), 1, "EUR/USD", 1.10718, 0.5664962946081527, 0.030885450158502793, -0.9382290996829944, 0.03984240660625121, 39.013617777838114, "HOLD", 0, 1.1050483791222512, 1.1114432417554978, 2, 0.0, #datetime(2023, 1, 17, 0, 0, 0), 0, #datetime(2023, 1, 17, 0, 0, 0), null},
+				        {#datetime(2023, 1, 17, 1, 0, 0), 1, "EUR/USD", 1.10697, 0.41944704763940105, 0.23903663435316844, -0.5219267312936631, 0.08996622501282861, 38.97490769473194, "HOLD", 0, 1.1048384948992334, 1.1112330102015335, 2, 0.0, #datetime(2023, 1, 17, 0, 0, 0), 100, #datetime(2023, 1, 17, 1, 0, 0), null},
+				        {#datetime(2023, 1, 17, 2, 0, 0), 1, "EUR/USD", 1.10662, 0.16356251205400027, 0.281374220486184, -0.437251559027632, -0.046722412824571014, 36.68407265085623, "HOLD", 0, 1.104529316692145, 1.1108013666157097, 2, 0.0, #datetime(2023, 1, 17, 0, 0, 0), 200, #datetime(2023, 1, 17, 2, 0, 0), null},
+				        {#datetime(2023, 1, 17, 3, 0, 0), 1, "EUR/USD", 1.10612, 0.16283926033033966, 0.72587355980446, 0.45174711960892, 0.26395701107784275, 59.79382411895033, "BUY", 1, 1.1040736512141347, 1.1102126975717304, 2, 488675.2477912277, #datetime(2023, 1, 17, 0, 0, 0), 300, #datetime(2023, 1, 17, 3, 0, 0), null},
+				        {#datetime(2023, 1, 17, 4, 0, 0), 1, "EUR/USD", 1.10572, 0.16194143837828642, 0.8620436792916281, 0.7240873585832561, 0.3586925104500258, 65.56487010659507, "BUY", 1, 1.1037330332702682, 1.109693933459464, 2, 503279.6901108389, #datetime(2023, 1, 17, 0, 0, 0), 400, #datetime(2023, 1, 17, 4, 0, 0), null},
+				        {#datetime(2023, 1, 17, 5, 0, 0), 1, "EUR/USD", 1.10719, 0.30538037644676597, 0.3863660960180524, -0.22726780796389523, 0.11895351190303458, 41.936659025545424, "HOLD", 0, 1.1051735308938202, 1.1112229382123593, 2, 0.0, #datetime(2023, 1, 17, 0, 0, 0), 500, #datetime(2023, 1, 17, 5, 0, 0), null},
+				        {#datetime(2023, 1, 17, 6, 0, 0), 1, "EUR/USD", 1.10643, 0.16029737095393098, 0.6991383909606059, 0.39827678192121185, 0.2435901647924793, 60.683219858388455, "BUY", 1, 1.1043593501156903, 1.1105712997686195, 2, 482940.166552283, #datetime(2023, 1, 17, 0, 0, 0), 600, #datetime(2023, 1, 17, 6, 0, 0), null},
+				        {#datetime(2023, 1, 17, 7, 0, 0), 1, "EUR/USD", 1.10724, 0.30141311580913754, 0.6981506350952009, 0.39630127019040184, 0.33462396984258, 64.66515975993511, "BUY", 1, 1.1051404679645696, 1.111439064070861, 2, 476296.61425717536, #datetime(2023, 1, 17, 0, 0, 0), 700, #datetime(2023, 1, 17, 7, 0, 0), null},
+				        {#datetime(2023, 1, 17, 8, 0, 0), 1, "EUR/USD", 1.10735, 0.2990922023187654, 0.6324501130036263, 0.2649002260072526, 0.28712501060973594, 62.017612788509624, "BUY", 1, 1.1052482916813862, 1.111553416637228, 2, 475803.4172218124, #datetime(2023, 1, 17, 0, 0, 0), 800, #datetime(2023, 1, 17, 8, 0, 0), null},
+				        {#datetime(2023, 1, 17, 9, 0, 0), 1, "EUR/USD", 1.10747, 0.29717223786629327, 0.853665133847095, 0.7073302676941899, 0.4407275483060571, 68.23813411685641, "BUY", 1, 1.1054509137041442, 1.1115081725917115, 2, 495273.53142484237, #datetime(2023, 1, 17, 0, 0, 0), 900, #datetime(2023, 1, 17, 9, 0, 0), null},
+				        {#datetime(2023, 1, 17, 10, 0, 0), 1, "EUR/USD", 1.10586, 0.07809800683321858, 0.7887949675200022, 0.5775899350400044, 0.2529201817055936, 60.23618544619769, "BUY", 1, 1.1037387055824197, 1.1101025888351608, 2, 471410.2821901759, #datetime(2023, 1, 17, 0, 0, 0), 1000, #datetime(2023, 1, 17, 10, 0, 0), null},
+				        {#datetime(2023, 1, 17, 11, 0, 0), 1, "EUR/USD", 1.1054, 0.07761280139315575, 0.9305069014056996, 0.8610138028113992, 0.3518031518895409, 61.6655618514009, "BUY", 1, 1.103338083755104, 1.109523832489792, 2, 484985.75171292503, #datetime(2023, 1, 17, 0, 0, 0), 1100, #datetime(2023, 1, 17, 11, 0, 0), null},
+				        {#datetime(2023, 1, 17, 12, 0, 0), 1, "EUR/USD", 1.10676, 0.2909604908173439, 0.8324880672110508, 0.6649761344221017, 0.42186596607900906, 66.97223618218479, "BUY", 1, 1.1046353634868822, 1.1110092730262355, 2, 470668.7444303387, #datetime(2023, 1, 17, 0, 0, 0), 1200, #datetime(2023, 1, 17, 12, 0, 0), null},
+				        {#datetime(2023, 1, 17, 13, 0, 0), 1, "EUR/USD", 1.10712, 0.1188226943865549, 0.7210914633860972, 0.4421829267721944, 0.23199877572152872, 57.61084813534222, "BUY", 1, 1.104954266094962, 1.111451467810076, 2, 461737.24189926835, #datetime(2023, 1, 17, 0, 0, 0), 1300, #datetime(2023, 1, 17, 13, 0, 0), null},
+				        {#datetime(2023, 1, 17, 14, 0, 0), 1, "EUR/USD", 1.10787, 0.19409773551835152, 0.7125492765674897, 0.42509855313497935, 0.27494802168417126, 59.56844029003905, "BUY", 1, 1.1057111042310361, 1.1121877915379275, 2, 463199.7590508869, #datetime(2023, 1, 17, 0, 0, 0), 1400, #datetime(2023, 1, 17, 14, 0, 0), null},
+				        {#datetime(2023, 1, 17, 15, 0, 0), 1, "EUR/USD", 1.10712, 0.2847055010120404, 0.9460415316053614, 0.8920830632107228, 0.4972876477815792, 67.53996336596849, "BUY", 1, 1.1050006682145337, 1.111358663570933, 2, 471846.8372237068, #datetime(2023, 1, 17, 0, 0, 0), 1500, #datetime(2023, 1, 17, 15, 0, 0), null},
+				        {#datetime(2023, 1, 17, 16, 0, 0), 1, "EUR/USD", 1.10646, -0.01668955654860494, 0.925536245913704, 0.851072491827408, 0.2870271603829995, 45.730186093017316, "BUY", 1, 1.1043045490563526, 1.1107709018872947, 2, 463940.0413854031, #datetime(2023, 1, 17, 0, 0, 0), 1600, #datetime(2023, 1, 17, 16, 0, 0), null},
+				        {#datetime(2023, 1, 17, 17, 0, 0), 1, "EUR/USD", 1.10556, 0.14150934998311965, 0.8984776080752818, 0.7969552161505635, 0.370915403141725, 65.13303759286025, "BUY", 1, 1.103428866980899, 1.1098222660382022, 2, 469233.96664454124, #datetime(2023, 1, 17, 0, 0, 0), 1700, #datetime(2023, 1, 17, 17, 0, 0), null},
+				        {#datetime(2023, 1, 17, 18, 0, 0), 1, "EUR/USD", 1.10628, -0.016531643353823493, 0.7550575097155282, 0.5101150194310564, 0.16779468862088448, 40.68714253243547, "HOLD", 0, 1.104135019339406, 1.1105699613211877, 2, 0.0, #datetime(2023, 1, 17, 0, 0, 0), 1800, #datetime(2023, 1, 17, 18, 0, 0), null},
+				        {#datetime(2023, 1, 17, 19, 0, 0), 1, "EUR/USD", 1.10656, 0.14815620810453597, 0.9819331196362523, 0.9638662392725046, 0.433654719013325, 65.84191812279866, "BUY", 1, 1.1044010893865914, 1.110877821226817, 2, 463196.5741375307, #datetime(2023, 1, 17, 0, 0, 0), 1900, #datetime(2023, 1, 17, 19, 0, 0), null},
+				        {#datetime(2023, 1, 17, 20, 0, 0), 1, "EUR/USD", 1.10681, 0.2787158646631401, 0.9600035301311811, 0.9200070602623622, 0.5031677831228678, 70.83197831387356, "BUY", 1, 1.1047356544304063, 1.1109586911391873, 2, 482079.75308369205, #datetime(2023, 1, 17, 0, 0, 0), 2000, #datetime(2023, 1, 17, 20, 0, 0), null},
+				        {#datetime(2023, 1, 17, 21, 0, 0), 1, "EUR/USD", 1.10613, -0.016319446746401758, 0.9672687955487115, 0.934537591097423, 0.3164805164989369, 47.28435449083587, "BUY", 1, 1.1040538219710916, 1.1102823560578168, 2, 481654.2637847582, #datetime(2023, 1, 17, 0, 0, 0), 2100, #datetime(2023, 1, 17, 21, 0, 0), null},
+				        {#datetime(2023, 1, 17, 22, 0, 0), 1, "EUR/USD", 1.10612, -0.016249242924275556, 0.9726585179573215, 0.945317035914643, 0.32029895466934594, 48.15862898842794, "BUY", 1, 1.1040881918302994, 1.1101836163394012, 2, 492172.4476318801, #datetime(2023, 1, 17, 0, 0, 0), 2200, #datetime(2023, 1, 17, 22, 0, 0), null},
+				        {#datetime(2023, 1, 17, 23, 0, 0), 1, "EUR/USD", 1.10706, 0.27523897169133615, 0.819914489137316, 0.639828978274632, 0.4028454739954897, 62.115279860050904, "BUY", 1, 1.1050447495567064, 1.1110905008865868, 2, 496216.24117630435, #datetime(2023, 1, 17, 0, 0, 0), 2300, #datetime(2023, 1, 17, 23, 0, 0), null},
+				        {#datetime(2023, 1, 18, 0, 0, 0), 1, "EUR/USD", 1.10762, 0.2746581348095918, 0.6798562840958059, 0.3597125681916118, 0.3044271864932988, 60.420578895951586, "BUY", 1, 1.105686553159799, 1.1114868936804023, 2, 517211.0136196077, #datetime(2023, 1, 18, 0, 0, 0), 0, #datetime(2023, 1, 18, 0, 0, 0), null},
+				        {#datetime(2023, 1, 18, 1, 0, 0), 1, "EUR/USD", 1.10808, 0.12120798871108854, 0.33209803809153504, -0.3358039238169299, -0.038746180673717906, 31.858209215864314, "HOLD", 0, 1.1061871565055275, 1.1118656869889447, 2, 0.0, #datetime(2023, 1, 18, 0, 0, 0), 100, #datetime(2023, 1, 18, 1, 0, 0), null},
+				        {#datetime(2023, 1, 18, 2, 0, 0), 1, "EUR/USD", 1.10755, 0.14538736853351672, 0.7136236160436935, 0.427247232087387, 0.2440383207773713, 56.9850817870341, "BUY", 1, 1.1056948596122755, 1.1112602807754488, 2, 539042.7628103087, #datetime(2023, 1, 18, 0, 0, 0), 200, #datetime(2023, 1, 18, 2, 0, 0), null},
+				        {#datetime(2023, 1, 18, 3, 0, 0), 1, "EUR/USD", 1.10824, 0.34829513570290105, 0.22038448865307533, -0.5592310226938493, 0.030660980264038462, 34.410275541121315, "HOLD", 0, 1.1063362982113987, 1.1120474035772023, 2, 0.0, #datetime(2023, 1, 18, 0, 0, 0), 300, #datetime(2023, 1, 18, 3, 0, 0), null},
+				        {#datetime(2023, 1, 18, 4, 0, 0), 1, "EUR/USD", 1.10709, 0.1455060876557237, 0.36614412226914045, -0.2677117554617191, 0.0008798425646187324, 33.67475397944828, "HOLD", 0, 1.1051090626248703, 1.1110518747502593, 2, 0.0, #datetime(2023, 1, 18, 0, 0, 0), 400, #datetime(2023, 1, 18, 4, 0, 0), null},
+				        {#datetime(2023, 1, 18, 5, 0, 0), 1, "EUR/USD", 1.10879, 0.3489519836309458, 0.3635823820792441, -0.2728352358415118, 0.13132645681558566, 39.095978577967784, "HOLD", 0, 1.1067030581516653, 1.1129638836966693, 2, 0.0, #datetime(2023, 1, 18, 0, 0, 0), 500, #datetime(2023, 1, 18, 5, 0, 0), null},
+				        {#datetime(2023, 1, 18, 6, 0, 0), 1, "EUR/USD", 1.10862, 0.35020936922654805, 0.7926381147265149, 0.5852762294530298, 0.43248277030581667, 67.09196255710654, "BUY", 1, 1.1066403397122606, 1.1125793205754786, 2, 505137.1723690786, #datetime(2023, 1, 18, 0, 0, 0), 600, #datetime(2023, 1, 18, 6, 0, 0), null},
+				        {#datetime(2023, 1, 18, 7, 0, 0), 1, "EUR/USD", 1.11023, 0.3536205745102881, 0.5625572429581438, 0.1251144859162876, 0.2736434435023879, 59.062894264396434, "BUY", 1, 1.1081292440185277, 1.1144315119629447, 2, 476019.113509393, #datetime(2023, 1, 18, 0, 0, 0), 700, #datetime(2023, 1, 18, 7, 0, 0), null},
+				        {#datetime(2023, 1, 18, 8, 0, 0), 1, "EUR/USD", 1.11061, 0.356788122273761, 0.5206081990463038, 0.04121639809260769, 0.24633801881035736, 55.53236654858538, "BUY", 1, 1.1086164408743473, 1.1145971182513057, 2, 501615.42094847356, #datetime(2023, 1, 18, 0, 0, 0), 800, #datetime(2023, 1, 18, 8, 0, 0), null},
+				        {#datetime(2023, 1, 18, 9, 0, 0), 1, "EUR/USD", 1.10958, 0.4479770921786201, 0.8278384212838485, 0.6556768425676971, 0.520672004814797, 71.70022901591229, "BUY", 1, 1.1075177665261795, 1.113704466947641, 2, 484911.1474014596, #datetime(2023, 1, 18, 0, 0, 0), 900, #datetime(2023, 1, 18, 9, 0, 0), null},
+				        {#datetime(2023, 1, 18, 10, 0, 0), 1, "EUR/USD", 1.10949, 0.5148352872828071, 0.8247228188390338, 0.6494456376780675, 0.5619489099211483, 72.15277177363399, "BUY", 1, 1.1074347117743097, 1.113600576451381, 2, 486549.76343481627, #datetime(2023, 1, 18, 0, 0, 0), 1000, #datetime(2023, 1, 18, 10, 0, 0), null},
+				        {#datetime(2023, 1, 18, 11, 0, 0), 1, "EUR/USD", 1.10957, 0.515291418733287, 0.8744647555770534, 0.7489295111541068, 0.597064751080574, 73.93843579257751, "BUY", 1, 1.1076433037904303, 1.1134233924191392, 2, 519023.18332964607, #datetime(2023, 1, 18, 0, 0, 0), 1100, #datetime(2023, 1, 18, 11, 0, 0), null},
+				        {#datetime(2023, 1, 18, 12, 0, 0), 1, "EUR/USD", 1.10812, -0.01650778671713276, 0.8303175619706044, 0.6606351239412087, 0.22049223201328674, 44.10620971673693, "BUY", 1, 1.1061273535196852, 1.1121052929606294, 2, 501845.1641467301, #datetime(2023, 1, 18, 0, 0, 0), 1200, #datetime(2023, 1, 18, 12, 0, 0), null},
+				        {#datetime(2023, 1, 18, 13, 0, 0), 1, "EUR/USD", 1.10983, 0.511258637483085, 0.8735659866010804, 0.7471319732021608, 0.5938143049847615, 73.51717701783393, "BUY", 1, 1.1077578996968507, 1.113974200606299, 2, 482602.1204089809, #datetime(2023, 1, 18, 0, 0, 0), 1300, #datetime(2023, 1, 18, 13, 0, 0), null},
+				        {#datetime(2023, 1, 18, 14, 0, 0), 1, "EUR/USD", 1.11099, 0.35577594095841675, 0.9455821747528225, 0.8911643495056449, 0.5431618839499466, 71.92219863918613, "BUY", 1, 1.1088719782899326, 1.1152260434201344, 2, 472138.6920855476, #datetime(2023, 1, 18, 0, 0, 0), 1400, #datetime(2023, 1, 18, 14, 0, 0), null},
+				        {#datetime(2023, 1, 18, 15, 0, 0), 1, "EUR/USD", 1.11156, 0.3568840401052363, 0.9373535465823126, 0.8747070931646252, 0.5381221086760224, 70.5463462598238, "BUY", 1, 1.1095257655549375, 1.115628468890125, 2, 491585.4229226973, #datetime(2023, 1, 18, 0, 0, 0), 1500, #datetime(2023, 1, 18, 15, 0, 0), null},
+				        {#datetime(2023, 1, 18, 16, 0, 0), 1, "EUR/USD", 1.11154, 0.3579236581479197, 0.8180482401643059, 0.6360964803286118, 0.4552841459111619, 68.55053644082066, "BUY", 1, 1.1096274965867277, 1.1153650068265446, 2, 522874.8838094823, #datetime(2023, 1, 18, 0, 0, 0), 1600, #datetime(2023, 1, 18, 16, 0, 0), null},
+				        {#datetime(2023, 1, 18, 17, 0, 0), 1, "EUR/USD", 1.11245, 0.3606153193644429, 0.8585694444555069, 0.7171388889110137, 0.4853985687057427, 68.67207609161488, "BUY", 1, 1.1104758896876756, 1.1163982206246486, 2, 506557.3052108753, #datetime(2023, 1, 18, 0, 0, 0), 1700, #datetime(2023, 1, 18, 17, 0, 0), null},
+				        {#datetime(2023, 1, 18, 18, 0, 0), 1, "EUR/USD", 1.11102, 0.5201881983691984, 0.9073577545552814, 0.8147155091105629, 0.623272757128676, 74.75261328585727, "BUY", 1, 1.109003683281413, 1.1150526334371735, 2, 495953.8304581521, #datetime(2023, 1, 18, 0, 0, 0), 1800, #datetime(2023, 1, 18, 18, 0, 0), null},
+				        {#datetime(2023, 1, 18, 19, 0, 0), 1, "EUR/USD", 1.11076, 0.5193925706510348, 0.8286384133382019, 0.6572768266764037, 0.567652060259914, 72.73899051056624, "BUY", 1, 1.1087752059041693, 1.1147295881916612, 2, 503830.5999099124, #datetime(2023, 1, 18, 0, 0, 0), 1900, #datetime(2023, 1, 18, 19, 0, 0), null},
+				        {#datetime(2023, 1, 18, 20, 0, 0), 1, "EUR/USD", 1.11011, 0.2839059337792037, 0.8983259704760207, 0.7966519409520414, 0.4633670362896969, 69.46477440673395, "BUY", 1, 1.1081673340538716, 1.1139953318922569, 2, 514756.53958569455, #datetime(2023, 1, 18, 0, 0, 0), 2000, #datetime(2023, 1, 18, 20, 0, 0), null},
+				        {#datetime(2023, 1, 18, 21, 0, 0), 1, "EUR/USD", 1.11094, 0.2843274135467637, 0.868886112684543, 0.7377722253690859, 0.44303309768457655, 68.91085061084378, "BUY", 1, 1.1089635959071664, 1.114892808185667, 2, 505969.40353744995, #datetime(2023, 1, 18, 0, 0, 0), 2100, #datetime(2023, 1, 18, 21, 0, 0), null},
+				        {#datetime(2023, 1, 18, 22, 0, 0), 1, "EUR/USD", 1.11169, 0.2853163681278112, 0.8039561915057948, 0.6079123830115896, 0.39822497333713364, 62.690839919622846, "BUY", 1, 1.1096897676280832, 1.1156904647438337, 2, 499941.913769599, #datetime(2023, 1, 18, 0, 0, 0), 2200, #datetime(2023, 1, 18, 22, 0, 0), null},
+				        {#datetime(2023, 1, 18, 23, 0, 0), 1, "EUR/USD", 1.11016, 0.28467655100873995, 0.9842800319868337, 0.9685600639736673, 0.5240357805464645, 72.17864825585639, "BUY", 1, 1.1081001413689344, 1.1142797172621313, 2, 485470.2089350064, #datetime(2023, 1, 18, 0, 0, 0), 2300, #datetime(2023, 1, 18, 23, 0, 0), null},
+				        {#datetime(2023, 1, 19, 0, 0, 0), 1, "EUR/USD", 1.10949, 0.28261388701554685, 0.9350734250658176, 0.8701468501316352, 0.48825042410617775, 69.32267405453533, "BUY", 1, 1.1073565598425819, 1.1137568803148363, 2, 468726.5290863107, #datetime(2023, 1, 19, 0, 0, 0), 0, #datetime(2023, 1, 19, 0, 0, 0), null},
+				        {#datetime(2023, 1, 19, 1, 0, 0), 1, "EUR/USD", 1.11044, 0.28106153260715183, 0.9380501485252524, 0.8761002970505047, 0.48932510016232533, 70.83956745417494, "BUY", 1, 1.1083164484252548, 1.114687103149491, 2, 470909.2126099818, #datetime(2023, 1, 19, 0, 0, 0), 100, #datetime(2023, 1, 19, 1, 0, 0), null},
+				        {#datetime(2023, 1, 19, 2, 0, 0), 1, "EUR/USD", 1.10989, -0.016469368727086035, 0.9397679841063131, 0.8795359682126263, 0.2971324992018132, 49.100782278215945, "BUY", 1, 1.1077584878234508, 1.1141530243530986, 2, 469150.49841230945, #datetime(2023, 1, 19, 0, 0, 0), 200, #datetime(2023, 1, 19, 2, 0, 0), null},
+				        {#datetime(2023, 1, 19, 3, 0, 0), 1, "EUR/USD", 1.10958, -0.01642062029230165, 0.9926300411852371, 0.9852600823704742, 0.33416762563966984, 47.97964436207044, "BUY", 1, 1.1075064529789185, 1.113727094042163, 2, 482265.40793775365, #datetime(2023, 1, 19, 0, 0, 0), 300, #datetime(2023, 1, 19, 3, 0, 0), null},
+				        {#datetime(2023, 1, 19, 4, 0, 0), 1, "EUR/USD", 1.10921, 0.07378968220121607, 0.9956211958817917, 0.9912423917635833, 0.39489813054804457, 64.61119404647539, "BUY", 1, 1.1071806349089959, 1.1132687301820086, 2, 492764.9561100847, #datetime(2023, 1, 19, 0, 0, 0), 400, #datetime(2023, 1, 19, 4, 0, 0), null},
+				        {#datetime(2023, 1, 19, 5, 0, 0), 1, "EUR/USD", 1.1106, 0.27747679995273955, 0.9717988620979532, 0.9435977241959064, 0.5106191234378479, 67.38060268429173, "BUY", 1, 1.108504518129782, 1.1147909637404365, 2, 477217.2044112721, #datetime(2023, 1, 19, 0, 0, 0), 500, #datetime(2023, 1, 19, 5, 0, 0), null},
+				        {#datetime(2023, 1, 19, 6, 0, 0), 1, "EUR/USD", 1.11046, 0.11368488686890905, 0.8504492562943026, 0.7008985125886051, 0.3192096558708027, 59.28740619991912, "BUY", 1, 1.1084156239776546, 1.114548752044691, 2, 489146.80522066896, #datetime(2023, 1, 19, 0, 0, 0), 600, #datetime(2023, 1, 19, 6, 0, 0), null},
+				        {#datetime(2023, 1, 19, 7, 0, 0), 1, "EUR/USD", 1.10951, -0.016178317380496694, 0.9815158356380106, 0.9630316712760212, 0.32654517864928456, 46.29220268175524, "BUY", 1, 1.1075087936935364, 1.1135124126129274, 2, 499698.60517136246, #datetime(2023, 1, 19, 0, 0, 0), 700, #datetime(2023, 1, 19, 7, 0, 0), null},
+				        {#datetime(2023, 1, 19, 8, 0, 0), 1, "EUR/USD", 1.10998, 0.11312015067156841, 0.9118890197584751, 0.8237780395169503, 0.3618504117674521, 63.30780744839483, "BUY", 1, 1.1079642370011409, 1.1140115259977181, 2, 496090.0664244743, #datetime(2023, 1, 19, 0, 0, 0), 800, #datetime(2023, 1, 19, 8, 0, 0), null},
+				        {#datetime(2023, 1, 19, 9, 0, 0), 1, "EUR/USD", 1.10895, 0.13736690858722453, 0.9590726183058796, 0.9181452366117593, 0.4106393233958117, 65.74502300638137, "BUY", 1, 1.1069239343582025, 1.1130021312835956, 2, 493567.424159439, #datetime(2023, 1, 19, 0, 0, 0), 900, #datetime(2023, 1, 19, 9, 0, 0), null},
+				        {#datetime(2023, 1, 19, 10, 0, 0), 1, "EUR/USD", 1.10816, -0.05666895409010411, 0.9595577761174497, 0.9191155522348995, 0.2848556231236471, 47.10239318268858, "BUY", 1, 1.1061811533326165, 1.1121176933347674, 2, 505344.8639970669, #datetime(2023, 1, 19, 0, 0, 0), 1000, #datetime(2023, 1, 19, 10, 0, 0), null},
+				        {#datetime(2023, 1, 19, 11, 0, 0), 1, "EUR/USD", 1.10864, -0.05676748422655613, 0.9617178197640401, 0.9234356395280803, 0.2863036090875666, 43.753742869553264, "BUY", 1, 1.1067424995231439, 1.1124350009537125, 2, 527009.090219994, #datetime(2023, 1, 19, 0, 0, 0), 1100, #datetime(2023, 1, 19, 11, 0, 0), null},
+				        {#datetime(2023, 1, 19, 12, 0, 0), 1, "EUR/USD", 1.10977, 0.08089685045485762, 0.8581507503109147, 0.7163015006218294, 0.3032884780132977, 57.954311401907226, "BUY", 1, 1.1077626781286334, 1.1137846437427328, 2, 498176.2089401347, #datetime(2023, 1, 19, 0, 0, 0), 1200, #datetime(2023, 1, 19, 12, 0, 0), null},
+				        {#datetime(2023, 1, 19, 13, 0, 0), 1, "EUR/USD", 1.11021, 0.0807115488419979, 0.8579951254453216, 0.7159902508906433, 0.30305909455902375, 57.871324961049936, "BUY", 1, 1.1082335582623024, 1.1141628834753947, 2, 505959.7664462234, #datetime(2023, 1, 19, 0, 0, 0), 1300, #datetime(2023, 1, 19, 13, 0, 0), null},
+				        {#datetime(2023, 1, 19, 14, 0, 0), 1, "EUR/USD", 1.10908, -0.20902312593636632, 0.9569263885255299, 0.9138527770510598, 0.18398344010923282, 39.783636586917545, "HOLD", 0, 1.1070690183864238, 1.1131019632271524, 2, 0.0, #datetime(2023, 1, 19, 0, 0, 0), 1400, #datetime(2023, 1, 19, 14, 0, 0), null},
+				        {#datetime(2023, 1, 19, 15, 0, 0), 1, "EUR/USD", 1.10863, -0.20880867126787392, 0.9749260749393676, 0.9498521498787351, 0.19672261613343922, 41.20688528996248, "HOLD", 0, 1.106638374215965, 1.11261325156807, 2, 0.0, #datetime(2023, 1, 19, 0, 0, 0), 1500, #datetime(2023, 1, 19, 15, 0, 0), null},
+				        {#datetime(2023, 1, 19, 16, 0, 0), 1, "EUR/USD", 1.1083, -0.14500213283710991, 0.9218031212682563, 0.8436062425365125, 0.2010107985436579, 42.75115995861958, "BUY", 1, 1.1062588474862534, 1.1123823050274937, 2, 489919.29474413366, #datetime(2023, 1, 19, 0, 0, 0), 1600, #datetime(2023, 1, 19, 16, 0, 0), null},
+				        {#datetime(2023, 1, 19, 17, 0, 0), 1, "EUR/USD", 1.1094, -0.08016283536607587, 0.7521411292879049, 0.5042822585758098, 0.1243929475135841, 37.53511847494119, "HOLD", 0, 1.1073128583800922, 1.1135742832398154, 2, 0.0, #datetime(2023, 1, 19, 0, 0, 0), 1700, #datetime(2023, 1, 19, 17, 0, 0), null},
+				        {#datetime(2023, 1, 19, 18, 0, 0), 1, "EUR/USD", 1.11062, -0.07204600911439937, 0.8902561389736596, 0.7805122779473193, 0.2263493913572021, 43.00481001803676, "BUY", 1, 1.1085147970672284, 1.114830405865543, 2, 475013.588682161, #datetime(2023, 1, 19, 0, 0, 0), 1800, #datetime(2023, 1, 19, 18, 0, 0), null},
+				        {#datetime(2023, 1, 19, 19, 0, 0), 1, "EUR/USD", 1.11055, 0.21585794406550624, 0.9590925179106972, 0.9181850358213943, 0.461672426180067, 68.37019153875187, "BUY", 1, 1.108521240133855, 1.1146075197322898, 2, 492911.9590186679, #datetime(2023, 1, 19, 0, 0, 0), 1900, #datetime(2023, 1, 19, 19, 0, 0), null},
+				        {#datetime(2023, 1, 19, 20, 0, 0), 1, "EUR/USD", 1.10987, 0.14330845030345682, 0.9266311531437369, 0.8532623062874738, 0.39179229989786274, 63.92025796883792, "BUY", 1, 1.107842580124294, 1.1139248397514119, 2, 493237.7412211088, #datetime(2023, 1, 19, 0, 0, 0), 2000, #datetime(2023, 1, 19, 20, 0, 0), null},
+				        {#datetime(2023, 1, 19, 21, 0, 0), 1, "EUR/USD", 1.11056, 0.2150761443455552, 0.8253173995600254, 0.6506347991200507, 0.3675216735166286, 61.495558751313126, "BUY", 1, 1.1085145386868445, 1.1146509226263113, 2, 488887.2713301542, #datetime(2023, 1, 19, 0, 0, 0), 2100, #datetime(2023, 1, 19, 21, 0, 0), null},
+				        {#datetime(2023, 1, 19, 22, 0, 0), 1, "EUR/USD", 1.11156, 0.151945363810895, 0.8486474232438914, 0.6972948464877828, 0.3428176827478057, 58.75132293260982, "BUY", 1, 1.1094774287806413, 1.1157251424387176, 2, 480175.6553170213, #datetime(2023, 1, 19, 0, 0, 0), 2200, #datetime(2023, 1, 19, 22, 0, 0), null},
+				        {#datetime(2023, 1, 19, 23, 0, 0), 1, "EUR/USD", 1.11155, 0.15216812838204405, 0.8985319504816175, 0.797063900963235, 0.3778816487854608, 60.96124850849457, "BUY", 1, 1.1094758267248812, 1.1156983465502377, 2, 482119.79779881705, #datetime(2023, 1, 19, 0, 0, 0), 2300, #datetime(2023, 1, 19, 23, 0, 0), null},
+				        {#datetime(2023, 1, 20, 0, 0, 0), 1, "EUR/USD", 1.11164, 0.02409385549277302, 0.9550486330362613, 0.9100972660725226, 0.3341950491956854, 61.73626651588012, "BUY", 1, 1.1095993391016754, 1.1157213217966493, 2, 490037.3211546472, #datetime(2023, 1, 20, 0, 0, 0), 0, #datetime(2023, 1, 20, 0, 0, 0), null},
+				        {#datetime(2023, 1, 20, 1, 0, 0), 1, "EUR/USD", 1.11242, 0.3463777814239032, 0.9769784116315614, 0.9539568232631228, 0.5590304460676301, 70.20993159727018, "BUY", 1, 1.1104286720229841, 1.1164026559540314, 2, 502177.4471820437, #datetime(2023, 1, 20, 0, 0, 0), 100, #datetime(2023, 1, 20, 1, 0, 0), null},
+				        {#datetime(2023, 1, 20, 2, 0, 0), 1, "EUR/USD", 1.11431, 0.3498521090523763, 0.912893861115163, 0.825787722230326, 0.5164295736646587, 69.6415326955477, "BUY", 1, 1.1121941240213424, 1.1185417519573149, 2, 472617.4927485587, #datetime(2023, 1, 20, 0, 0, 0), 200, #datetime(2023, 1, 20, 2, 0, 0), null},
+				        {#datetime(2023, 1, 20, 3, 0, 0), 1, "EUR/USD", 1.11475, 0.23835544207990278, 0.7815984271404581, 0.5631968542809163, 0.3520499363502575, 62.98319832542878, "BUY", 1, 1.112670615162675, 1.1189087696746496, 2, 480911.46095232473, #datetime(2023, 1, 20, 0, 0, 0), 300, #datetime(2023, 1, 20, 3, 0, 0), null},
+				        {#datetime(2023, 1, 20, 4, 0, 0), 1, "EUR/USD", 1.11434, 0.35673995847788503, 0.9749735221873491, 0.9499470443746982, 0.5643624385417696, 71.04358190865747, "BUY", 1, 1.1123244997939128, 1.1183710004121747, 2, 496154.7495652685, #datetime(2023, 1, 20, 0, 0, 0), 400, #datetime(2023, 1, 20, 4, 0, 0), null},
+				        {#datetime(2023, 1, 20, 5, 0, 0), 1, "EUR/USD", 1.11603, 0.2435556838480625, 0.8092299371501755, 0.6184598743003511, 0.3747721505063635, 64.84174022191343, "BUY", 1, 1.1139109640943476, 1.120268071811305, 2, 471912.72093717, #datetime(2023, 1, 20, 0, 0, 0), 500, #datetime(2023, 1, 20, 5, 0, 0), null},
+				        {#datetime(2023, 1, 20, 6, 0, 0), 1, "EUR/USD", 1.11622, 0.24612664149700797, 0.6638109755323821, 0.3276219510647642, 0.27464999984572264, 60.191011941339646, "BUY", 1, 1.114149466659037, 1.1203610666819261, 2, 482967.34962737624, #datetime(2023, 1, 20, 0, 0, 0), 600, #datetime(2023, 1, 20, 6, 0, 0), null},
+				        {#datetime(2023, 1, 20, 7, 0, 0), 1, "EUR/USD", 1.11517, 0.4352247834687209, 0.8926442285949203, 0.7852884571898406, 0.5577470692711128, 72.07702107969416, "BUY", 1, 1.1130973618976772, 1.1193152762046457, 2, 482476.8968973826, #datetime(2023, 1, 20, 0, 0, 0), 700, #datetime(2023, 1, 20, 7, 0, 0), null},
+				        {#datetime(2023, 1, 20, 8, 0, 0), 1, "EUR/USD", 1.11439, 0.5300891786913526, 0.9578004652958072, 0.9156009305916144, 0.6650182918564442, 81.17940656606909, "STRONG_BUY", 1, 1.1123625503335575, 1.1184448993328853, 2, 493230.49373386137, #datetime(2023, 1, 20, 0, 0, 0), 800, #datetime(2023, 1, 20, 8, 0, 0), null},
+				        {#datetime(2023, 1, 20, 9, 0, 0), 1, "EUR/USD", 1.1122, 0.39010220764841075, 0.9805198869007565, 0.9610397738015131, 0.5899303558019966, 73.8639482250981, "BUY", 1, 1.1100537967383033, 1.1164924065233934, 2, 465939.0924648022, #datetime(2023, 1, 20, 0, 0, 0), 900, #datetime(2023, 1, 20, 9, 0, 0), null},
+				        {#datetime(2023, 1, 20, 10, 0, 0), 1, "EUR/USD", 1.11296, 0.15191502559546494, 0.9387132214856975, 0.8774264429713949, 0.4058440216770404, 66.54795358711567, "BUY", 1, 1.1108599541141386, 1.1171600917717224, 2, 476180.0714606076, #datetime(2023, 1, 20, 0, 0, 0), 1000, #datetime(2023, 1, 20, 10, 0, 0), null},
+				        {#datetime(2023, 1, 20, 11, 0, 0), 1, "EUR/USD", 1.11331, 0.15148623183156917, 0.9673810223416891, 0.9347620446833782, 0.4256327663297023, 64.57878403224, "BUY", 1, 1.1112806716774146, 1.1173686566451708, 2, 492773.8842800866, #datetime(2023, 1, 20, 0, 0, 0), 1100, #datetime(2023, 1, 20, 11, 0, 0), null},
+				        {#datetime(2023, 1, 20, 12, 0, 0), 1, "EUR/USD", 1.11218, 0.15041926953442863, 0.9966218123920965, 0.9932436247841929, 0.4454077938718461, 67.7809301352113, "BUY", 1, 1.1101691951290278, 1.1162016097419443, 2, 497313.296996606, #datetime(2023, 1, 20, 0, 0, 0), 1200, #datetime(2023, 1, 20, 12, 0, 0), null},
+				        {#datetime(2023, 1, 20, 13, 0, 0), 1, "EUR/USD", 1.11377, 0.2841739539034088, 0.9925755694939535, 0.9851511389879071, 0.5295159686829832, 73.63539767248481, "BUY", 1, 1.11166068119124, 1.1179886376175197, 2, 474086.70317972446, #datetime(2023, 1, 20, 0, 0, 0), 1300, #datetime(2023, 1, 20, 13, 0, 0), null},
+				        {#datetime(2023, 1, 20, 14, 0, 0), 1, "EUR/USD", 1.1142, 0.28451173885373315, 0.9842515268608685, 0.968503053721737, 0.5239086990575345, 70.53358991279235, "BUY", 1, 1.1120559896775801, 1.11848802064484, 2, 466415.6648608369, #datetime(2023, 1, 20, 0, 0, 0), 1400, #datetime(2023, 1, 20, 14, 0, 0), null},
+				        {#datetime(2023, 1, 20, 15, 0, 0), 1, "EUR/USD", 1.11536, 0.28595114050369047, 0.9618983422083289, 0.9237966844166579, 0.5091970808732291, 69.97372968183468, "BUY", 1, 1.1131387761291816, 1.1198024477416368, 2, 450202.257024896, #datetime(2023, 1, 20, 0, 0, 0), 1500, #datetime(2023, 1, 20, 15, 0, 0), null},
+				        {#datetime(2023, 1, 20, 16, 0, 0), 1, "EUR/USD", 1.11577, 0.5246039139563234, 0.9632473919475252, 0.9264947838950504, 0.6652657184348778, 78.80020742224865, "STRONG_BUY", 1, 1.11353707783424, 1.12023584433152, 2, 447843.64423183753, #datetime(2023, 1, 20, 0, 0, 0), 1600, #datetime(2023, 1, 20, 16, 0, 0), null},
+				        {#datetime(2023, 1, 20, 17, 0, 0), 1, "EUR/USD", 1.11591, 0.5271325227841313, 0.9607108835554715, 0.921421767110943, 0.6651337582985153, 80.18229445694712, "STRONG_BUY", 1, 1.1136951437032228, 1.1203397125935544, 2, 451496.5605015019, #datetime(2023, 1, 20, 0, 0, 0), 1700, #datetime(2023, 1, 20, 17, 0, 0), null},
+				        {#datetime(2023, 1, 20, 18, 0, 0), 1, "EUR/USD", 1.1181, 0.368798809385788, 0.940995976805181, 0.881991953610362, 0.5484164098643889, 72.20777266499269, "BUY", 1, 1.1157604905815641, 1.122779018836872, 2, 427440.04025789694, #datetime(2023, 1, 20, 0, 0, 0), 1800, #datetime(2023, 1, 20, 18, 0, 0), null},
+				        {#datetime(2023, 1, 20, 19, 0, 0), 1, "EUR/USD", 1.11756, 0.3714485567670229, 0.9065739959750734, 0.8131479919501468, 0.5260433590811162, 71.33245786108299, "BUY", 1, 1.115293312682881, 1.1220933746342383, 2, 441172.45128938847, #datetime(2023, 1, 20, 0, 0, 0), 1900, #datetime(2023, 1, 20, 19, 0, 0), null},
+				        {#datetime(2023, 1, 20, 20, 0, 0), 1, "EUR/USD", 1.11719, 0.46738388639894934, 0.9233974392695861, 0.8467948785391721, 0.6001777336480274, 73.62991530454576, "BUY", 1, 1.1149523617769608, 1.1216652764460782, 2, 446899.76677365386, #datetime(2023, 1, 20, 0, 0, 0), 2000, #datetime(2023, 1, 20, 20, 0, 0), null},
+				        {#datetime(2023, 1, 20, 21, 0, 0), 1, "EUR/USD", 1.1177, 0.37354392393954056, 0.8488473115372734, 0.6976946230745469, 0.4869966686367928, 69.98349872316916, "BUY", 1, 1.1153800502214635, 1.1223398995570726, 2, 431043.81364274886, #datetime(2023, 1, 20, 0, 0, 0), 2100, #datetime(2023, 1, 20, 21, 0, 0), null},
+				        {#datetime(2023, 1, 20, 22, 0, 0), 1, "EUR/USD", 1.11813, 0.3751691268187092, 0.9317895816961088, 0.8635791633922176, 0.5461126396194371, 75.94521619603684, "BUY", 1, 1.1158139752056448, 1.1227620495887105, 2, 431774.3067506319, #datetime(2023, 1, 20, 0, 0, 0), 2200, #datetime(2023, 1, 20, 22, 0, 0), null},
+				        {#datetime(2023, 1, 20, 23, 0, 0), 1, "EUR/USD", 1.11797, 0.4467579170389487, 0.9853276739907149, 0.9706553479814297, 0.630122017868817, 75.8026395625879, "BUY", 1, 1.1157615484052414, 1.1223869031895166, 2, 452805.9398600351, #datetime(2023, 1, 20, 0, 0, 0), 2300, #datetime(2023, 1, 20, 23, 0, 0), null},
+				        {#datetime(2023, 1, 21, 0, 0, 0), 1, "EUR/USD", 1.1167, 0.40162620439352315, 0.9435324050820926, 0.8870648101641851, 0.5715297164132549, 72.50050359401259, "BUY", 1, 1.114475723519153, 1.1211485529616942, 2, 449584.3968188491, #datetime(2023, 1, 21, 0, 0, 0), 0, #datetime(2023, 1, 21, 0, 0, 0), null},
+				        {#datetime(2023, 1, 21, 1, 0, 0), 1, "EUR/USD", 1.116, 0.15641171778010962, 0.9856939871776166, 0.9713879743552332, 0.4416534075814028, 70.1664772449037, "BUY", 1, 1.113854243267785, 1.1202915134644305, 2, 466036.05384830746, #datetime(2023, 1, 21, 0, 0, 0), 100, #datetime(2023, 1, 21, 1, 0, 0), null},
+				        {#datetime(2023, 1, 21, 2, 0, 0), 1, "EUR/USD", 1.11542, 0.15522310515426058, 0.9805550776573368, 0.9611101553146737, 0.43728357271040513, 68.86499137204446, "BUY", 1, 1.1133385830343718, 1.1195828339312568, 2, 480441.9376384606, #datetime(2023, 1, 21, 0, 0, 0), 200, #datetime(2023, 1, 21, 2, 0, 0), null},
+				        {#datetime(2023, 1, 21, 3, 0, 0), 1, "EUR/USD", 1.11369, -0.12865517824596845, 0.9772803767139968, 0.9545607534279936, 0.2504703978399182, 46.92226884960959, "BUY", 1, 1.1115451128176308, 1.1179797743647384, 2, 466224.98759836255, #datetime(2023, 1, 21, 0, 0, 0), 300, #datetime(2023, 1, 21, 3, 0, 0), null},
+				        {#datetime(2023, 1, 21, 4, 0, 0), 1, "EUR/USD", 1.11315, -0.12829418888563, 0.9736845822069565, 0.9473691644139131, 0.24818798476921003, 47.11880949465312, "BUY", 1, 1.1110543904735144, 1.1173412190529715, 2, 477188.1342212586, #datetime(2023, 1, 21, 0, 0, 0), 400, #datetime(2023, 1, 21, 4, 0, 0), null},
+				        {#datetime(2023, 1, 21, 5, 0, 0), 1, "EUR/USD", 1.11335, -0.12780014369311887, 0.9804019218082335, 0.960803843616467, 0.25321125186523613, 47.64826941220083, "BUY", 1, 1.111350505439692, 1.1173489891206163, 2, 500126.39186470164, #datetime(2023, 1, 21, 0, 0, 0), 500, #datetime(2023, 1, 21, 5, 0, 0), null},
+				        {#datetime(2023, 1, 21, 6, 0, 0), 1, "EUR/USD", 1.11332, -0.12753054580474524, 0.9687665420101869, 0.9375330840203737, 0.24524172463404637, 45.13156912020592, "BUY", 1, 1.111348683622571, 1.117262632754858, 2, 507275.2458457022, #datetime(2023, 1, 21, 0, 0, 0), 600, #datetime(2023, 1, 21, 6, 0, 0), null},
+				        {#datetime(2023, 1, 21, 7, 0, 0), 1, "EUR/USD", 1.11365, -0.1269921747650072, 0.982882595557684, 0.965765191115368, 0.25547290329312405, 45.910504377770586, "BUY", 1, 1.1116994919352445, 1.117551016129511, 2, 512686.9342759441, #datetime(2023, 1, 21, 0, 0, 0), 700, #datetime(2023, 1, 21, 7, 0, 0), null},
+				        {#datetime(2023, 1, 21, 8, 0, 0), 1, "EUR/USD", 1.11356, -0.12655316704561023, 0.9925052096081362, 0.9850104192162723, 0.26249408814604863, 46.144031970152525, "BUY", 1, 1.11164381393987, 1.1173923721202603, 2, 521869.9899800741, #datetime(2023, 1, 21, 0, 0, 0), 800, #datetime(2023, 1, 21, 8, 0, 0), null},
+				        {#datetime(2023, 1, 21, 9, 0, 0), 1, "EUR/USD", 1.11285, -0.05909911632578784, 0.9930491623751014, 0.9860983247502029, 0.30671998805080886, 46.737416709693235, "BUY", 1, 1.1108971129441647, 1.11675577411167, 2, 512062.38323512964, #datetime(2023, 1, 21, 0, 0, 0), 900, #datetime(2023, 1, 21, 9, 0, 0), null},
+				        {#datetime(2023, 1, 21, 10, 0, 0), 1, "EUR/USD", 1.11329, -0.21849856982583235, 0.9867359065301724, 0.9734718130603448, 0.19869106418432964, 41.59237930834911, "HOLD", 0, 1.1113137477338673, 1.1172425045322651, 2, 0.0, #datetime(2023, 1, 21, 0, 0, 0), 1000, #datetime(2023, 1, 21, 10, 0, 0), null},
+				        {#datetime(2023, 1, 21, 11, 0, 0), 1, "EUR/USD", 1.11173, -0.05898443456789999, 0.9621598549133189, 0.9243197098266378, 0.2851720159701882, 45.587061345575535, "BUY", 1, 1.1096088371814483, 1.1159723256371035, 2, 471439.5289479676, #datetime(2023, 1, 21, 0, 0, 0), 1100, #datetime(2023, 1, 21, 11, 0, 0), null},
+				        {#datetime(2023, 1, 21, 12, 0, 0), 1, "EUR/USD", 1.10983, -0.36489801277037887, 0.9357288244999485, 0.8714576489998971, 0.0678264688492177, 34.53523378598531, "HOLD", 0, 1.1075646345256307, 1.114360730948739, 2, 0.0, #datetime(2023, 1, 21, 0, 0, 0), 1200, #datetime(2023, 1, 21, 12, 0, 0), null},
+				        {#datetime(2023, 1, 21, 13, 0, 0), 1, "EUR/USD", 1.1095, -0.24778469936313743, 0.6751269251076247, 0.35025385021524946, -0.03847120701070203, 34.53030903289368, "HOLD", 0, 1.1072871606309427, 1.1139256787381147, 2, 0.0, #datetime(2023, 1, 21, 0, 0, 0), 1300, #datetime(2023, 1, 21, 13, 0, 0), null},
+				        {#datetime(2023, 1, 21, 14, 0, 0), 1, "EUR/USD", 1.10983, -0.3680727971776142, 0.8862965251145196, 0.7725930502290392, 0.031160249414714458, 36.69203147000014, "HOLD", 0, 1.1075973634430183, 1.1142952731139637, 2, 0.0, #datetime(2023, 1, 21, 0, 0, 0), 1400, #datetime(2023, 1, 21, 14, 0, 0), null},
+				        {#datetime(2023, 1, 21, 15, 0, 0), 1, "EUR/USD", 1.10861, -0.24913467251327825, 0.8540495866190873, 0.7080991732381745, 0.0858971734997302, 39.13745013132788, "HOLD", 0, 1.1063643374828027, 1.1131013250343949, 2, 0.0, #datetime(2023, 1, 21, 0, 0, 0), 1500, #datetime(2023, 1, 21, 15, 0, 0), null},
+				        {#datetime(2023, 1, 21, 16, 0, 0), 1, "EUR/USD", 1.10739, -0.25079364541244903, 0.9091193857215567, 0.8182387714431134, 0.1233677004869978, 39.589077186981314, "HOLD", 0, 1.1051011705197453, 1.1119676589605096, 2, 0.0, #datetime(2023, 1, 21, 0, 0, 0), 1600, #datetime(2023, 1, 21, 16, 0, 0), null},
+				        {#datetime(2023, 1, 21, 17, 0, 0), 1, "EUR/USD", 1.10713, -0.2523341202473934, 0.933307277339742, 0.8666145546794839, 0.1392979159770136, 42.24274701640475, "HOLD", 0, 1.1049489440540492, 1.1114921118919017, 2, 0.0, #datetime(2023, 1, 21, 0, 0, 0), 1700, #datetime(2023, 1, 21, 17, 0, 0), null},
+				        {#datetime(2023, 1, 21, 18, 0, 0), 1, "EUR/USD", 1.10758, -0.2532838648814346, 0.5701494984398482, 0.14029899687969638, -0.11552986326503878, 38.71899242447503, "HOLD", 0, 1.1054872337644743, 1.1117655324710516, 2, 0.0, #datetime(2023, 1, 21, 0, 0, 0), 1800, #datetime(2023, 1, 21, 18, 0, 0), null},
+				        {#datetime(2023, 1, 21, 19, 0, 0), 1, "EUR/USD", 1.10895, -0.5403438660340046, 0.7286412369258338, 0.45728247385166765, -0.19117464707401935, 43.667630737857834, "HOLD", 0, 1.1068524313527262, 1.113145137294548, 2, 0.0, #datetime(2023, 1, 21, 0, 0, 0), 1900, #datetime(2023, 1, 21, 19, 0, 0), null}
+				    }),
+				    Typed = Table.TransformColumnTypes(Data, {{"DateTime", type datetime}, {"PairID", Int64.Type}, {"PairName", type text}, {"Close", type number}, {"TechnicalScore", type number}, {"ML_ProbUp", type number}, {"ML_Score", type number}, {"EnsembleScore", type number}, {"Confidence", type number}, {"SignalType", type text}, {"Direction", Int64.Type}, {"StopLoss", type number}, {"TakeProfit", type number}, {"RiskReward", Int64.Type}, {"SuggestedUnits", type number}, {"DateKey", type datetime}, {"TimeKey", Int64.Type}, {"DateTimeKey", type datetime}, {"FutureReturn", type number}})
+				in
+				    Typed
+

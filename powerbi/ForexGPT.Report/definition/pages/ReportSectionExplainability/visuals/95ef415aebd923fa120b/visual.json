@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "95ef415aebd923fa120b",
+  "position": {
+    "x": 24,
+    "y": 24,
+    "z": 0,
+    "height": 120,
+    "width": 1232,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "ML Accuracy"
+                }
+              },
+              "queryRef": "FactSignals.ML Accuracy",
+              "nativeQueryRef": "ML Accuracy"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "ML Precision"
+                }
+              },
+              "queryRef": "FactSignals.ML Precision",
+              "nativeQueryRef": "ML Precision"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "ML F1 Score"
+                }
+              },
+              "queryRef": "FactSignals.ML F1 Score",
+              "nativeQueryRef": "ML F1 Score"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "ML ROC AUC"
+                }
+              },
+              "queryRef": "FactSignals.ML ROC AUC",
+              "nativeQueryRef": "ML ROC AUC"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

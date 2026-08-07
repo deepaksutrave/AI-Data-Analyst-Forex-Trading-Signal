@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "7db0224e2716a33178e3",
+  "position": {
+    "x": 24,
+    "y": 24,
+    "z": 0,
+    "height": 120,
+    "width": 1232,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "MC VaR 95"
+                }
+              },
+              "queryRef": "FactSignals.MC VaR 95",
+              "nativeQueryRef": "MC VaR 95"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "MC CVaR 95"
+                }
+              },
+              "queryRef": "FactSignals.MC CVaR 95",
+              "nativeQueryRef": "MC CVaR 95"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "Maximum Drawdown"
+                }
+              },
+              "queryRef": "FactSignals.Maximum Drawdown",
+              "nativeQueryRef": "Maximum Drawdown"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "Kelly Criterion"
+                }
+              },
+              "queryRef": "FactSignals.Kelly Criterion",
+              "nativeQueryRef": "Kelly Criterion"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

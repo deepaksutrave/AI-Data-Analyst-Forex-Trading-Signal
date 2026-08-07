@@ -1,0 +1,41 @@
+table DimStrategy
+	lineageTag: e891997f-8cf4-4d64-b00b-a68f38d7d621
+
+	column StrategyID
+		dataType: int64
+		lineageTag: 970cb153-4f27-4564-9745-4e450d572297
+		sourceColumn: StrategyID
+
+	column StrategyName
+		dataType: string
+		lineageTag: c0abda43-08b0-4717-95b8-ebcbf183d8a6
+		sourceColumn: StrategyName
+
+	column ModelType
+		dataType: string
+		lineageTag: 5ca4513d-7b6e-4a3a-b22c-76af8875db4e
+		sourceColumn: ModelType
+
+	column RiskLevel
+		dataType: string
+		lineageTag: 1887ee30-cf3e-488d-8c63-6f4c53337ef3
+		sourceColumn: RiskLevel
+
+	partition DimStrategy_Partition = m
+		mode: import
+		dataView: full
+		source =
+				let
+				    Data = #table({"StrategyID", "StrategyName", "ModelType", "RiskLevel"}, {
+				        {1, "MA_Cross", "Rule/ML", "Medium"},
+				        {2, "MACD_Trend", "Rule/ML", "Medium"},
+				        {3, "RSI_Reversion", "Rule/ML", "Medium"},
+				        {4, "Bollinger_Band", "Rule/ML", "Medium"},
+				        {5, "Breakout", "Rule/ML", "Medium"},
+				        {6, "Ensemble", "Rule/ML", "Medium"},
+				        {7, "RL_Agent", "Rule/ML", "Medium"}
+				    }),
+				    Typed = Table.TransformColumnTypes(Data, {{"StrategyID", Int64.Type}, {"StrategyName", type text}, {"ModelType", type text}, {"RiskLevel", type text}})
+				in
+				    Typed
+

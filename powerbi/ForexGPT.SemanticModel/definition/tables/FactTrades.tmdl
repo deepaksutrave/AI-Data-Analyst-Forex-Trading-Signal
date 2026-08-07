@@ -1,0 +1,244 @@
+table FactTrades
+	lineageTag: b218ce41-922a-44b1-8513-35778ceb5ab0
+
+	column TradeID
+		dataType: int64
+		lineageTag: 7fa5e415-06d6-4b2a-b678-648a67496b49
+		sourceColumn: TradeID
+
+	column PairName
+		dataType: string
+		lineageTag: cb54e08c-21ea-42b4-9af2-59a506f40216
+		sourceColumn: PairName
+
+	column StrategyName
+		dataType: string
+		lineageTag: 8ce6a5cc-6ed3-4d46-9460-3fb2c533a693
+		sourceColumn: StrategyName
+
+	column SignalType
+		dataType: string
+		lineageTag: 5bf52e9c-965c-46ff-898d-4ed134afe34a
+		sourceColumn: SignalType
+
+	column Direction
+		dataType: string
+		lineageTag: fd3f5957-385f-4250-950c-e19e549f8c52
+		sourceColumn: Direction
+
+	column EntryPrice
+		dataType: double
+		lineageTag: 6847a549-a65f-416a-b550-8e191f548d1d
+		sourceColumn: EntryPrice
+
+	column ExitPrice
+		dataType: double
+		lineageTag: d59e0792-6ac9-45ee-a47a-87013b9bf5b4
+		sourceColumn: ExitPrice
+
+	column EntryDateTime
+		dataType: dateTime
+		lineageTag: c880f616-1ef4-4f5a-bfc9-baca7552245a
+		sourceColumn: EntryDateTime
+
+	column ExitDateTime
+		dataType: dateTime
+		lineageTag: 51a485d3-50a4-4fc5-914e-e61335c8704e
+		sourceColumn: ExitDateTime
+
+	column PositionSize
+		dataType: int64
+		lineageTag: fdb2d52b-73c5-4502-bba9-1312dfec5ba4
+		sourceColumn: PositionSize
+
+	column PnL
+		dataType: int64
+		lineageTag: 55b23a5c-46df-4968-82e6-2d66ce17efc6
+		sourceColumn: PnL
+
+	column PnL_Pips
+		dataType: double
+		lineageTag: db532075-4440-46b3-8360-4bc20b49467d
+		sourceColumn: PnL_Pips
+
+	column HoldingDays
+		dataType: double
+		lineageTag: efe11683-1ad4-47dc-b06a-7cda85e3e67a
+		sourceColumn: HoldingDays
+
+	column Commission
+		dataType: int64
+		lineageTag: 60c2ef86-993e-4185-9c87-5d361c6c8a76
+		sourceColumn: Commission
+
+	column IsOpen
+		dataType: boolean
+		lineageTag: 5a622083-be19-4768-b1e7-2f87eb2da0f3
+		sourceColumn: IsOpen
+
+	column PairID
+		dataType: int64
+		lineageTag: 65061ea5-5364-4d07-9522-e738e8da106e
+		sourceColumn: PairID
+
+	partition FactTrades_Partition = m
+		mode: import
+		dataView: full
+		source =
+				let
+				    Data = #table({"TradeID", "PairName", "StrategyName", "SignalType", "Direction", "EntryPrice", "ExitPrice", "EntryDateTime", "ExitDateTime", "PositionSize", "PnL", "PnL_Pips", "HoldingDays", "Commission", "IsOpen", "PairID"}, {
+				        {1, "USD/JPY", "MACD_Trend", "BUY", "LONG", 154.16999, 154.17229, #datetime(2024, 7, 15, 0, 0, 0), #datetime(2024, 7, 17, 23, 45, 36), 100000, 2300, 23.0, 2.99, 7, false, 5},
+				        {2, "USD/INR", "MA_Cross", "STRONG_SELL", "SHORT", 83.90144, 83.9007, #datetime(2024, 2, 8, 0, 0, 0), #datetime(2024, 2, 10, 11, 45, 36), 100000, 740, 7.4, 2.49, 7, false, 4},
+				        {3, "USD/JPY", "RL_PPO", "BUY", "LONG", 150.56125, 150.56093, #datetime(2024, 6, 26, 0, 0, 0), #datetime(2024, 6, 28, 10, 19, 12), 100000, -320, -3.2, 2.43, 7, false, 5},
+				        {4, "GBP/USD", "ML_RF", "SELL", "SHORT", 1.23636, 1.23434, #datetime(2024, 3, 26, 0, 0, 0), #datetime(2024, 3, 28, 14, 24, 0), 100000, 202, 20.2, 2.6, 7, false, 3},
+				        {5, "AUD/USD", "RL_PPO", "BUY", "LONG", 0.6681, 0.667, #datetime(2024, 6, 5, 0, 0, 0), #datetime(2024, 6, 6, 11, 2, 24), 100000, -110, -11.0, 1.46, 7, false, 2},
+				        {6, "EUR/USD", "Composite", "BUY", "LONG", 1.10874, 1.10988, #datetime(2024, 2, 10, 0, 0, 0), #datetime(2024, 2, 10, 5, 16, 48), 100000, 114, 11.4, 0.22, 7, false, 1},
+				        {7, "USD/JPY", "MA_Cross", "STRONG_SELL", "SHORT", 140.74422, 140.74573, #datetime(2024, 6, 1, 0, 0, 0), #datetime(2024, 6, 2, 11, 31, 11), 100000, -1510, -15.1, 1.48, 7, false, 5},
+				        {8, "AUD/USD", "MA_Cross", "STRONG_BUY", "LONG", 0.68809, 0.68928, #datetime(2024, 4, 8, 0, 0, 0), #datetime(2024, 4, 11, 18, 43, 12), 100000, 119, 11.9, 3.78, 7, false, 2},
+				        {9, "GBP/USD", "RL_PPO", "BUY", "LONG", 1.23686, 1.24044, #datetime(2024, 7, 27, 0, 0, 0), #datetime(2024, 7, 31, 15, 21, 35), 100000, 358, 35.8, 4.64, 7, false, 3},
+				        {10, "USD/JPY", "ML_XGB", "BUY", "LONG", 151.24139, 151.24213, #datetime(2024, 4, 17, 0, 0, 0), #datetime(2024, 4, 17, 12, 43, 12), 100000, 740, 7.4, 0.53, 7, false, 5},
+				        {11, "EUR/USD", "MACD_Trend", "STRONG_BUY", "LONG", 1.07416, 1.07588, #datetime(2024, 3, 7, 0, 0, 0), #datetime(2024, 3, 10, 2, 24, 0), 100000, 172, 17.2, 3.1, 7, false, 1},
+				        {12, "GBP/USD", "ML_XGB", "STRONG_SELL", "SHORT", 1.28785, 1.28706, #datetime(2024, 8, 24, 0, 0, 0), #datetime(2024, 8, 28, 10, 33, 36), 100000, 79, 7.9, 4.44, 7, false, 3},
+				        {13, "AUD/USD", "ML_XGB", "SELL", "SHORT", 0.69478, 0.69626, #datetime(2024, 6, 18, 0, 0, 0), #datetime(2024, 6, 20, 18, 14, 23), 100000, -148, -14.8, 2.76, 7, false, 2},
+				        {14, "AUD/USD", "RL_PPO", "STRONG_SELL", "SHORT", 0.69941, 0.70528, #datetime(2024, 3, 18, 0, 0, 0), #datetime(2024, 3, 19, 18, 28, 48), 100000, -587, -58.7, 1.77, 7, false, 2},
+				        {15, "GBP/USD", "Composite", "BUY", "LONG", 1.22712, 1.22738, #datetime(2024, 9, 3, 0, 0, 0), #datetime(2024, 9, 7, 16, 48, 0), 100000, 26, 2.6, 4.7, 7, false, 3},
+				        {16, "USD/JPY", "Composite", "SELL", "SHORT", 140.92713, 140.92624, #datetime(2024, 1, 24, 0, 0, 0), #datetime(2024, 1, 24, 21, 36, 0), 100000, 890, 8.9, 0.9, 7, false, 5},
+				        {17, "AUD/USD", "RL_PPO", "STRONG_SELL", "SHORT", 0.66049, 0.65774, #datetime(2024, 2, 17, 0, 0, 0), #datetime(2024, 2, 17, 2, 52, 48), 100000, 275, 27.5, 0.12, 7, false, 2},
+				        {18, "USD/JPY", "MA_Cross", "SELL", "SHORT", 149.71275, 149.71287, #datetime(2024, 3, 9, 0, 0, 0), #datetime(2024, 3, 9, 23, 16, 48), 100000, -120, -1.2, 0.97, 7, false, 5},
+				        {19, "USD/INR", "MACD_Trend", "SELL", "SHORT", 84.35383, 84.35422, #datetime(2024, 8, 4, 0, 0, 0), #datetime(2024, 8, 5, 7, 40, 48), 100000, -390, -3.9, 1.32, 7, false, 4},
+				        {20, "USD/JPY", "RL_PPO", "STRONG_BUY", "LONG", 145.35153, 145.35617, #datetime(2024, 7, 8, 0, 0, 0), #datetime(2024, 7, 9, 13, 12, 0), 100000, 4640, 46.4, 1.55, 7, false, 5},
+				        {21, "EUR/USD", "ML_XGB", "BUY", "LONG", 1.10108, 1.10172, #datetime(2024, 8, 3, 0, 0, 0), #datetime(2024, 8, 7, 3, 7, 12), 100000, 64, 6.4, 4.13, 7, false, 1},
+				        {22, "USD/INR", "ML_XGB", "BUY", "LONG", 83.32864, 83.33069, #datetime(2024, 3, 12, 0, 0, 0), #datetime(2024, 3, 14, 12, 14, 23), 100000, 2050, 20.5, 2.51, 7, false, 4},
+				        {23, "USD/JPY", "ML_XGB", "STRONG_SELL", "SHORT", 151.00825, 151.00459, #datetime(2024, 4, 7, 0, 0, 0), #datetime(2024, 4, 8, 20, 9, 36), 100000, 3660, 36.6, 1.84, 7, false, 5},
+				        {24, "GBP/USD", "Composite", "STRONG_BUY", "LONG", 1.22121, 1.22688, #datetime(2024, 5, 25, 0, 0, 0), #datetime(2024, 5, 25, 14, 52, 48), 100000, 567, 56.7, 0.62, 7, false, 3},
+				        {25, "GBP/USD", "ML_XGB", "STRONG_SELL", "SHORT", 1.27256, 1.27301, #datetime(2024, 3, 22, 0, 0, 0), #datetime(2024, 3, 22, 3, 35, 59), 100000, -45, -4.5, 0.15, 7, false, 3},
+				        {26, "GBP/USD", "ML_RF", "STRONG_SELL", "SHORT", 1.22836, 1.22558, #datetime(2024, 5, 24, 0, 0, 0), #datetime(2024, 5, 26, 8, 52, 48), 100000, 278, 27.8, 2.37, 7, false, 3},
+				        {27, "GBP/USD", "ML_RF", "SELL", "SHORT", 1.23718, 1.23653, #datetime(2024, 7, 3, 0, 0, 0), #datetime(2024, 7, 3, 6, 14, 24), 100000, 65, 6.5, 0.26, 7, false, 3},
+				        {28, "GBP/USD", "Composite", "STRONG_SELL", "SHORT", 1.22826, 1.2301, #datetime(2024, 2, 13, 0, 0, 0), #datetime(2024, 2, 15, 21, 7, 12), 100000, -184, -18.4, 2.88, 7, false, 3},
+				        {29, "USD/INR", "ML_RF", "SELL", "SHORT", 83.05887, 83.06076, #datetime(2024, 2, 6, 0, 0, 0), #datetime(2024, 2, 6, 16, 4, 48), 100000, -1890, -18.9, 0.67, 7, false, 4},
+				        {30, "EUR/USD", "Composite", "BUY", "LONG", 1.08206, 1.08453, #datetime(2024, 2, 26, 0, 0, 0), #datetime(2024, 2, 29, 2, 38, 24), 100000, 247, 24.7, 3.11, 7, false, 1},
+				        {31, "EUR/USD", "MA_Cross", "STRONG_BUY", "LONG", 1.09821, 1.09923, #datetime(2024, 1, 20, 0, 0, 0), #datetime(2024, 1, 24, 11, 45, 36), 100000, 102, 10.2, 4.49, 7, false, 1},
+				        {32, "EUR/USD", "MA_Cross", "SELL", "SHORT", 1.06463, 1.0631, #datetime(2024, 1, 22, 0, 0, 0), #datetime(2024, 1, 24, 9, 21, 36), 100000, 153, 15.3, 2.39, 7, false, 1},
+				        {33, "USD/INR", "ML_XGB", "STRONG_BUY", "LONG", 82.5531, 82.5569, #datetime(2024, 7, 24, 0, 0, 0), #datetime(2024, 7, 25, 23, 31, 12), 100000, 3800, 38.0, 1.98, 7, false, 4},
+				        {34, "EUR/USD", "RL_PPO", "BUY", "LONG", 1.0643, 1.06311, #datetime(2024, 1, 5, 0, 0, 0), #datetime(2024, 1, 8, 10, 19, 12), 100000, -119, -11.9, 3.43, 7, false, 1},
+				        {35, "USD/JPY", "MA_Cross", "STRONG_BUY", "LONG", 147.97358, 147.9737, #datetime(2024, 4, 11, 0, 0, 0), #datetime(2024, 4, 11, 21, 21, 36), 100000, 120, 1.2, 0.89, 7, false, 5},
+				        {36, "USD/JPY", "RSI_Reversal", "STRONG_SELL", "SHORT", 148.43283, 148.43417, #datetime(2024, 6, 27, 0, 0, 0), #datetime(2024, 6, 27, 10, 33, 36), 100000, -1340, -13.4, 0.44, 7, false, 5},
+				        {37, "AUD/USD", "RL_PPO", "STRONG_BUY", "LONG", 0.67677, 0.67751, #datetime(2024, 1, 20, 0, 0, 0), #datetime(2024, 1, 21, 20, 9, 36), 100000, 74, 7.4, 1.84, 7, false, 2},
+				        {38, "AUD/USD", "MACD_Trend", "STRONG_SELL", "SHORT", 0.69641, 0.69475, #datetime(2024, 1, 12, 0, 0, 0), #datetime(2024, 1, 13, 16, 4, 48), 100000, 166, 16.6, 1.67, 7, false, 2},
+				        {39, "USD/INR", "MA_Cross", "STRONG_BUY", "LONG", 82.63834, 82.63767, #datetime(2024, 4, 13, 0, 0, 0), #datetime(2024, 4, 16, 9, 50, 24), 100000, -670, -6.7, 3.41, 7, false, 4},
+				        {40, "USD/INR", "RL_PPO", "STRONG_BUY", "LONG", 82.72001, 82.71786, #datetime(2024, 5, 19, 0, 0, 0), #datetime(2024, 5, 19, 5, 45, 36), 100000, -2150, -21.5, 0.24, 7, false, 4},
+				        {41, "AUD/USD", "ML_RF", "SELL", "SHORT", 0.65009, 0.64943, #datetime(2024, 2, 27, 0, 0, 0), #datetime(2024, 2, 29, 13, 26, 24), 100000, 66, 6.6, 2.56, 7, false, 2},
+				        {42, "GBP/USD", "RL_PPO", "BUY", "LONG", 1.24504, 1.24829, #datetime(2024, 7, 28, 0, 0, 0), #datetime(2024, 7, 28, 8, 23, 59), 100000, 325, 32.5, 0.35, 7, false, 3},
+				        {43, "AUD/USD", "MACD_Trend", "STRONG_BUY", "LONG", 0.67812, 0.67451, #datetime(2024, 7, 7, 0, 0, 0), #datetime(2024, 7, 9, 16, 48, 0), 100000, -361, -36.1, 2.7, 7, false, 2},
+				        {44, "USD/INR", "ML_RF", "BUY", "LONG", 82.99557, 83.00088, #datetime(2024, 4, 20, 0, 0, 0), #datetime(2024, 4, 24, 11, 31, 12), 100000, 5310, 53.1, 4.48, 7, false, 4},
+				        {45, "USD/INR", "ML_XGB", "SELL", "SHORT", 84.35794, 84.35893, #datetime(2024, 7, 11, 0, 0, 0), #datetime(2024, 7, 13, 13, 11, 59), 100000, -990, -9.9, 2.55, 7, false, 4},
+				        {46, "USD/JPY", "RSI_Reversal", "STRONG_BUY", "LONG", 147.26031, 147.25971, #datetime(2024, 5, 8, 0, 0, 0), #datetime(2024, 5, 9, 14, 38, 24), 100000, -600, -6.0, 1.61, 7, false, 5},
+				        {47, "AUD/USD", "ML_XGB", "STRONG_SELL", "SHORT", 0.69306, 0.68911, #datetime(2024, 6, 27, 0, 0, 0), #datetime(2024, 6, 30, 12, 14, 24), 100000, 395, 39.5, 3.51, 7, false, 2},
+				        {48, "AUD/USD", "MA_Cross", "BUY", "LONG", 0.65265, 0.65353, #datetime(2024, 8, 2, 0, 0, 0), #datetime(2024, 8, 6, 2, 52, 48), 100000, 88, 8.8, 4.12, 7, false, 2},
+				        {49, "GBP/USD", "ML_XGB", "BUY", "LONG", 1.25202, 1.2501, #datetime(2024, 9, 4, 0, 0, 0), #datetime(2024, 9, 4, 5, 31, 12), 100000, -192, -19.2, 0.23, 7, false, 3},
+				        {50, "AUD/USD", "Composite", "STRONG_BUY", "LONG", 0.66758, 0.67035, #datetime(2024, 4, 17, 0, 0, 0), #datetime(2024, 4, 18, 14, 9, 36), 100000, 277, 27.7, 1.59, 7, false, 2},
+				        {51, "EUR/USD", "RL_PPO", "SELL", "SHORT", 1.09359, 1.09554, #datetime(2024, 5, 16, 0, 0, 0), #datetime(2024, 5, 18, 3, 21, 36), 100000, -195, -19.5, 2.14, 7, false, 1},
+				        {52, "AUD/USD", "RSI_Reversal", "BUY", "LONG", 0.67393, 0.67104, #datetime(2024, 4, 20, 0, 0, 0), #datetime(2024, 4, 24, 0, 14, 24), 100000, -289, -28.9, 4.01, 7, false, 2},
+				        {53, "USD/JPY", "MA_Cross", "SELL", "SHORT", 145.89656, 145.89321, #datetime(2024, 2, 10, 0, 0, 0), #datetime(2024, 2, 11, 6, 0, 0), 100000, 3350, 33.5, 1.25, 7, false, 5},
+				        {54, "GBP/USD", "ML_RF", "BUY", "LONG", 1.29586, 1.30103, #datetime(2024, 3, 17, 0, 0, 0), #datetime(2024, 3, 18, 9, 35, 59), 100000, 517, 51.7, 1.4, 7, false, 3},
+				        {55, "USD/JPY", "Composite", "BUY", "LONG", 146.29441, 146.28888, #datetime(2024, 1, 8, 0, 0, 0), #datetime(2024, 1, 10, 23, 2, 23), 100000, -5530, -55.3, 2.96, 7, false, 5},
+				        {56, "EUR/USD", "Composite", "STRONG_BUY", "LONG", 1.07145, 1.0756, #datetime(2024, 1, 11, 0, 0, 0), #datetime(2024, 1, 13, 23, 31, 12), 100000, 415, 41.5, 2.98, 7, false, 1},
+				        {57, "USD/INR", "Composite", "STRONG_BUY", "LONG", 82.01564, 82.01601, #datetime(2024, 5, 21, 0, 0, 0), #datetime(2024, 5, 24, 18, 43, 12), 100000, 370, 3.7, 3.78, 7, false, 4},
+				        {58, "AUD/USD", "Composite", "BUY", "LONG", 0.68994, 0.68799, #datetime(2024, 7, 20, 0, 0, 0), #datetime(2024, 7, 21, 4, 47, 59), 100000, -195, -19.5, 1.2, 7, false, 2},
+				        {59, "AUD/USD", "ML_RF", "STRONG_SELL", "SHORT", 0.69582, 0.69595, #datetime(2024, 3, 25, 0, 0, 0), #datetime(2024, 3, 29, 8, 52, 48), 100000, -13, -1.3, 4.37, 7, false, 2},
+				        {60, "USD/JPY", "RL_PPO", "BUY", "LONG", 153.05951, 153.05702, #datetime(2024, 7, 8, 0, 0, 0), #datetime(2024, 7, 11, 15, 50, 24), 100000, -2490, -24.9, 3.66, 7, false, 5},
+				        {61, "AUD/USD", "RL_PPO", "SELL", "SHORT", 0.67317, 0.67492, #datetime(2024, 3, 15, 0, 0, 0), #datetime(2024, 3, 19, 13, 26, 24), 100000, -175, -17.5, 4.56, 7, false, 2},
+				        {62, "USD/INR", "Composite", "BUY", "LONG", 82.67044, 82.66874, #datetime(2024, 3, 31, 0, 0, 0), #datetime(2024, 4, 2, 2, 24, 0), 100000, -1700, -17.0, 2.1, 7, false, 4},
+				        {63, "USD/JPY", "ML_RF", "SELL", "SHORT", 140.52009, 140.51519, #datetime(2024, 2, 18, 0, 0, 0), #datetime(2024, 2, 21, 5, 45, 36), 100000, 4900, 49.0, 3.24, 7, false, 5},
+				        {64, "USD/INR", "Composite", "SELL", "SHORT", 82.84328, 82.84566, #datetime(2024, 3, 18, 0, 0, 0), #datetime(2024, 3, 18, 16, 47, 59), 100000, -2380, -23.8, 0.7, 7, false, 4},
+				        {65, "GBP/USD", "MACD_Trend", "SELL", "SHORT", 1.23924, 1.23611, #datetime(2024, 6, 17, 0, 0, 0), #datetime(2024, 6, 21, 3, 21, 35), 100000, 313, 31.3, 4.14, 7, false, 3},
+				        {66, "USD/JPY", "ML_RF", "STRONG_SELL", "SHORT", 149.84579, 149.84404, #datetime(2024, 5, 13, 0, 0, 0), #datetime(2024, 5, 13, 12, 0, 0), 100000, 1750, 17.5, 0.5, 7, false, 5},
+				        {67, "AUD/USD", "ML_RF", "STRONG_SELL", "SHORT", 0.64487, 0.64285, #datetime(2024, 5, 24, 0, 0, 0), #datetime(2024, 5, 28, 8, 9, 36), 100000, 202, 20.2, 4.34, 7, false, 2},
+				        {68, "GBP/USD", "RL_PPO", "BUY", "LONG", 1.28144, 1.28499, #datetime(2024, 4, 18, 0, 0, 0), #datetime(2024, 4, 20, 6, 57, 36), 100000, 355, 35.5, 2.29, 7, false, 3},
+				        {69, "USD/JPY", "Composite", "STRONG_SELL", "SHORT", 148.46348, 148.4644, #datetime(2024, 8, 21, 0, 0, 0), #datetime(2024, 8, 24, 11, 31, 12), 100000, -920, -9.2, 3.48, 7, false, 5},
+				        {70, "EUR/USD", "MACD_Trend", "STRONG_BUY", "LONG", 1.05697, 1.05848, #datetime(2024, 5, 30, 0, 0, 0), #datetime(2024, 6, 1, 16, 4, 48), 100000, 151, 15.1, 2.67, 7, false, 1},
+				        {71, "AUD/USD", "RL_PPO", "BUY", "LONG", 0.69339, 0.69558, #datetime(2024, 3, 4, 0, 0, 0), #datetime(2024, 3, 8, 8, 9, 36), 100000, 219, 21.9, 4.34, 7, false, 2},
+				        {72, "AUD/USD", "MACD_Trend", "SELL", "SHORT", 0.65727, 0.65924, #datetime(2024, 1, 24, 0, 0, 0), #datetime(2024, 1, 28, 19, 40, 48), 100000, -197, -19.7, 4.82, 7, false, 2},
+				        {73, "GBP/USD", "Composite", "STRONG_BUY", "LONG", 1.27412, 1.27932, #datetime(2024, 6, 19, 0, 0, 0), #datetime(2024, 6, 21, 22, 4, 48), 100000, 520, 52.0, 2.92, 7, false, 3},
+				        {74, "AUD/USD", "ML_XGB", "STRONG_SELL", "SHORT", 0.68611, 0.68134, #datetime(2024, 2, 26, 0, 0, 0), #datetime(2024, 2, 29, 11, 45, 36), 100000, 477, 47.7, 3.49, 7, false, 2},
+				        {75, "EUR/USD", "ML_RF", "STRONG_SELL", "SHORT", 1.1023, 1.10125, #datetime(2024, 7, 31, 0, 0, 0), #datetime(2024, 7, 31, 7, 40, 48), 100000, 105, 10.5, 0.32, 7, false, 1},
+				        {76, "EUR/USD", "RSI_Reversal", "STRONG_SELL", "SHORT", 1.0835, 1.08626, #datetime(2024, 8, 20, 0, 0, 0), #datetime(2024, 8, 21, 17, 31, 12), 100000, -276, -27.6, 1.73, 7, false, 1},
+				        {77, "AUD/USD", "RSI_Reversal", "BUY", "LONG", 0.67736, 0.67886, #datetime(2024, 4, 30, 0, 0, 0), #datetime(2024, 5, 3, 21, 50, 24), 100000, 150, 15.0, 3.91, 7, false, 2},
+				        {78, "GBP/USD", "Composite", "STRONG_SELL", "SHORT", 1.23397, 1.2326, #datetime(2024, 3, 14, 0, 0, 0), #datetime(2024, 3, 17, 8, 24, 0), 100000, 137, 13.7, 3.35, 7, false, 3},
+				        {79, "USD/JPY", "ML_RF", "STRONG_BUY", "LONG", 153.35576, 153.36083, #datetime(2024, 5, 5, 0, 0, 0), #datetime(2024, 5, 5, 10, 33, 36), 100000, 5070, 50.7, 0.44, 7, false, 5},
+				        {80, "USD/INR", "RSI_Reversal", "STRONG_SELL", "SHORT", 82.8524, 82.84635, #datetime(2024, 8, 17, 0, 0, 0), #datetime(2024, 8, 19, 2, 9, 36), 100000, 6050, 60.5, 2.09, 7, false, 4},
+				        {81, "AUD/USD", "ML_RF", "STRONG_SELL", "SHORT", 0.68361, 0.68819, #datetime(2024, 7, 28, 0, 0, 0), #datetime(2024, 7, 31, 2, 38, 24), 100000, -458, -45.8, 3.11, 7, false, 2},
+				        {82, "GBP/USD", "RL_PPO", "STRONG_SELL", "SHORT", 1.28051, 1.27769, #datetime(2024, 1, 21, 0, 0, 0), #datetime(2024, 1, 25, 15, 7, 12), 100000, 282, 28.2, 4.63, 7, false, 3},
+				        {83, "USD/INR", "MACD_Trend", "SELL", "SHORT", 83.10592, 83.10546, #datetime(2024, 8, 13, 0, 0, 0), #datetime(2024, 8, 17, 4, 48, 0), 100000, 460, 4.6, 4.2, 7, false, 4},
+				        {84, "USD/INR", "RL_PPO", "SELL", "SHORT", 82.33644, 82.33688, #datetime(2024, 1, 24, 0, 0, 0), #datetime(2024, 1, 28, 4, 4, 48), 100000, -440, -4.4, 4.17, 7, false, 4},
+				        {85, "AUD/USD", "RSI_Reversal", "BUY", "LONG", 0.64621, 0.65102, #datetime(2024, 7, 13, 0, 0, 0), #datetime(2024, 7, 13, 16, 19, 12), 100000, 481, 48.1, 0.68, 7, false, 2},
+				        {86, "EUR/USD", "ML_RF", "STRONG_BUY", "LONG", 1.07259, 1.07082, #datetime(2024, 5, 18, 0, 0, 0), #datetime(2024, 5, 18, 19, 55, 12), 100000, -177, -17.7, 0.83, 7, false, 1},
+				        {87, "USD/INR", "MACD_Trend", "STRONG_SELL", "SHORT", 83.41436, 83.41675, #datetime(2024, 5, 17, 0, 0, 0), #datetime(2024, 5, 18, 23, 2, 24), 100000, -2390, -23.9, 1.96, 7, false, 4},
+				        {88, "USD/INR", "ML_RF", "STRONG_SELL", "SHORT", 82.56432, 82.56403, #datetime(2024, 4, 7, 0, 0, 0), #datetime(2024, 4, 9, 10, 48, 0), 100000, 290, 2.9, 2.45, 7, false, 4},
+				        {89, "AUD/USD", "RL_PPO", "STRONG_SELL", "SHORT", 0.65061, 0.6505, #datetime(2024, 5, 12, 0, 0, 0), #datetime(2024, 5, 16, 9, 7, 12), 100000, 11, 1.1, 4.38, 7, false, 2},
+				        {90, "GBP/USD", "Composite", "SELL", "SHORT", 1.25711, 1.25609, #datetime(2024, 3, 21, 0, 0, 0), #datetime(2024, 3, 23, 10, 19, 12), 100000, 102, 10.2, 2.43, 7, false, 3},
+				        {91, "EUR/USD", "MA_Cross", "SELL", "SHORT", 1.09708, 1.10034, #datetime(2024, 2, 3, 0, 0, 0), #datetime(2024, 2, 6, 4, 48, 0), 100000, -326, -32.6, 3.2, 7, false, 1},
+				        {92, "GBP/USD", "ML_RF", "STRONG_BUY", "LONG", 1.22956, 1.23317, #datetime(2024, 5, 23, 0, 0, 0), #datetime(2024, 5, 24, 8, 38, 24), 100000, 361, 36.1, 1.36, 7, false, 3},
+				        {93, "AUD/USD", "MACD_Trend", "SELL", "SHORT", 0.69968, 0.69913, #datetime(2024, 6, 17, 0, 0, 0), #datetime(2024, 6, 20, 20, 38, 24), 100000, 55, 5.5, 3.86, 7, false, 2},
+				        {94, "AUD/USD", "Composite", "STRONG_BUY", "LONG", 0.67703, 0.67672, #datetime(2024, 7, 31, 0, 0, 0), #datetime(2024, 8, 1, 1, 26, 24), 100000, -31, -3.1, 1.06, 7, false, 2},
+				        {95, "AUD/USD", "RSI_Reversal", "SELL", "SHORT", 0.64648, 0.63862, #datetime(2024, 5, 15, 0, 0, 0), #datetime(2024, 5, 15, 12, 28, 48), 100000, 786, 78.6, 0.52, 7, false, 2},
+				        {96, "GBP/USD", "RL_PPO", "STRONG_BUY", "LONG", 1.26685, 1.26512, #datetime(2024, 5, 16, 0, 0, 0), #datetime(2024, 5, 17, 6, 0, 0), 100000, -173, -17.3, 1.25, 7, false, 3},
+				        {97, "USD/JPY", "RSI_Reversal", "STRONG_BUY", "LONG", 153.98817, 153.9831, #datetime(2024, 4, 9, 0, 0, 0), #datetime(2024, 4, 12, 0, 43, 12), 100000, -5070, -50.7, 3.03, 7, false, 5},
+				        {98, "EUR/USD", "RSI_Reversal", "STRONG_SELL", "SHORT", 1.11286, 1.11212, #datetime(2024, 7, 21, 0, 0, 0), #datetime(2024, 7, 23, 23, 2, 23), 100000, 74, 7.4, 2.96, 7, false, 1},
+				        {99, "GBP/USD", "RL_PPO", "BUY", "LONG", 1.29973, 1.30296, #datetime(2024, 3, 25, 0, 0, 0), #datetime(2024, 3, 29, 17, 2, 24), 100000, 323, 32.3, 4.71, 7, false, 3},
+				        {100, "USD/INR", "ML_XGB", "BUY", "LONG", 82.78943, 82.79188, #datetime(2024, 1, 15, 0, 0, 0), #datetime(2024, 1, 18, 20, 38, 24), 100000, 2450, 24.5, 3.86, 7, false, 4},
+				        {101, "EUR/USD", "Composite", "SELL", "SHORT", 1.09397, 1.09316, #datetime(2024, 3, 17, 0, 0, 0), #datetime(2024, 3, 18, 21, 50, 24), 100000, 81, 8.1, 1.91, 7, false, 1},
+				        {102, "EUR/USD", "RL_PPO", "BUY", "LONG", 1.05843, 1.06012, #datetime(2024, 5, 26, 0, 0, 0), #datetime(2024, 5, 30, 20, 23, 59), 100000, 169, 16.9, 4.85, 7, false, 1},
+				        {103, "USD/JPY", "MA_Cross", "SELL", "SHORT", 147.00092, 147.00072, #datetime(2024, 1, 27, 0, 0, 0), #datetime(2024, 1, 27, 15, 50, 24), 100000, 200, 2.0, 0.66, 7, false, 5},
+				        {104, "AUD/USD", "ML_RF", "BUY", "LONG", 0.64691, 0.64494, #datetime(2024, 8, 8, 0, 0, 0), #datetime(2024, 8, 10, 3, 7, 12), 100000, -197, -19.7, 2.13, 7, false, 2},
+				        {105, "USD/JPY", "MACD_Trend", "STRONG_BUY", "LONG", 149.24642, 149.23983, #datetime(2024, 4, 23, 0, 0, 0), #datetime(2024, 4, 25, 3, 7, 12), 100000, -6590, -65.9, 2.13, 7, false, 5},
+				        {106, "EUR/USD", "RSI_Reversal", "BUY", "LONG", 1.0606, 1.05799, #datetime(2024, 4, 29, 0, 0, 0), #datetime(2024, 5, 2, 1, 11, 59), 100000, -261, -26.1, 3.05, 7, false, 1},
+				        {107, "USD/INR", "RSI_Reversal", "SELL", "SHORT", 84.17042, 84.17274, #datetime(2024, 6, 17, 0, 0, 0), #datetime(2024, 6, 17, 6, 57, 35), 100000, -2320, -23.2, 0.29, 7, false, 4},
+				        {108, "AUD/USD", "MACD_Trend", "SELL", "SHORT", 0.64351, 0.64482, #datetime(2024, 5, 18, 0, 0, 0), #datetime(2024, 5, 21, 0, 28, 48), 100000, -131, -13.1, 3.02, 7, false, 2},
+				        {109, "EUR/USD", "ML_RF", "STRONG_BUY", "LONG", 1.05815, 1.05578, #datetime(2024, 5, 12, 0, 0, 0), #datetime(2024, 5, 15, 10, 4, 48), 100000, -237, -23.7, 3.42, 7, false, 1},
+				        {110, "EUR/USD", "RSI_Reversal", "STRONG_SELL", "SHORT", 1.07074, 1.07362, #datetime(2024, 2, 5, 0, 0, 0), #datetime(2024, 2, 5, 20, 9, 36), 100000, -288, -28.8, 0.84, 7, false, 1},
+				        {111, "GBP/USD", "RL_PPO", "STRONG_SELL", "SHORT", 1.26915, 1.27492, #datetime(2024, 4, 27, 0, 0, 0), #datetime(2024, 4, 29, 13, 26, 24), 100000, -577, -57.7, 2.56, 7, false, 3},
+				        {112, "GBP/USD", "RSI_Reversal", "STRONG_SELL", "SHORT", 1.29326, 1.29228, #datetime(2024, 3, 30, 0, 0, 0), #datetime(2024, 3, 31, 14, 24, 0), 100000, 98, 9.8, 1.6, 7, false, 3},
+				        {113, "USD/INR", "MA_Cross", "STRONG_BUY", "LONG", 84.18783, 84.18934, #datetime(2024, 5, 25, 0, 0, 0), #datetime(2024, 5, 29, 16, 33, 36), 100000, 1510, 15.1, 4.69, 7, false, 4},
+				        {114, "EUR/USD", "RSI_Reversal", "BUY", "LONG", 1.06044, 1.05304, #datetime(2024, 7, 15, 0, 0, 0), #datetime(2024, 7, 18, 3, 7, 12), 100000, -740, -74.0, 3.13, 7, false, 1},
+				        {115, "EUR/USD", "ML_XGB", "BUY", "LONG", 1.0509, 1.05218, #datetime(2024, 3, 28, 0, 0, 0), #datetime(2024, 3, 31, 2, 9, 36), 100000, 128, 12.8, 3.09, 7, false, 1},
+				        {116, "USD/INR", "Composite", "SELL", "SHORT", 82.31774, 82.32196, #datetime(2024, 2, 17, 0, 0, 0), #datetime(2024, 2, 19, 8, 24, 0), 100000, -4220, -42.2, 2.35, 7, false, 4},
+				        {117, "USD/INR", "RSI_Reversal", "BUY", "LONG", 84.08843, 84.08784, #datetime(2024, 2, 19, 0, 0, 0), #datetime(2024, 2, 20, 9, 35, 59), 100000, -590, -5.9, 1.4, 7, false, 4},
+				        {118, "USD/JPY", "ML_RF", "STRONG_SELL", "SHORT", 148.32031, 148.3242, #datetime(2024, 7, 25, 0, 0, 0), #datetime(2024, 7, 28, 4, 33, 36), 100000, -3890, -38.9, 3.19, 7, false, 5},
+				        {119, "EUR/USD", "RL_PPO", "BUY", "LONG", 1.05102, 1.05291, #datetime(2024, 2, 11, 0, 0, 0), #datetime(2024, 2, 13, 3, 7, 12), 100000, 189, 18.9, 2.13, 7, false, 1},
+				        {120, "GBP/USD", "RL_PPO", "BUY", "LONG", 1.26573, 1.26477, #datetime(2024, 2, 16, 0, 0, 0), #datetime(2024, 2, 16, 9, 21, 36), 100000, -96, -9.6, 0.39, 7, false, 3},
+				        {121, "USD/INR", "RSI_Reversal", "BUY", "LONG", 83.3085, 83.31079, #datetime(2024, 1, 21, 0, 0, 0), #datetime(2024, 1, 23, 6, 14, 23), 100000, 2290, 22.9, 2.26, 7, false, 4},
+				        {122, "GBP/USD", "MACD_Trend", "SELL", "SHORT", 1.23618, 1.2394, #datetime(2024, 4, 6, 0, 0, 0), #datetime(2024, 4, 6, 8, 23, 59), 100000, -322, -32.2, 0.35, 7, false, 3},
+				        {123, "USD/INR", "ML_RF", "STRONG_BUY", "LONG", 84.20891, 84.20662, #datetime(2024, 4, 28, 0, 0, 0), #datetime(2024, 4, 28, 3, 21, 36), 100000, -2290, -22.9, 0.14, 7, false, 4},
+				        {124, "GBP/USD", "ML_RF", "STRONG_SELL", "SHORT", 1.26591, 1.26758, #datetime(2024, 5, 21, 0, 0, 0), #datetime(2024, 5, 25, 9, 36, 0), 100000, -167, -16.7, 4.4, 7, false, 3},
+				        {125, "AUD/USD", "ML_XGB", "BUY", "LONG", 0.64681, 0.63906, #datetime(2024, 3, 23, 0, 0, 0), #datetime(2024, 3, 25, 23, 45, 36), 100000, -775, -77.5, 2.99, 7, false, 2},
+				        {126, "EUR/USD", "MA_Cross", "SELL", "SHORT", 1.06189, 1.05764, #datetime(2024, 2, 1, 0, 0, 0), #datetime(2024, 2, 1, 16, 47, 59), 100000, 425, 42.5, 0.7, 7, false, 1},
+				        {127, "EUR/USD", "Composite", "BUY", "LONG", 1.05414, 1.05766, #datetime(2024, 1, 12, 0, 0, 0), #datetime(2024, 1, 16, 15, 36, 0), 100000, 352, 35.2, 4.65, 7, false, 1},
+				        {128, "GBP/USD", "ML_XGB", "STRONG_SELL", "SHORT", 1.22614, 1.22317, #datetime(2024, 1, 2, 0, 0, 0), #datetime(2024, 1, 5, 9, 21, 36), 100000, 297, 29.7, 3.39, 7, false, 3},
+				        {129, "GBP/USD", "MACD_Trend", "STRONG_SELL", "SHORT", 1.25917, 1.26005, #datetime(2024, 3, 24, 0, 0, 0), #datetime(2024, 3, 24, 23, 16, 48), 100000, -88, -8.8, 0.97, 7, false, 3},
+				        {130, "USD/JPY", "MACD_Trend", "SELL", "SHORT", 148.9904, 148.99039, #datetime(2024, 7, 1, 0, 0, 0), #datetime(2024, 7, 2, 15, 35, 59), 100000, 10, 0.1, 1.65, 7, false, 5},
+				        {131, "USD/INR", "ML_RF", "BUY", "LONG", 82.24241, 82.2441, #datetime(2024, 6, 18, 0, 0, 0), #datetime(2024, 6, 20, 18, 43, 12), 100000, 1690, 16.9, 2.78, 7, false, 4},
+				        {132, "USD/JPY", "RL_PPO", "STRONG_BUY", "LONG", 151.72449, 151.72308, #datetime(2024, 4, 19, 0, 0, 0), #datetime(2024, 4, 22, 4, 19, 12), 100000, -1410, -14.1, 3.18, 7, false, 5},
+				        {133, "GBP/USD", "MACD_Trend", "STRONG_BUY", "LONG", 1.24599, 1.24653, #datetime(2024, 7, 1, 0, 0, 0), #datetime(2024, 7, 3, 12, 0, 0), 100000, 54, 5.4, 2.5, 7, false, 3},
+				        {134, "EUR/USD", "MACD_Trend", "STRONG_BUY", "LONG", 1.11848, 1.11882, #datetime(2024, 2, 15, 0, 0, 0), #datetime(2024, 2, 19, 0, 28, 47), 100000, 34, 3.4, 4.02, 7, false, 1},
+				        {135, "USD/JPY", "Composite", "STRONG_BUY", "LONG", 144.08976, 144.08765, #datetime(2024, 5, 10, 0, 0, 0), #datetime(2024, 5, 10, 10, 19, 12), 100000, -2110, -21.1, 0.43, 7, false, 5},
+				        {136, "EUR/USD", "ML_RF", "SELL", "SHORT", 1.11231, 1.10792, #datetime(2024, 6, 12, 0, 0, 0), #datetime(2024, 6, 14, 8, 24, 0), 100000, 439, 43.9, 2.35, 7, false, 1},
+				        {137, "USD/INR", "ML_XGB", "STRONG_BUY", "LONG", 83.42138, 83.42208, #datetime(2024, 7, 11, 0, 0, 0), #datetime(2024, 7, 15, 23, 16, 48), 100000, 700, 7.0, 4.97, 7, false, 4},
+				        {138, "AUD/USD", "RL_PPO", "STRONG_BUY", "LONG", 0.67431, 0.67286, #datetime(2024, 4, 18, 0, 0, 0), #datetime(2024, 4, 18, 17, 31, 12), 100000, -145, -14.5, 0.73, 7, false, 2},
+				        {139, "EUR/USD", "MA_Cross", "SELL", "SHORT", 1.07488, 1.07527, #datetime(2024, 4, 14, 0, 0, 0), #datetime(2024, 4, 15, 20, 24, 0), 100000, -39, -3.9, 1.85, 7, false, 1},
+				        {140, "GBP/USD", "RSI_Reversal", "STRONG_BUY", "LONG", 1.2395, 1.2459, #datetime(2024, 6, 12, 0, 0, 0), #datetime(2024, 6, 13, 1, 40, 48), 100000, 640, 64.0, 1.07, 7, false, 3},
+				        {141, "GBP/USD", "ML_RF", "STRONG_SELL", "SHORT", 1.23681, 1.233, #datetime(2024, 5, 20, 0, 0, 0), #datetime(2024, 5, 21, 9, 7, 11), 100000, 381, 38.1, 1.38, 7, false, 3},
+				        {142, "EUR/USD", "ML_RF", "BUY", "LONG", 1.07887, 1.0772, #datetime(2024, 2, 18, 0, 0, 0), #datetime(2024, 2, 20, 14, 38, 24), 100000, -167, -16.7, 2.61, 7, false, 1},
+				        {143, "USD/INR", "ML_RF", "BUY", "LONG", 82.33296, 82.33157, #datetime(2024, 5, 29, 0, 0, 0), #datetime(2024, 5, 31, 14, 52, 48), 100000, -1390, -13.9, 2.62, 7, false, 4},
+				        {144, "EUR/USD", "RSI_Reversal", "SELL", "SHORT", 1.07909, 1.08359, #datetime(2024, 8, 15, 0, 0, 0), #datetime(2024, 8, 16, 6, 57, 36), 100000, -450, -45.0, 1.29, 7, false, 1},
+				        {145, "USD/INR", "MACD_Trend", "SELL", "SHORT", 82.26169, 82.26087, #datetime(2024, 1, 16, 0, 0, 0), #datetime(2024, 1, 16, 6, 0, 0), 100000, 820, 8.2, 0.25, 7, false, 4},
+				        {146, "EUR/USD", "Composite", "BUY", "LONG", 1.05878, 1.05588, #datetime(2024, 3, 4, 0, 0, 0), #datetime(2024, 3, 7, 6, 0, 0), 100000, -290, -29.0, 3.25, 7, false, 1},
+				        {147, "EUR/USD", "ML_RF", "BUY", "LONG", 1.11032, 1.11333, #datetime(2024, 5, 29, 0, 0, 0), #datetime(2024, 6, 2, 1, 40, 48), 100000, 301, 30.1, 4.07, 7, false, 1},
+				        {148, "GBP/USD", "MA_Cross", "STRONG_SELL", "SHORT", 1.24366, 1.24291, #datetime(2024, 3, 4, 0, 0, 0), #datetime(2024, 3, 5, 16, 48, 0), 100000, 75, 7.5, 1.7, 7, false, 3},
+				        {149, "EUR/USD", "RSI_Reversal", "STRONG_SELL", "SHORT", 1.06391, 1.06616, #datetime(2024, 5, 18, 0, 0, 0), #datetime(2024, 5, 20, 23, 31, 12), 100000, -225, -22.5, 2.98, 7, false, 1},
+				        {150, "USD/JPY", "ML_XGB", "STRONG_SELL", "SHORT", 152.47311, 152.47611, #datetime(2024, 2, 14, 0, 0, 0), #datetime(2024, 2, 17, 15, 21, 36), 100000, -3000, -30.0, 3.64, 7, false, 5}
+				    }),
+				    Typed = Table.TransformColumnTypes(Data, {{"TradeID", Int64.Type}, {"PairName", type text}, {"StrategyName", type text}, {"SignalType", type text}, {"Direction", type text}, {"EntryPrice", type number}, {"ExitPrice", type number}, {"EntryDateTime", type datetime}, {"ExitDateTime", type datetime}, {"PositionSize", Int64.Type}, {"PnL", Int64.Type}, {"PnL_Pips", type number}, {"HoldingDays", type number}, {"Commission", Int64.Type}, {"IsOpen", type logical}, {"PairID", Int64.Type}})
+				in
+				    Typed
+

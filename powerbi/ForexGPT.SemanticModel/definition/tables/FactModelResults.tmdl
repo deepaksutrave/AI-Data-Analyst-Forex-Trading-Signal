@@ -1,0 +1,45 @@
+table FactModelResults
+	lineageTag: e86bde2e-c0f5-4467-b12a-46e35a07692e
+
+	column Accuracy
+		dataType: double
+		lineageTag: 379eb3f4-b697-40a7-8463-24e08555e93b
+		sourceColumn: Accuracy
+
+	column Precision
+		dataType: double
+		lineageTag: b601cf20-3297-458e-b6f8-c2eba8537fd3
+		sourceColumn: Precision
+
+	column Recall
+		dataType: double
+		lineageTag: 6e4fa4c4-dc88-4e04-901b-81b8ab550eb6
+		sourceColumn: Recall
+
+	column F1
+		dataType: double
+		lineageTag: f0bf3377-062d-4c06-9ddc-9d374ed97ae4
+		sourceColumn: F1
+
+	column RocAuc
+		dataType: double
+		lineageTag: b74400e7-d916-4841-a9a0-16e5df54a535
+		sourceColumn: RocAuc
+
+	column ModelName
+		dataType: string
+		lineageTag: 07a59200-6cb4-4010-8671-377ce0efd016
+		sourceColumn: ModelName
+
+	partition FactModelResults_Partition = m
+		mode: import
+		dataView: full
+		source =
+				let
+				    Data = #table({"Accuracy", "Precision", "Recall", "F1", "RocAuc", "ModelName"}, {
+				        {0.5267857143, 0.5140186916, 0.9821428571, 0.6748466258, null, "numpy_logistic_baseline"}
+				    }),
+				    Typed = Table.TransformColumnTypes(Data, {{"Accuracy", type number}, {"Precision", type number}, {"Recall", type number}, {"F1", type number}, {"RocAuc", type number}, {"ModelName", type text}})
+				in
+				    Typed
+

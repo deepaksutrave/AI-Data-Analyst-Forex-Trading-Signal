@@ -1,0 +1,65 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "cd40304eea29e1c44aec",
+  "position": {
+    "x": 808,
+    "y": 168,
+    "z": 2000,
+    "height": 260,
+    "width": 448,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMCScenarios"
+                    }
+                  },
+                  "Property": "ScenarioID"
+                }
+              },
+              "queryRef": "FactMCScenarios.ScenarioID",
+              "nativeQueryRef": "ScenarioID"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMCScenarios"
+                    }
+                  },
+                  "Property": "PortfolioPnL"
+                }
+              },
+              "queryRef": "FactMCScenarios.PortfolioPnL",
+              "nativeQueryRef": "PortfolioPnL"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactMCScenarios"
+                    }
+                  },
+                  "Property": "VolShock"
+                }
+              },
+              "queryRef": "FactMCScenarios.VolShock",
+              "nativeQueryRef": "VolShock"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

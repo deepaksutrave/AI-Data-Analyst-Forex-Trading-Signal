@@ -1,0 +1,79 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "d20887e62e6adcd2c6ae",
+  "position": {
+    "x": 24,
+    "y": 24,
+    "z": 0,
+    "height": 120,
+    "width": 1232,
+    "tabOrder": 0
+  },
+  "visual": {
+    "visualType": "cardVisual",
+    "query": {
+      "queryState": {
+        "Data": {
+          "projections": [
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "RL Episodes"
+                }
+              },
+              "queryRef": "FactSignals.RL Episodes",
+              "nativeQueryRef": "RL Episodes"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "RL Average Reward"
+                }
+              },
+              "queryRef": "FactSignals.RL Average Reward",
+              "nativeQueryRef": "RL Average Reward"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "RL Win Rate"
+                }
+              },
+              "queryRef": "FactSignals.RL Win Rate",
+              "nativeQueryRef": "RL Win Rate"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "RL Average Drawdown"
+                }
+              },
+              "queryRef": "FactSignals.RL Average Drawdown",
+              "nativeQueryRef": "RL Average Drawdown"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

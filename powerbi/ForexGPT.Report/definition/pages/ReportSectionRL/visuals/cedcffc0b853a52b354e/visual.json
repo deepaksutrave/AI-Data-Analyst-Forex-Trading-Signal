@@ -1,0 +1,61 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "cedcffc0b853a52b354e",
+  "position": {
+    "x": 808,
+    "y": 168,
+    "z": 2000,
+    "height": 260,
+    "width": 448,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "lineChart",
+    "query": {
+      "queryState": {
+        "Category": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactRLEpisodes"
+                    }
+                  },
+                  "Property": "EpisodeID"
+                }
+              },
+              "queryRef": "FactRLEpisodes.EpisodeID",
+              "nativeQueryRef": "EpisodeID",
+              "active": true
+            }
+          ]
+        },
+        "Y": {
+          "projections": [
+            {
+              "field": {
+                "Aggregation": {
+                  "Expression": {
+                    "Column": {
+                      "Expression": {
+                        "SourceRef": {
+                          "Entity": "FactRLEpisodes"
+                        }
+                      },
+                      "Property": "EpisodeReward"
+                    }
+                  },
+                  "Function": 0
+                }
+              },
+              "queryRef": "Sum(FactRLEpisodes.EpisodeReward)",
+              "nativeQueryRef": "EpisodeReward"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

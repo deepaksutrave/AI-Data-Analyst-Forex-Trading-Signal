@@ -1,0 +1,139 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "278a8bb4c34b424ee694",
+  "position": {
+    "x": 808,
+    "y": 168,
+    "z": 2000,
+    "height": 260,
+    "width": 448,
+    "tabOrder": 2000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "PairName"
+                }
+              },
+              "queryRef": "FactSignals.PairName",
+              "nativeQueryRef": "PairName"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "SignalType"
+                }
+              },
+              "queryRef": "FactSignals.SignalType",
+              "nativeQueryRef": "SignalType"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "Confidence"
+                }
+              },
+              "queryRef": "FactSignals.Confidence",
+              "nativeQueryRef": "Confidence"
+            },
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "EnsembleScore"
+                }
+              },
+              "queryRef": "FactSignals.EnsembleScore",
+              "nativeQueryRef": "EnsembleScore"
+            }
+          ]
+        }
+      }
+    }
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "987a69d4452a9e1b28b0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactSignals"
+              }
+            },
+            "Property": "PairName"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "9da69b88138b39ded1a0",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactSignals"
+              }
+            },
+            "Property": "SignalType"
+          }
+        },
+        "type": "Categorical"
+      },
+      {
+        "name": "2bbbd3102c2033087036",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactSignals"
+              }
+            },
+            "Property": "Confidence"
+          }
+        },
+        "type": "Advanced"
+      },
+      {
+        "name": "a39e4b2405025e052ae3",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "FactSignals"
+              }
+            },
+            "Property": "EnsembleScore"
+          }
+        },
+        "type": "Advanced"
+      }
+    ]
+  }
+}

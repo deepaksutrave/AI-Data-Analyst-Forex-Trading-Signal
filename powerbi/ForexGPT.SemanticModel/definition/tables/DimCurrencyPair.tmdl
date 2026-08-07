@@ -1,0 +1,44 @@
+table DimCurrencyPair
+	lineageTag: 53399691-5f72-4fde-817e-a841ae8f86e6
+
+	column PairID
+		dataType: int64
+		lineageTag: 68b5afaa-1486-416a-b134-df62ac767576
+		sourceColumn: PairID
+
+	column PairName
+		dataType: string
+		lineageTag: 4bb9e13d-612f-4a26-af52-dddcbd52fea8
+		sourceColumn: PairName
+
+	column BaseCurrency
+		dataType: string
+		lineageTag: e74a79bf-cb16-44bb-9a20-6fbe9e35ce35
+		sourceColumn: BaseCurrency
+
+	column QuoteCurrency
+		dataType: string
+		lineageTag: ed62773a-c3f5-40a6-8967-9e496b9b7943
+		sourceColumn: QuoteCurrency
+
+	column PipSize
+		dataType: double
+		lineageTag: 96e3bd0c-c84b-4154-826f-eaea1989cd37
+		sourceColumn: PipSize
+
+	partition DimCurrencyPair_Partition = m
+		mode: import
+		dataView: full
+		source =
+				let
+				    Data = #table({"PairID", "PairName", "BaseCurrency", "QuoteCurrency", "PipSize"}, {
+				        {1, "EUR/USD", "EUR", "USD", 0.0001},
+				        {2, "AUD/USD", "AUD", "USD", 0.0001},
+				        {3, "GBP/USD", "GBP", "USD", 0.0001},
+				        {4, "USD/INR", "USD", "INR", 0.01},
+				        {5, "USD/JPY", "USD", "JPY", 0.01}
+				    }),
+				    Typed = Table.TransformColumnTypes(Data, {{"PairID", Int64.Type}, {"PairName", type text}, {"BaseCurrency", type text}, {"QuoteCurrency", type text}, {"PipSize", type number}})
+				in
+				    Typed
+

@@ -1,0 +1,65 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.5.0/schema.json",
+  "name": "bf2ecfb63128a207ab35",
+  "position": {
+    "x": 24,
+    "y": 448,
+    "z": 3000,
+    "height": 240,
+    "width": 1232,
+    "tabOrder": 3000
+  },
+  "visual": {
+    "visualType": "tableEx",
+    "query": {
+      "queryState": {
+        "Values": {
+          "projections": [
+            {
+              "field": {
+                "Column": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "DimTime"
+                    }
+                  },
+                  "Property": "Session"
+                }
+              },
+              "queryRef": "DimTime.Session",
+              "nativeQueryRef": "Session"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "Session PnL"
+                }
+              },
+              "queryRef": "DimTime.Session PnL",
+              "nativeQueryRef": "Session PnL"
+            },
+            {
+              "field": {
+                "Measure": {
+                  "Expression": {
+                    "SourceRef": {
+                      "Entity": "FactSignals"
+                    }
+                  },
+                  "Property": "Session Win Rate"
+                }
+              },
+              "queryRef": "DimTime.Session Win Rate",
+              "nativeQueryRef": "Session Win Rate"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

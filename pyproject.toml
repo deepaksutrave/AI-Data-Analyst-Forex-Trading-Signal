@@ -1,0 +1,46 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "forexgpt-ai-trading-agent"
+version = "0.1.0"
+description = "Portfolio-ready AI forex trading signal platform with technical indicators, ML baseline, risk, backtesting, API, Streamlit dashboard, SQL, and Power BI assets."
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "ForexGPT Project" }]
+dependencies = [
+  "numpy>=1.26",
+  "pandas>=2.1",
+  "pydantic>=2",
+]
+
+[project.optional-dependencies]
+app = [
+  "fastapi>=0.115",
+  "uvicorn[standard]>=0.30",
+  "streamlit>=1.37",
+  "altair>=5",
+]
+ml = [
+  "scikit-learn>=1.5",
+  "xgboost>=2.1",
+  "shap>=0.46",
+  "optuna>=4",
+]
+rl = [
+  "gymnasium>=0.29",
+  "stable-baselines3>=2.3",
+]
+dev = [
+  "pytest>=8",
+  "ruff>=0.6",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
